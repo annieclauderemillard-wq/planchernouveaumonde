@@ -280,7 +280,9 @@ main{background:var(--paper);padding:56px 0 70px}
 .prod .price{font-weight:700;margin:auto 0 12px}
 .prod button[disabled]{opacity:.55;cursor:not-allowed}
 .shopify-slot{border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:20px;font-size:.9rem;color:var(--muted)}
-.shop-gate{margin-top:12px}
+.shop-gate{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--ice);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+body:has(.shopify-buy-frame--cart.is-active) .mbar{display:none}
+.shop-gate[hidden]{display:none}
 .shopify-slot.live{border:0;padding:0;margin-top:0}
 [data-shop-examples][hidden]{display:none}
 
@@ -1230,32 +1232,32 @@ footer .big em{color:var(--glow)}
       <p class="calc-out" aria-live="polite" data-calc-out>Entrez votre superficie pour obtenir le nombre de boîtes.</p>
       <p class="small">Astuce : multipliez la longueur par la largeur de chaque pièce, en pieds. Dans la boutique, choisissez ensuite la quantité de boîtes.</p>
     </div>
+    <p class="shop-gate" data-shop-gate><button class="btn btn-o btn-s" type="button" data-shop-load>Afficher la boutique</button> <span class="small">La boutique utilise des témoins Shopify (panier). En l'affichant, vous les acceptez.</span></p>
     <div class="grid g4" data-shop-examples>
       <article class="card prod">
         <div class="ph"><span class="badge">Exemple</span><img src="https://images.unsplash.com/photo-1573869908170-64b53a60d8da?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Chêne rouge naturel 3 ¼ po – Bois franc" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Chêne rouge naturel 3 ¼ po – Bois franc</h3><p class="small">Bois franc massif ¾ po, boîte de 20 pi² (5,49 $/pi²).</p><p class="price">Prix : [à venir]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Produit d&#x27;exemple : panier actif après l&#x27;intégration Shopify">Ajouter au panier</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Afficher la boutique</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Exemple</span><img src="https://images.unsplash.com/photo-1598718544285-7180f670198b?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Chêne blanc fumé 7 ½ po – Ingénierie" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Chêne blanc fumé 7 ½ po – Ingénierie</h3><p class="small">Ingénierie ⅝ po, compatible plancher chauffant, boîte de 24 pi².</p><p class="price">Prix : [à venir]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Produit d&#x27;exemple : panier actif après l&#x27;intégration Shopify">Ajouter au panier</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Afficher la boutique</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Exemple</span><img src="https://images.unsplash.com/photo-1575204015311-0fe377370780?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Vinyle SPC chêne naturel 6 mm" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Vinyle SPC chêne naturel 6 mm</h3><p class="small">100 % imperméable, sous-couche intégrée, boîte de 22 pi².</p><p class="price">Prix : [à venir]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Produit d&#x27;exemple : panier actif après l&#x27;intégration Shopify">Ajouter au panier</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Afficher la boutique</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Exemple</span><img src="https://images.unsplash.com/photo-1585128792020-803d29415281?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Chêne rustique 12 mm – Flottant" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Chêne rustique 12 mm – Flottant</h3><p class="small">Stratifié clic AC4, boîte de 16 pi² (2,49 $/pi²).</p><p class="price">Prix : [à venir]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Produit d&#x27;exemple : panier actif après l&#x27;intégration Shopify">Ajouter au panier</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Afficher la boutique</button>
       </article>
     </div>
     <div class="shopify-slot" id="shopify-boutique">
       <span class="proto">Boutique Shopify branchée (produits d'exemple)</span> La vraie boutique s'affiche ici dès que vous acceptez les témoins fonctionnels.
     </div>
-    <p class="shop-gate" data-shop-gate><button class="btn btn-o btn-s" type="button" data-shop-load>Afficher la boutique</button> <span class="small">La boutique utilise des témoins Shopify (panier). En l'affichant, vous les acceptez.</span></p>
   </div>
 </details>
 
@@ -1656,15 +1658,29 @@ footer .big em{color:var(--glow)}
             toggle:{styles:{toggle:{'background-color':'#01286b',':hover':{'background-color':'#00a3ec'},':focus':{'background-color':'#00a3ec'}}}}
           }
         });
+        [300,1200,3000].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});
       });
     }
-    if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();return;}
-    var s=document.createElement('script');s.async=true;
-    s.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    s.onload=init;document.head.appendChild(s);
+    /* Shopify calcule la hauteur de son cadre au chargement : si la section Boutique est fermée,
+       le cadre reste à 150 px et les produits sont cachés. On attend donc que la section soit ouverte,
+       et on force un recalcul à chaque ouverture. */
+    var sec=node.closest('details');
+    function start(){
+      if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();return;}
+      var s=document.createElement('script');s.async=true;
+      s.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+      s.onload=init;document.head.appendChild(s);
+    }
+    if(!sec||sec.open)start();
+    else sec.addEventListener('toggle',function once(){if(sec.open){sec.removeEventListener('toggle',once);start();}});
+    if(sec)sec.addEventListener('toggle',function(){if(sec.open)[60,600,1500].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});});
   }
-  var gate=document.querySelector('[data-shop-load]');
-  if(gate)gate.addEventListener('click',function(){var c=read()||{stats:false,marketing:false};c.functional=true;save(c);});
+  /* Tout bouton « Afficher la boutique » vaut consentement aux témoins fonctionnels (Shopify) */
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('[data-shop-load]'))return;
+    var c=read()||{stats:false,marketing:false};c.functional=true;save(c);
+    var n=document.getElementById('shopify-boutique');if(n)setTimeout(function(){n.scrollIntoView({block:'start',behavior:'smooth'});},300);
+  });
 })();
 </script>
 </body>

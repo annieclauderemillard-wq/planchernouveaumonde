@@ -280,7 +280,9 @@ main{background:var(--paper);padding:56px 0 70px}
 .prod .price{font-weight:700;margin:auto 0 12px}
 .prod button[disabled]{opacity:.55;cursor:not-allowed}
 .shopify-slot{border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:20px;font-size:.9rem;color:var(--muted)}
-.shop-gate{margin-top:12px}
+.shop-gate{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--ice);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+body:has(.shopify-buy-frame--cart.is-active) .mbar{display:none}
+.shop-gate[hidden]{display:none}
 .shopify-slot.live{border:0;padding:0;margin-top:0}
 [data-shop-examples][hidden]{display:none}
 
@@ -1230,32 +1232,32 @@ footer .big em{color:var(--glow)}
       <p class="calc-out" aria-live="polite" data-calc-out>Enter your area to see how many boxes you need.</p>
       <p class="small">Tip: multiply each room's length by its width, in feet. Then choose the number of boxes in the shop.</p>
     </div>
+    <p class="shop-gate" data-shop-gate><button class="btn btn-o btn-s" type="button" data-shop-load>Show the shop</button> <span class="small">The shop uses Shopify cookies (cart). Showing it means you accept them.</span></p>
     <div class="grid g4" data-shop-examples>
       <article class="card prod">
         <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1573869908170-64b53a60d8da?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Natural red oak 3¼&quot; – Solid hardwood" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Natural red oak 3¼&quot; – Solid hardwood</h3><p class="small">¾&quot; solid hardwood, 20 sq ft box ($5.49/sq ft).</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Sample product: cart goes live after Shopify setup">Add to cart</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1598718544285-7180f670198b?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Smoked white oak 7½&quot; – Engineered" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Smoked white oak 7½&quot; – Engineered</h3><p class="small">⅝&quot; engineered, radiant-heat friendly, 24 sq ft box.</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Sample product: cart goes live after Shopify setup">Add to cart</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1575204015311-0fe377370780?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Natural oak SPC vinyl 6 mm" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Natural oak SPC vinyl 6 mm</h3><p class="small">100% waterproof, attached underlay, 22 sq ft box.</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Sample product: cart goes live after Shopify setup">Add to cart</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
       </article>
       <article class="card prod">
         <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1585128792020-803d29415281?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Rustic oak 12 mm – Floating floor" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <h3>Rustic oak 12 mm – Floating floor</h3><p class="small">AC4 click laminate, 16 sq ft box ($2.49/sq ft).</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" disabled title="Sample product: cart goes live after Shopify setup">Add to cart</button>
+        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
       </article>
     </div>
     <div class="shopify-slot" id="shopify-boutique">
       <span class="proto">Shopify shop connected (sample products)</span> The live shop appears here once you accept functional cookies.
     </div>
-    <p class="shop-gate" data-shop-gate><button class="btn btn-o btn-s" type="button" data-shop-load>Show the shop</button> <span class="small">The shop uses Shopify cookies (cart). Showing it means you accept them.</span></p>
   </div>
 </details>
 
@@ -1656,15 +1658,29 @@ footer .big em{color:var(--glow)}
             toggle:{styles:{toggle:{'background-color':'#01286b',':hover':{'background-color':'#00a3ec'},':focus':{'background-color':'#00a3ec'}}}}
           }
         });
+        [300,1200,3000].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});
       });
     }
-    if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();return;}
-    var s=document.createElement('script');s.async=true;
-    s.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    s.onload=init;document.head.appendChild(s);
+    /* Shopify calcule la hauteur de son cadre au chargement : si la section Boutique est fermée,
+       le cadre reste à 150 px et les produits sont cachés. On attend donc que la section soit ouverte,
+       et on force un recalcul à chaque ouverture. */
+    var sec=node.closest('details');
+    function start(){
+      if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();return;}
+      var s=document.createElement('script');s.async=true;
+      s.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+      s.onload=init;document.head.appendChild(s);
+    }
+    if(!sec||sec.open)start();
+    else sec.addEventListener('toggle',function once(){if(sec.open){sec.removeEventListener('toggle',once);start();}});
+    if(sec)sec.addEventListener('toggle',function(){if(sec.open)[60,600,1500].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});});
   }
-  var gate=document.querySelector('[data-shop-load]');
-  if(gate)gate.addEventListener('click',function(){var c=read()||{stats:false,marketing:false};c.functional=true;save(c);});
+  /* Tout bouton « Afficher la boutique » vaut consentement aux témoins fonctionnels (Shopify) */
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('[data-shop-load]'))return;
+    var c=read()||{stats:false,marketing:false};c.functional=true;save(c);
+    var n=document.getElementById('shopify-boutique');if(n)setTimeout(function(){n.scrollIntoView({block:'start',behavior:'smooth'});},300);
+  });
 })();
 </script>
 </body>
