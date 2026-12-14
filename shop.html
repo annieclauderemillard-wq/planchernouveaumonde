@@ -1280,7 +1280,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
     var pe=document.getElementById('picks');if(!pe)return;
     var pick=list.map(function(p,i){return i;}).filter(function(i){return (list[i].tags||[]).indexOf('vedette')>=0;});
     if(!pick.length)PICK_ORDER.forEach(function(col){
-      var i=list.findIndex(function(p){return (p.tags||[]).indexOf(col)>=0&&(p.store||p.avail);});if(i>=0)pick.push(i);});
+      var i=list.findIndex(function(p){return (p.tags||[]).indexOf(col)>=0&&(p.store||p.avail)&&p.img;});if(i>=0)pick.push(i);});
     pick=pick.slice(0,12);
     var sec=pe.closest('section');if(sec)sec.hidden=!pick.length;
     pe.innerHTML=pick.map(function(i){return card(list[i],i);}).join('');
