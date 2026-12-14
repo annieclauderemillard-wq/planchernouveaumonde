@@ -860,7 +860,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
 <div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden>
   <h2 id="cc-t">Your cookies, <em>your choice</em></h2>
-  <p>This site only uses the cookies it needs to work. With your consent, we'll also turn on the online shop (Shopify) and, where applicable, visitor statistics. Nothing optional runs before you choose, and you can change your mind anytime. <a href="#confidentialite">Privacy policy</a></p>
+  <p>This site only uses the cookies it needs to work. If we ever add visitor statistics, they will only be turned on with your consent. Nothing optional runs before you choose, and you can change your mind anytime. <a href="#confidentialite">Privacy policy</a></p>
   <div class="prefs" id="cc-prefs" hidden>
     <label class="opt"><b>Necessary</b><span class="sw"><input type="checkbox" checked disabled aria-label="Necessary cookies, always on"><span></span></span><small>Remember your cookie choice. Always on.</small></label>
     <label class="opt"><b>Functional</b><span class="sw"><input type="checkbox" name="functional" aria-label="Functional cookies"><span></span></span><small>No active tool for now.</small></label>
@@ -1125,11 +1125,11 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
   /* « Demander un prix » : ouvre le formulaire avec le produit et la quantité déjà inscrits */
   function askPrice(p){
-    var sec=document.getElementById('contact');if(!sec)return;sec.open=true;
+    var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
+    var sec=document.getElementById('contact');if(!sec){location.href='en.html?service=achat&msg='+encodeURIComponent(line)+'#contact';return;}sec.open=true;
     var sv=document.getElementById('f-service'),m=document.getElementById('f-message');
     if(sv)sv.value=L.svc;
-    if(m){var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
-      m.value=line+(m.value?'\n'+m.value:'');}
+    if(m){m.value=line+(m.value?'\n'+m.value:'');}
     setTimeout(function(){sec.scrollIntoView({behavior:'smooth',block:'start'});var f=document.getElementById(L.firstField);if(f)f.focus({preventScroll:true});},150);
   }
 
@@ -1448,7 +1448,8 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   var secB=document.getElementById('boutique');
   if(secB){if(secB.tagName!=='DETAILS')loadShop();else{secB.addEventListener('toggle',function(){if(secB.open)loadShop();});if(secB.open)loadShop();}}
   if(cartId())loadCart();
-  var c0=read();if(c0)apply(c0);else show(false);
+  /* Aucun outil optionnel actif pour l'instant : la bannière ne s'ouvre pas d'elle-même (lien « Gérer les témoins » dans le pied de page). Passer à true quand on ajoute des statistiques ou de la publicité. */
+  var OPTIONAL_ACTIVE=false;var c0=read();if(c0)apply(c0);else if(OPTIONAL_ACTIVE)show(false);
 })();
 </script>
 </body>

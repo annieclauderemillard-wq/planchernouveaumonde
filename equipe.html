@@ -715,7 +715,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
 <div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden>
   <h2 id="cc-t">Vos témoins, <em>votre choix</em></h2>
-  <p>Ce site utilise seulement les témoins nécessaires à son fonctionnement. Avec votre accord, nous activerons aussi la boutique en ligne (Shopify) et, s'il y a lieu, des statistiques de visite. Rien d'optionnel n'est activé avant votre choix, et vous pouvez le changer en tout temps. <a href="#confidentialite">Politique de confidentialité</a></p>
+  <p>Ce site utilise seulement les témoins nécessaires à son fonctionnement. Si on ajoute un jour des statistiques de visite, elles ne seront activées qu'avec votre accord. Rien d'optionnel n'est activé avant votre choix, et vous pouvez le changer en tout temps. <a href="#confidentialite">Politique de confidentialité</a></p>
   <div class="prefs" id="cc-prefs" hidden>
     <label class="opt"><b>Nécessaires</b><span class="sw"><input type="checkbox" checked disabled aria-label="Témoins nécessaires, toujours actifs"><span></span></span><small>Mémoriser votre choix de témoins. Toujours actifs.</small></label>
     <label class="opt"><b>Fonctionnels</b><span class="sw"><input type="checkbox" name="functional" aria-label="Témoins fonctionnels"><span></span></span><small>Aucun outil actif pour l'instant.</small></label>
@@ -957,11 +957,11 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
   /* « Demander un prix » : ouvre le formulaire avec le produit et la quantité déjà inscrits */
   function askPrice(p){
-    var sec=document.getElementById('contact');if(!sec)return;sec.open=true;
+    var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
+    var sec=document.getElementById('contact');if(!sec){location.href='./?service=achat&msg='+encodeURIComponent(line)+'#contact';return;}sec.open=true;
     var sv=document.getElementById('f-service'),m=document.getElementById('f-message');
     if(sv)sv.value=L.svc;
-    if(m){var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
-      m.value=line+(m.value?'\n'+m.value:'');}
+    if(m){m.value=line+(m.value?'\n'+m.value:'');}
     setTimeout(function(){sec.scrollIntoView({behavior:'smooth',block:'start'});var f=document.getElementById(L.firstField);if(f)f.focus({preventScroll:true});},150);
   }
 
@@ -1211,7 +1211,8 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   var secB=document.getElementById('boutique');
   if(secB){if(secB.tagName!=='DETAILS')loadShop();else{secB.addEventListener('toggle',function(){if(secB.open)loadShop();});if(secB.open)loadShop();}}
   if(cartId())loadCart();
-  var c0=read();if(c0)apply(c0);else show(false);
+  /* Aucun outil optionnel actif pour l'instant : la bannière ne s'ouvre pas d'elle-même (lien « Gérer les témoins » dans le pied de page). Passer à true quand on ajoute des statistiques ou de la publicité. */
+  var OPTIONAL_ACTIVE=false;var c0=read();if(c0)apply(c0);else if(OPTIONAL_ACTIVE)show(false);
 })();
 </script>
 </body>
