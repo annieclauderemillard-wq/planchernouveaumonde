@@ -413,6 +413,7 @@ label{font-weight:600;font-size:.86rem;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;font:inherit;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(21,134,202,.12);outline:0}
 textarea{min-height:120px;resize:vertical}
+.req{color:#c62828}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}fieldset .row{margin-top:8px}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:600;font-size:.86rem;margin-bottom:6px}
 .radios{display:flex;flex-wrap:wrap;gap:8px}
@@ -1409,41 +1410,37 @@ section.sec.plain>.shd .hint{color:var(--muted)}
     <div class="contact-grid">
       <!-- FORMULAIRE : GitHub Pages n'a pas de serveur. Remplacer l'action par l'adresse Formspree (ou autre) de la cliente.
            L'ajout de photos nécessite un forfait qui accepte les fichiers. -->
-      <form data-quote action="https://formspree.io/f/[ID-FORMULAIRE]" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="_language" value="fr">
+      <form data-quote action="https://formspree.io/f/[ID-FORMULAIRE]" method="post">
+        <input type="hidden" name="_subject" value="Nouvelle demande de soumission">
+        <input type="hidden" name="Type de services" data-svc-out>
         <div class="row">
-          <div><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required></div>
-          <div><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required></div>
+          <div><label for="f-prenom">Prénom <span class="req">*</span></label><input id="f-prenom" name="Prénom" placeholder="Saisissez votre prénom" autocomplete="given-name" required></div>
+          <div><label for="f-nom">Nom <span class="req">*</span></label><input id="f-nom" name="Nom" placeholder="Saisissez votre nom de famille" autocomplete="family-name" required></div>
         </div>
         <div class="row">
-          <div><label for="f-courriel">Courriel</label><input id="f-courriel" name="courriel" type="email" autocomplete="email" required></div>
-          <div><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" required></div>
-        </div>
-        <div class="row">
-          <div><label for="f-service">Service</label>
-            <select id="f-service" name="service" required>
-              <option value="">Choisir…</option>
-              <option>Installation de plancher</option>
-              <option>Sablage de plancher</option>
-              <option>Réparation de plancher</option>
-              <option>Sablage d'escalier</option>
-              <option>Achat de plancher (prix en magasin)</option>
-              <option>Autre</option>
-            </select></div>
-          <div><label for="f-ville">Ville</label><input id="f-ville" name="ville" autocomplete="address-level2" required></div>
+          <div><label for="f-courriel">Courriel <span class="req">*</span></label><input id="f-courriel" name="Courriel" type="email" placeholder="Saisissez votre adresse courriel" autocomplete="email" required></div>
+          <div><label for="f-tel">Téléphone <span class="req">*</span></label><input id="f-tel" name="Téléphone" type="tel" placeholder="(---) --- ----" autocomplete="tel" required></div>
         </div>
         <fieldset>
-          <legend>Type de projet</legend>
-          <div class="radios">
-            <label><input type="radio" name="type" value="Résidentiel" checked> Résidentiel</label>
-            <label><input type="radio" name="type" value="Commercial"> Commercial</label>
-            <label><input type="radio" name="type" value="Autre"> Autre</label>
+          <legend>Type de services <span class="req">*</span></legend>
+          <div class="radios"><label><input type="checkbox" data-svc value="Pose de plancher"> Pose de plancher</label><label><input type="checkbox" data-svc value="Sablage de plancher"> Sablage de plancher</label><label><input type="checkbox" data-svc value="Réparation de plancher"> Réparation de plancher</label></div>
+        </fieldset>
+        <div><label for="f-type">Type de projet <span class="req">*</span></label>
+          <select id="f-type" name="Type de projet" required><option value="">Type de projet</option><option value="Résidentiel">Résidentiel</option><option value="Commercial">Commercial</option><option value="Autre">Autre</option></select></div>
+        <fieldset>
+          <legend>Adresse <span class="req">*</span></legend>
+          <div class="row">
+            <div><label for="f-a1" class="sr-only">Adresse ligne 1</label><input id="f-a1" name="Adresse ligne 1" placeholder="Adresse ligne 1" autocomplete="address-line1" required></div>
+            <div><label for="f-a2" class="sr-only">Adresse ligne 2</label><input id="f-a2" name="Adresse ligne 2" placeholder="Adresse ligne 2" autocomplete="address-line2"></div>
+          </div>
+          <div class="row">
+            <div><label for="f-ville" class="sr-only">Ville</label><input id="f-ville" name="Ville" placeholder="Ville" autocomplete="address-level2" required></div>
+            <div><label for="f-cp" class="sr-only">Code postal</label><input id="f-cp" name="Code postal" placeholder="Code postal" autocomplete="postal-code" required></div>
           </div>
         </fieldset>
-        <div><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Superficie approximative, état du plancher, échéancier…"></textarea></div>
-        <div><label for="f-photos">Photos du plancher (facultatif)</label><input id="f-photos" name="photos" type="file" accept="image/*" multiple></div>
-        <label class="consent"><input type="checkbox" name="consentement" required> J'accepte que Plancher Nouveau Monde utilise ces renseignements pour préparer ma soumission et communiquer avec moi. <a href="#confidentialite">Politique de confidentialité</a></label>
-        <button class="btn btn-p" type="submit">Envoyer ma demande de soumission</button>
+        <div><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="Message" required></textarea></div>
+        <label class="consent"><input type="checkbox" name="Consentement" value="Oui" required> <span>J'accepte que Plancher Nouveau Monde utilise ces renseignements pour préparer ma soumission et communiquer avec moi. <a href="#confidentialite">Politique de confidentialité</a></span></label>
+        <button class="btn btn-p" type="submit">Envoyer</button>
         <p class="quote-ok" data-quote-ok role="status" hidden></p>
       </form>
       <div class="coords">
@@ -2012,16 +2009,17 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 })();
 </script>
 <script>(function(){var f=document.querySelector('form[data-quote]');if(!f)return;
-var qs=new URLSearchParams(location.search),map={installation:1,sablage:2,reparation:3,escaliers:4,achat:5},p=qs.get('service'),sel=f.querySelector('select[name=service]');
-if(p&&map[p]&&sel){sel.selectedIndex=map[p];}var mm=qs.get('msg'),ta=f.querySelector('textarea');if(mm&&ta)ta.value=mm;
-var live=f.getAttribute('action').indexOf('[ID')<0;if(live)return;
-var ph=f.querySelector('input[type=file]');if(ph){var w=ph.closest('div');w.innerHTML='<p class="small">Vous pourrez joindre vos photos au courriel qui s’ouvrira à l’envoi.</p>';}
-f.removeAttribute('enctype');
-f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;
-var L=["Prénom", "Nom", "Courriel", "Téléphone", "Service", "Ville", "Type de projet", "Message"],v=function(n){var el=f.querySelector('[name='+n+']:checked')||f.querySelector('[name='+n+']');return el?el.value:'';};
-var vals=[v('prenom'),v('nom'),v('courriel'),v('telephone'),v('service'),v('ville'),v('type'),v('message')];
-var body=L.map(function(l,i){return l+' : '+vals[i];}).join('\n');
-location.href='mailto:info@planchernouveaumonde.ca?subject='+encodeURIComponent('Demande de soumission – '+vals[4]+' – '+vals[0]+' '+vals[1])+'&body='+encodeURIComponent(body);
-var ok=f.querySelector('[data-quote-ok]');ok.innerHTML='<b>Votre logiciel de courriel s’est ouvert avec votre demande.</b> Il ne reste qu’à cliquer sur « Envoyer ». Vous pouvez y joindre vos photos. Rien ne s’est ouvert? Écrivez-nous à <a href="mailto:info@planchernouveaumonde.ca">info@planchernouveaumonde.ca</a> ou appelez au <a href="tel:+14388811604">(438) 881-1604</a>.';ok.hidden=false;});})();</script>
+var qs=new URLSearchParams(location.search),p=qs.get('service'),map={installation:0,sablage:1,reparation:2,escaliers:1},cbs=f.querySelectorAll('[data-svc]'),out=f.querySelector('[data-svc-out]'),opt=(p==='achat');
+if(p&&map[p]!=null)cbs[map[p]].checked=true;var mm=qs.get('msg'),ta=f.querySelector('textarea');if(mm&&ta)ta.value=mm;else if(p==='escaliers'&&ta)ta.value='Sablage et remise à neuf d’escalier. ';
+function svc(){var v=[].filter.call(cbs,function(c){return c.checked;}).map(function(c){return c.value;});out.value=v.join(', ');var ok=v.length||opt;cbs[0].setCustomValidity(ok?'':'Choisissez au moins un type de service.');return ok;}
+[].forEach.call(cbs,function(c){c.addEventListener('change',svc);});svc();
+var val=function(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value:'';};
+function subj(){return 'Nouvelle demande de soumission – '+val('Prénom')+' '+val('Nom');}
+var live=f.getAttribute('action').indexOf('[ID')<0,okEl=f.querySelector('[data-quote-ok]');
+f.addEventListener('submit',function(e){svc();if(!f.reportValidity()){e.preventDefault();return;}f.querySelector('[name=_subject]').value=subj();
+if(live){e.preventDefault();fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();svc();okEl.innerHTML='<b>Merci! Votre demande est envoyée.</b> On vous revient rapidement, du lundi au samedi de 8 h à 19 h.';okEl.hidden=false;}).catch(function(){f.submit();});return;}
+e.preventDefault();var L=['Prénom','Nom','Courriel','Téléphone','Type de services','Type de projet','Adresse ligne 1','Adresse ligne 2','Ville','Code postal','Message'];
+var body=L.map(function(l){return l+' : '+val(l);}).join('\n');
+location.href='mailto:info@planchernouveaumonde.ca?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body);okEl.innerHTML='<b>Votre logiciel de courriel s’est ouvert avec votre demande.</b> Il ne reste qu’à cliquer sur « Envoyer ». Rien ne s’est ouvert? Écrivez-nous à <a href="mailto:info@planchernouveaumonde.ca">info@planchernouveaumonde.ca</a> ou appelez au <a href="tel:+14388811604">(438) 881-1604</a>.';okEl.hidden=false;});})();</script>
 </body>
 </html>
