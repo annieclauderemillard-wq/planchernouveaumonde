@@ -582,6 +582,112 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
 .shop-page .shop-head .back{font:600 .88rem/1 var(--f);color:var(--c2);text-decoration:none}
 .shop-page .body{padding:0}
 .subnav a[aria-current="page"]{color:var(--c1);font-weight:800}
+
+/* ===== Accueil boutique : carrousel, bandeau, tuiles en photos, vedettes ===== */
+.shop-main{padding-top:0}
+.hs{position:relative;height:clamp(480px,74vh,720px);overflow:hidden;background:#061a3d;color:#fff;isolation:isolate}
+.hs-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
+.hs-s.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.hs-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 9s cubic-bezier(.2,.6,.3,1)}
+.hs-s.on img{transform:scale(1)}
+.hs-s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,24,66,.9) 0%,rgba(1,40,107,.62) 42%,rgba(1,40,107,0) 74%),linear-gradient(0deg,rgba(1,24,66,.6),rgba(1,24,66,0) 42%)}
+.hs-c{position:absolute;z-index:2;left:0;right:0;bottom:clamp(70px,11vh,120px);padding-inline:max(5vw,20px)}
+.hs-c .in{max-width:var(--max);margin:0 auto}
+.hs-c .in>*{max-width:620px}
+.hs-k{display:inline-flex;align-items:center;gap:10px;font:700 .74rem/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:#bfe9ff;margin-bottom:18px}
+.hs-k::before{content:"";width:34px;height:3px;background:var(--c3)}
+.hs h1,.hs h2{font:800 clamp(2.4rem,5.6vw,4.6rem)/1.02 var(--disp);letter-spacing:-.035em;color:#fff;margin:0 0 18px}
+.hs h1 em,.hs h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:#7fd6ff;letter-spacing:-.01em}
+.hs p{font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.55;color:#e3eefb;margin:0 0 28px;max-width:32em}
+.hs .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hs .btn{min-height:50px;padding:0 24px;border-radius:999px;font:700 .95rem/1 var(--f);display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;border:2px solid transparent;transition:transform .25s var(--ease),background .2s}
+.hs .hs-b1{background:var(--c3);color:#fff}.hs .hs-b1:hover{background:#fff;color:var(--c1);transform:translateY(-2px)}
+.hs .hs-b2{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.hs .hs-b2:hover{background:rgba(255,255,255,.14)}
+.hs-s .hs-c .in>*{opacity:0;transform:translateY(24px)}
+.hs-s.on .hs-c .in>*{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hs-s.on .hs-c .in>:nth-child(2){transition-delay:.12s}.hs-s.on .hs-c .in>:nth-child(3){transition-delay:.24s}.hs-s.on .hs-c .in>:nth-child(4){transition-delay:.36s}
+.hs-ui{position:absolute;z-index:3;left:0;right:0;bottom:28px;padding-inline:max(5vw,20px)}
+.hs-ui .in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:18px}
+.hs-dots{display:flex;gap:8px;flex:1;max-width:340px}
+.hs-dots button{flex:1;height:22px;position:relative;background:none;border:0;padding:0;cursor:pointer}
+.hs-dots button::before,.hs-dots button i{content:"";position:absolute;left:0;right:0;top:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.3)}
+.hs-dots button i{right:auto;width:0;background:var(--c3)}
+.hs-dots button.on i{animation:hsfill 7s linear forwards}.hs.paused .hs-dots button.on i{animation-play-state:paused}
+.hs-dots button.done i{width:100%}
+@keyframes hsfill{to{width:100%}}
+.hs-n{font:700 .8rem var(--f);letter-spacing:.12em;color:#e3eefb;font-variant-numeric:tabular-nums}
+.hs-ar{display:flex;gap:8px;margin-left:auto}
+.hs-ar button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(1,40,107,.3);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.hs-ar button:hover{background:var(--c3);border-color:var(--c3)}.hs-ar svg{width:18px;height:18px}
+@media(max-width:760px){
+ .hs{height:max(560px,calc(100svh - 150px))}
+ .hs-s img,.hs-s.on img{height:56%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);transform:none}
+ .hs-s::after{background:linear-gradient(0deg,#01286b 0%,rgba(1,40,107,.85) 45%,rgba(1,40,107,0) 62%)}
+ .hs-c{bottom:84px}
+ .hs h1,.hs h2{font-size:clamp(2rem,9vw,2.6rem);margin-bottom:12px}
+ .hs p{font-size:.95rem;margin-bottom:18px}
+ .hs .acts{flex-wrap:nowrap;gap:8px}.hs .btn{min-height:46px;padding:0 16px;font-size:.88rem;flex:1 1 auto;justify-content:center}
+ .hs-ar{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hs-s img,.hs-s.on img{transform:none;transition:none}.hs-dots button.on i{animation:none;width:100%}}
+.promise{background:var(--c1);color:#e3eefb;overflow:hidden}
+.promise ul{list-style:none;margin:0 auto;padding:16px max(5vw,20px);max-width:var(--max);display:flex;justify-content:space-between;gap:28px}
+.promise li{flex:none;display:flex;align-items:center;gap:10px;font:600 .88rem var(--f);white-space:nowrap}
+.promise li.dup{display:none}
+.promise svg{width:22px;height:22px;color:var(--c3);flex:none}
+@media(max-width:1100px){.promise ul{justify-content:flex-start;width:max-content;gap:44px;padding-inline:20px;animation:marq 30s linear infinite}.promise li.dup{display:flex}.promise:hover ul{animation-play-state:paused}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.promise ul{animation:none;overflow-x:auto;width:auto}}
+.sband{padding:clamp(40px,6vw,76px) 0 0}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.shead h2{margin:0;font:800 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--disp);letter-spacing:-.03em;color:var(--c1)}
+.shead h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--c2)}
+.shead p{margin:6px 0 0;color:var(--muted)}
+.shead .nav2{display:flex;gap:8px;align-items:center}
+.shead .nav2 a{color:var(--c2);font-weight:700;font-size:.9rem;margin-right:8px;white-space:nowrap;text-decoration:none}
+.rbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--c1);transition:background .2s,border-color .2s}
+.rbtn:hover{border-color:var(--c1);background:var(--ice)}.rbtn svg{width:17px;height:17px}
+.rail{display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px max(5vw,20px) 10px;margin-inline:calc(-1*max(5vw,20px));scroll-padding-inline:max(5vw,20px)}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.tiles{grid-auto-columns:clamp(220px,23vw,300px)}
+.tile2{position:relative;display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--c1);color:#fff;text-align:left;font:inherit}
+.tile2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile2::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,24,66,.88),rgba(1,40,107,.15) 55%,rgba(1,40,107,0));transition:opacity .3s}
+.tile2:hover img{transform:scale(1.07)}
+.tile2 .t{position:absolute;z-index:1;left:20px;right:20px;bottom:18px}
+.tile2 .bar{display:inline-block;background:var(--c3);font:800 .68rem/1 var(--f);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:6px;margin-bottom:10px}
+.tile2 b{display:block;font:800 1.5rem/1.08 var(--disp);letter-spacing:-.02em;margin-bottom:6px}
+.tile2 small{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;color:#dbe8f7}
+.tile2 small i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);transition:background .25s,transform .25s}
+.tile2:hover small i{background:var(--c3);transform:translateX(3px)}
+.tile2:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.tiles.wide{grid-auto-columns:clamp(260px,30vw,390px)}.tiles.wide .tile2{aspect-ratio:4/3}
+.picks{grid-auto-columns:clamp(240px,24vw,290px)}
+.picks .prod{background:#fff;border:1px solid var(--line);padding:12px}
+.prod .ph .sw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+.prod .ph .swl{position:absolute;z-index:2;right:8px;bottom:8px;background:rgba(255,255,255,.88);color:var(--ink2);font:600 .64rem/1 var(--f);padding:4px 7px;border-radius:5px}
+.prod .ph img,.prod .ph .sw{transition:transform .6s var(--ease)}.prod:hover .ph img,.prod:hover .ph .sw{transform:scale(1.05)}
+.cat-head{margin:clamp(44px,6vw,80px) 0 18px;scroll-margin-top:140px}
+.cat-head h2{margin:0;font:800 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--disp);letter-spacing:-.03em;color:var(--c1)}
+.cat-head h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--c2)}
+.cat-head p{margin:6px 0 0;color:var(--muted)}
+@media(max-width:700px){.tiles{grid-auto-columns:64vw}.tiles.wide{grid-auto-columns:78vw}.picks{grid-auto-columns:72vw}.shead .rbtn{display:none}.tile2 b{font-size:1.3rem}}
+
+/* ---------- 3 onglets ---------- */
+.subnav.tabs ul{justify-content:center;gap:6px;padding-bottom:10px}
+.subnav.tabs a{font-size:.98rem;font-weight:700;padding:8px 18px;border-radius:999px;color:var(--ink2)}
+.subnav.tabs a::after{display:none}
+.subnav.tabs a:hover{background:var(--ice);color:var(--c1)}
+.subnav.tabs a[aria-current="page"]{background:var(--c1);color:#fff}
+.page-plain{padding:clamp(28px,5vw,56px) 0 20px}
+.page-plain .ph1{margin:0 0 6px;font:800 clamp(2rem,4.8vw,3.4rem)/1.03 var(--disp);letter-spacing:-.035em;color:var(--c1)}
+.page-plain .ph1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--c2)}
+.page-plain .lead{color:var(--ink2);font-size:1.08rem;max-width:44em;margin:0 0 10px}
+section.sec.plain{margin-top:clamp(22px,3vw,36px)}
+section.sec.plain>.shd{padding:0 0 14px}
+section.sec.plain>.shd h2{margin:0}
+section.sec.plain>.shd .hint{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -595,31 +701,38 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
       <span aria-current="true" lang="en">EN</span>
     </nav>
     <button class="btn btn-o btn-s acct-btn" type="button" data-acct-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">My account</span></button>
-    <a class="btn btn-o btn-s" href="shop.html" aria-current="page">Shop</a>
     <a class="btn btn-o btn-s" href="tel:+14388811604">Call</a>
     <a class="btn btn-p btn-s" href="en.html#contact">Free quote <span class="arr" aria-hidden="true">→</span></a>
   </div>
-  <nav class="subnav" aria-label="Page sections">
-    <ul>
-      <li><a href="en.html#services">Services</a></li>
-      <li><a href="en.html#realisations">Projects</a></li>
-      <li><a href="en.html#planchers">Flooring</a></li>
-      <li><a href="shop.html" aria-current="page">Shop</a></li>
-      <li><a href="en.html#prix">Pricing</a></li>
-      <li><a href="en.html#equipe">Team</a></li>
-      <li><a href="en.html#avis">Reviews</a></li>
-      <li><a href="en.html#villes">Service area</a></li>
-      <li><a href="en.html#faq">FAQ</a></li>
-      <li><a href="en.html#contact">Contact</a></li>
-    </ul>
+  <nav class="subnav tabs" aria-label="Site pages">
+    <ul><li><a href="en.html">Services</a></li><li><a href="shop.html" aria-current="page">Shop</a></li><li><a href="team.html">Our team</a></li></ul>
   </nav>
 </header>
 
 
 <main id="contenu" class="secs shop-main">
-<section class="sec shop-page" id="boutique" aria-labelledby="h1">
+<section class="hs" aria-roledescription="carousel" aria-label="Featured">
+ <div class="hs-s on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+  <img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/projet-01-01_result-scaled.webp" alt="" style="object-position:50% 60%" fetchpriority="high">
+  <div class="hs-c"><div class="in"><span class="hs-k">Online shop · Plancher Nouveau Monde</span><h1 id="h1">The right floor, <em>picked by pros</em></h1><p>Vinyl, laminate, engineered and hardwood flooring selected by our team of installers. Pickup in Saint-Blaise-sur-Richelieu or delivery.</p><div class="acts"><a class="btn hs-b1" href="#catalogue">Shop now</a><a class="btn hs-b2" href="#calculateur">Calculate my boxes</a></div></div></div>
+ </div>
+<div class="hs-s" role="group" aria-roledescription="slide" aria-label="2 of 3">
+  <img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/plancher-en-vinyle.webp" alt="" style="object-position:60% 40%" loading="lazy">
+  <div class="hs-c"><div class="in"><span class="hs-k">Kids, pets, basements</span><h2>Made for <em>real life</em></h2><p>Water-resistant, easy-care vinyl and laminate flooring for every room in the house.</p><div class="acts"><button class="btn hs-b1" type="button" data-goprof="famille">Families and pets</button><button class="btn hs-b2" type="button" data-goprof="sous-sol">Basements</button></div></div></div>
+ </div>
+<div class="hs-s" role="group" aria-roledescription="slide" aria-label="3 of 3">
+  <img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2023/02/received_1345580609304995.jpeg" alt="" style="object-position:50% 70%" loading="lazy">
+  <div class="hs-c"><div class="in"><span class="hs-k">Premium</span><h2>The warmth of <em>real wood</em></h2><p>Planchers des Appalaches hardwood and Fuzion engineered wood. Hardwood is priced in store: ask us for your price.</p><div class="acts"><button class="btn hs-b1" type="button" data-goprof="haut">See premium floors</button><a class="btn hs-b2" href="en.html#contact">Talk to an expert</a></div></div></div>
+ </div>
+ <div class="hs-ui"><div class="in"><div class="hs-dots"><button type="button" aria-label="1 of 3"><i></i></button><button type="button" aria-label="2 of 3"><i></i></button><button type="button" aria-label="3 of 3"><i></i></button></div><span class="hs-n">01 / 03</span><div class="hs-ar"><button type="button" data-hsgo="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-hsgo="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+</section>
+<div class="promise"><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RBQ licence 5788-5592-01</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Pickup in Saint-Blaise-sur-Richelieu or delivery</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Box calculator on every product</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2z"/></svg>Advice from our installers</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Shopify</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RBQ licence 5788-5592-01</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Pickup in Saint-Blaise-sur-Richelieu or delivery</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Box calculator on every product</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2z"/></svg>Advice from our installers</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Shopify</li></ul></div>
+<section class="sband"><div class="wrap"><div class="shead"><div><h2>Shop by type</h2><p>From the most water-resistant to the most refined.</p></div><div class="nav2"><a href="#catalogue" data-goall>See all</a><button class="rbtn" type="button" data-rail="r-types" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="r-types" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail tiles" id="r-types"><button class="tile2" type="button" data-gotype="Vinyle"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/plancher-en-vinyle.webp" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><b>Vinyl</b><small><span>100% water-resistant · <span data-count-type="Vinyle"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-gotype="Flottant"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/bois-flottant.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><b>Laminate</b><small><span>Quick install, great value · <span data-count-type="Flottant"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-gotype="Ingénierie"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/Bois-d_ingenierie-1.webp" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><b>Engineered wood</b><small><span>Real wood, more stable · <span data-count-type="Ingénierie"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-gotype="Bois franc"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2023/02/received_1345580609304995.jpeg" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><b>Hardwood</b><small><span>Priced in store · <span data-count-type="Bois franc"></span></span><i aria-hidden="true">→</i></small></span></button></div></div></section>
+<section class="sband"><div class="wrap"><div class="shead"><div><h2>By project</h2><p>Tell us where your floor is going, we'll show you the right choices.</p></div><div class="nav2"><button class="rbtn" type="button" data-rail="r-profs" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="r-profs" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail tiles wide" id="r-profs"><button class="tile2" type="button" data-goprof="famille"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/bois-flottant.png" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><span class="bar">By project</span><b>Families and pets</b><small><span>Tough and easy to clean · <span data-count-prof="famille"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-goprof="sous-sol"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2026/01/plancher-en-vinyle.webp" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><span class="bar">By project</span><b>Basements and wet areas</b><small><span>Waterproof, over concrete · <span data-count-prof="sous-sol"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-goprof="locatif"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/projet-01-01_result-scaled.webp" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><span class="bar">By project</span><b>Plexes and rentals</b><small><span>Durable, great value · <span data-count-prof="locatif"></span></span><i aria-hidden="true">→</i></small></span></button><button class="tile2" type="button" data-goprof="haut"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/projet-04-01_result-scaled.webp" alt="" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="t"><span class="bar">By project</span><b>Premium</b><small><span>Real wood, warmth and value · <span data-count-prof="haut"></span></span><i aria-hidden="true">→</i></small></span></button></div></div></section>
+<section class="sband" hidden><div class="wrap"><div class="shead"><div><h2>Our favourites</h2><p>A selection of popular products, ready to order.</p></div><div class="nav2"><button class="rbtn" type="button" data-rail="picks" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rbtn" type="button" data-rail="picks" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail picks" id="picks"></div></div></section>
+<section class="sec shop-page" id="boutique" aria-label="Shop">
   <div class="wrap">
-  <div class="shop-head"><a class="back" href="en.html">← Back to services</a><h1 id="h1">Shop: <em>flooring</em> and products</h1><p class="hint">Hardwood, engineered, floating, vinyl, tile · Pickup in Saint-Blaise or delivery</p></div>
+  <div class="cat-head" id="catalogue"><h2>The full <em>catalogue</em></h2><p>Hardwood, engineered, floating, vinyl, tile · Pickup in Saint-Blaise or delivery</p></div>
   <div class="body">
     <p class="intro">Order your flooring online by the box, with secure checkout. Pick up at our Saint-Blaise-sur-Richelieu store or get it delivered. Some products are sold at in-store prices only: just ask us for a price.</p>
     <div class="calc" id="calculateur">
@@ -853,7 +966,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
        sinon le premier « NN pi² » trouvé dans le titre ou la description.
      - Les prix du magasin (Shopify POS) se gèrent à part : marché « Commerce de détail » (POS Pro). */
   var SHOP={domain:'plancher-nouveau-monde-4dv0qnij.myshopify.com',token:'1fbe42126ea072416693d595aa255beb',collection:'341954494636',api:'2026-07',hide:'prix-magasin'};
-  var L={"profLabel": "By project", "acct": "My account", "rec": "Recommended for you", "left": "{n} more", "area": "Approximate area (sq ft)", "lang": "EN", "loc": "en-CA", "sqft": "sq ft", "box": "box", "boxes": "boxes", "example": "Example", "storeBadge": "In-store price", "soldOut": "Sold out", "storePrice": "In-store price", "boxOf": "{n} sq ft box", "perBox": "per {n} sq ft box", "ask": "Ask for a price", "less": "One box less", "more": "One box more", "qty": "Number of boxes", "add": "Add to cart", "addDemo": "Show the shop", "adding": "Adding…", "added": "Added ✓", "error": "Sorry, that didn't work. Please try again or call us at (438) 881-1604.", "down": "The online shop is temporarily unavailable. Call us at (438) 881-1604: we can take your order by phone.", "filterLabel": "Filter by floor type", "all": "All", "forArea": "For {a} sq ft: {n}, or {t} sq ft", "calcOut": "Area to order: {t} ({a} sq ft + {w}% allowance). The number of boxes and the total show under each product.", "cart": "Cart", "remove": "Remove", "empty": "Your cart is empty.", "svc": "Flooring purchase (in-store price)", "askLine": "Price request: {p}", "firstField": "f-prenom"};
+  var L={"swatch": "Colour preview", "nProducts": "{n} products", "profLabel": "By project", "acct": "My account", "rec": "Recommended for you", "left": "{n} more", "area": "Approximate area (sq ft)", "lang": "EN", "loc": "en-CA", "sqft": "sq ft", "box": "box", "boxes": "boxes", "example": "Example", "storeBadge": "In-store price", "soldOut": "Sold out", "storePrice": "In-store price", "boxOf": "{n} sq ft box", "perBox": "per {n} sq ft box", "ask": "Ask for a price", "less": "One box less", "more": "One box more", "qty": "Number of boxes", "add": "Add to cart", "addDemo": "Show the shop", "adding": "Adding…", "added": "Added ✓", "error": "Sorry, that didn't work. Please try again or call us at (438) 881-1604.", "down": "The online shop is temporarily unavailable. Call us at (438) 881-1604: we can take your order by phone.", "filterLabel": "Filter by floor type", "all": "All", "forArea": "For {a} sq ft: {n}, or {t} sq ft", "calcOut": "Area to order: {t} ({a} sq ft + {w}% allowance). The number of boxes and the total show under each product.", "cart": "Cart", "remove": "Remove", "empty": "Your cart is empty.", "svc": "Flooring purchase (in-store price)", "askLine": "Price request: {p}", "firstField": "f-prenom"};
   /* Produits à prix magasin qui ne sont PAS publiés sur le canal du site (prix confidentiel). */
   var VITRINE=[];
   /* Exemples affichés avant le chargement de la vraie boutique (prototype). */
@@ -881,7 +994,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
     if(p.demo)badges+='<span class="badge">'+L.example+'</span>';
     if(p.store)badges+='<span class="badge store">'+L.storeBadge+'</span>';
     else if(!p.avail)badges+='<span class="badge out">'+L.soldOut+'</span>';
-    var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.alt||p.title)+'" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true">':'';
+    var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.alt||p.title)+'" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true">':'<img class="sw" src="'+swatch(p)+'" alt="" width="600" height="600" loading="lazy"><span class="swl">'+L.swatch+'</span>';
     var price=p.store
       ?'<p class="price store"><b>'+L.storePrice+'</b>'+(p.pi2?' · '+L.boxOf.replace('{n}',num(p.pi2)):'')+'</p>'
       :'<p class="price">'+(p.pi2?'<b>'+money(p.price/p.pi2)+'</b>/'+L.sqft+' · '+money(p.price)+' '+L.perBox.replace('{n}',num(p.pi2)):'<b>'+money(p.price)+'</b> / '+L.box)+'</p>';
@@ -902,7 +1015,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
     filtersEl.setAttribute('aria-label',L.filterLabel);
     filtersEl.innerHTML=['<button class="chip" type="button" data-filter="" aria-pressed="'+!filter+'">'+L.all+'</button>']
       .concat(types.map(function(t){return '<button class="chip" type="button" data-filter="'+esc(t)+'" aria-pressed="'+(filter===t)+'">'+esc(t)+'</button>';})).join('');
-    drawProfs();applyFilter();refreshCalcs(true);
+    drawProfs();applyFilter();refreshCalcs(true);drawHome(list);
   }
   function applyFilter(){
     var k=0,tot=0;if(!shown)shown=PAGE;
@@ -924,7 +1037,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
     });
   }
 
-  if(grid)grid.addEventListener('click',function(e){
+  function onShopClick(e){
     var s=e.target.closest('[data-step]');
     if(s){var q=s.parentNode.querySelector('[data-qty]');q.value=Math.max(1,(parseInt(q.value,10)||1)+(+s.getAttribute('data-step')));return;}
     var a=e.target.closest('[data-add]');
@@ -936,7 +1049,9 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
       return;}
     var k=e.target.closest('[data-ask]');
     if(k)askPrice(items[+k.getAttribute('data-ask')]);
-  });
+  }
+  if(grid)grid.addEventListener('click',onShopClick);
+  var picksEl=document.getElementById('picks');if(picksEl)picksEl.addEventListener('click',onShopClick);
   if(filtersEl)filtersEl.addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(!b)return;filter=b.getAttribute('data-filter');shown=PAGE;applyFilter();});
 
   /* « Demander un prix » : ouvre le formulaire avec le produit et la quantité déjà inscrits */
@@ -974,7 +1089,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
       var out=pg.nodes.map(function(n){
         var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
         return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:n.featuredImage&&n.featuredImage.url,alt:n.featuredImage&&n.featuredImage.altText,
-                pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
+                pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),tags:n.tags,price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
       });
       return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
     });
@@ -1031,6 +1146,75 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
   dlg.addEventListener('change',function(e){var i=e.target.closest('[data-line-input]');if(i)updateLine(i.getAttribute('data-line-input'),Math.max(0,parseInt(i.value,10)||0));});
 
 
+
+  /* ----- Accueil boutique : carrousel ----- */
+  (function(){
+    var hs=document.querySelector('.hs');if(!hs)return;
+    var sl=[].slice.call(hs.querySelectorAll('.hs-s')),dots=[].slice.call(hs.querySelectorAll('.hs-dots button')),num=hs.querySelector('.hs-n'),cur=0,t=null;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i){cur=(i+sl.length)%sl.length;
+      sl.forEach(function(s,k){s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',String(k!==cur));});
+      dots.forEach(function(d,k){d.classList.remove('on','done');if(k<cur)d.classList.add('done');d.setAttribute('aria-current',String(k===cur));});
+      if(dots[cur]){void dots[cur].offsetWidth;dots[cur].classList.add('on');}
+      if(num)num.textContent=String(cur+1).padStart(2,'0')+' / '+String(sl.length).padStart(2,'0');
+      clearTimeout(t);if(!reduce)t=setTimeout(function(){if(!hs.classList.contains('paused'))go(cur+1);else go(cur);},7000);}
+    hs.addEventListener('click',function(e){var b=e.target.closest('[data-hsgo]');if(b)go(cur+(+b.getAttribute('data-hsgo')));var d=e.target.closest('.hs-dots button');if(d)go(dots.indexOf(d));});
+    hs.addEventListener('mouseenter',function(){hs.classList.add('paused');});hs.addEventListener('mouseleave',function(){hs.classList.remove('paused');go(cur);});
+    var x0=null;hs.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    hs.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null;});
+    sl.forEach(function(s){var im=s.querySelector('img');if(im)im.addEventListener('error',function(){im.hidden=true;});});
+    go(0);
+  })();
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-rail]');if(!b)return;var r=document.getElementById(b.getAttribute('data-rail'));if(r)r.scrollBy({left:(+b.getAttribute('data-dir'))*r.clientWidth*.8,behavior:'smooth'});});
+  /* ----- Aller au catalogue filtré (tuiles, boutons du carrousel) ----- */
+  function toCatalogue(){var h=document.getElementById('catalogue');if(h)setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'});},30);}
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-goprof]'),ty=e.target.closest('[data-gotype]'),all=e.target.closest('[data-goall]');
+    if(!p&&!ty&&!all)return;e.preventDefault();
+    if(p){prof=p.getAttribute('data-goprof');filter='';}
+    else if(ty){filter=ty.getAttribute('data-gotype');prof='';}
+    else{filter='';prof='';}
+    shown=PAGE;if(items.length){drawProfs();applyFilter();}toCatalogue();
+  });
+  /* ----- Aperçu de teinte (produits sans photo) : lattes dessinées selon le nom de la couleur ----- */
+  var TONES=[[/gr[ae]y|gris|slate|storm|ash|steel|stone|quarry|zircon|polar|vapou?r|mist|fog|smoke|shadow|cloud|rain|monsoon|sea|ocean|silver|pewter|radar|flagstone|tidepool|gullwing|dolomie|graphite|charcoal|harbou?r|pebble|coast/i,[32,7,60]],
+    [/white|blanc|snow|opale?|crema|cream|oat|almond|linen|percale|ivory|natur|april|organza|modal|mykonos|crete|vanilla|sand|salt|shore|whisper|faint|pale|frost|chalk|bright|beach|breeze|mist/i,[36,28,80]],
+    [/brown|roast|walnut|noyer|cappuccino|cuir|auburn|brul|ember|espresso|mocha|cocoa|chocolat|burrow|canyon|dark|ebony|jasper|morchello|royal|cognac|sonora|rosewood|merisier|chestnut|java|tobacco/i,[22,42,33]],
+    [/gold|gilded|honey|amber|tawny|chardonnay|latt|quinoa|caramel|butter|tuscan|summer|sun|blaze|provence|wheat|harvest|toffee|maple|érable|rye|amis/i,[33,55,60]]];
+  function hsh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function prng(seed){return function(){seed=Math.imul(seed^seed>>>15,seed|1);seed^=seed+Math.imul(seed^seed>>>7,seed|61);return((seed^seed>>>14)>>>0)/4294967296;};}
+  function swatch(p){
+    var name=(p.title||'').split(/[–—]/)[0],r=prng(hsh(p.title||'x')),tone=null;
+    for(var i=0;i<TONES.length&&!tone;i++)if(TONES[i][0].test(name))tone=TONES[i][1];
+    if(!tone)tone=[26+r()*14,30+r()*20,44+r()*20];
+    var h=tone[0],s=tone[1],l=tone[2],tile=/\btile\b|tuile|céramique/i.test(p.title||'')||p.type==='Céramique',o=[];
+    function c(dl,ds){return 'hsl('+h.toFixed(0)+','+Math.max(0,s+(ds||0)).toFixed(0)+'%,'+Math.min(95,Math.max(8,l+dl)).toFixed(0)+'%)';}
+    if(tile){var n=2,sz=300;for(var a=0;a<n;a++)for(var b=0;b<n;b++){o.push('<rect x="'+(a*sz+3)+'" y="'+(b*sz+3)+'" width="'+(sz-6)+'" height="'+(sz-6)+'" fill="'+c((r()-.5)*6)+'"/>');
+        for(var k=0;k<14;k++)o.push('<circle cx="'+(a*sz+r()*sz).toFixed(0)+'" cy="'+(b*sz+r()*sz).toFixed(0)+'" r="'+(10+r()*60).toFixed(0)+'" fill="'+c((r()-.5)*14)+'" opacity=".35"/>');}
+      return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="'+c(-22)+'"/><filter id="b"><feGaussianBlur stdDeviation="14"/></filter><g filter="url(#b)">'+o.join('').replace(/<rect[^>]*>/g,'')+'</g>'+o.filter(function(x){return x.indexOf('<rect')===0;}).map(function(x){return x.replace('fill','opacity=".9" fill');}).join('')+'<g filter="url(#b)" opacity=".7">'+o.filter(function(x){return x.indexOf('<circle')===0;}).join('')+'</g></svg>');}
+    var rows=7,rh=600/rows;
+    for(var y=0;y<rows;y++){var x=-r()*300;
+      while(x<600){var w=230+r()*260,dl=(r()-.5)*12;
+        o.push('<rect x="'+x.toFixed(0)+'" y="'+(y*rh).toFixed(1)+'" width="'+w.toFixed(0)+'" height="'+(rh-2).toFixed(1)+'" fill="'+c(dl)+'"/>');
+        for(var g=0;g<4;g++){var gy=y*rh+6+r()*(rh-12),amp=2+r()*4;
+          o.push('<path d="M'+x.toFixed(0)+' '+gy.toFixed(1)+' q'+(w/4).toFixed(0)+' '+(-amp).toFixed(1)+' '+(w/2).toFixed(0)+' 0 t'+(w/2).toFixed(0)+' 0" stroke="'+c(dl-14,6)+'" stroke-width="'+(1+r()*1.6).toFixed(1)+'" fill="none" opacity="'+(.25+r()*.35).toFixed(2)+'"/>');}
+        if(r()<.35){var kx=x+30+r()*(w-60),ky=y*rh+rh/2;o.push('<ellipse cx="'+kx.toFixed(0)+'" cy="'+ky.toFixed(0)+'" rx="'+(6+r()*8).toFixed(0)+'" ry="'+(3+r()*3).toFixed(0)+'" fill="'+c(dl-22,8)+'" opacity=".45"/>');}
+        x+=w+2;}}
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice"><rect width="600" height="600" fill="'+c(-30)+'"/>'+o.join('')+'<rect width="600" height="600" fill="url(#l)"/><defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs></svg>');
+  }
+  /* ----- Produits vedettes et compteurs des tuiles ----- */
+  var PICK_ORDER=['Victoria','Velvet Grove','Outer Banks Clic','Beaux Arts','Nautiq Pro','FuzGuard','Dynamix XL Plank','NxWood Pro','XtremeWood Nova','SmartDrop Elite+','Dynamix Grande Plank','Dynamix Platinum','Signature','Alta Moda'];
+  function drawHome(list){
+    [].forEach.call(document.querySelectorAll('[data-count-type]'),function(el){var k=el.getAttribute('data-count-type');el.textContent=L.nProducts.replace('{n}',list.filter(function(p){return p.type===k;}).length);});
+    [].forEach.call(document.querySelectorAll('[data-count-prof]'),function(el){var k=el.getAttribute('data-count-prof');el.textContent=L.nProducts.replace('{n}',list.filter(function(p){return (p.prof||[]).indexOf(k)>=0;}).length);});
+    var pe=document.getElementById('picks');if(!pe)return;
+    var pick=list.map(function(p,i){return i;}).filter(function(i){return (list[i].tags||[]).indexOf('vedette')>=0;});
+    if(!pick.length)PICK_ORDER.forEach(function(col){
+      var i=list.findIndex(function(p){return (p.tags||[]).indexOf(col)>=0&&(p.store||p.avail);});if(i>=0)pick.push(i);});
+    pick=pick.slice(0,12);
+    var sec=pe.closest('section');if(sec)sec.hidden=!pick.length;
+    pe.innerHTML=pick.map(function(i){return card(list[i],i);}).join('');
+  }
   /* ---------- Profils de projet (filtres) ----------
      Règles par type et par collection ; Marie-Claude peut aussi ajouter l'étiquette
      profil-famille, profil-sous-sol, profil-locatif ou profil-haut à un produit dans Shopify. */

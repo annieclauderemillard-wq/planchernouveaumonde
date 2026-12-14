@@ -582,6 +582,21 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
 .shop-page .shop-head .back{font:600 .88rem/1 var(--f);color:var(--c2);text-decoration:none}
 .shop-page .body{padding:0}
 .subnav a[aria-current="page"]{color:var(--c1);font-weight:800}
+
+/* ---------- 3 onglets ---------- */
+.subnav.tabs ul{justify-content:center;gap:6px;padding-bottom:10px}
+.subnav.tabs a{font-size:.98rem;font-weight:700;padding:8px 18px;border-radius:999px;color:var(--ink2)}
+.subnav.tabs a::after{display:none}
+.subnav.tabs a:hover{background:var(--ice);color:var(--c1)}
+.subnav.tabs a[aria-current="page"]{background:var(--c1);color:#fff}
+.page-plain{padding:clamp(28px,5vw,56px) 0 20px}
+.page-plain .ph1{margin:0 0 6px;font:800 clamp(2rem,4.8vw,3.4rem)/1.03 var(--disp);letter-spacing:-.035em;color:var(--c1)}
+.page-plain .ph1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--c2)}
+.page-plain .lead{color:var(--ink2);font-size:1.08rem;max-width:44em;margin:0 0 10px}
+section.sec.plain{margin-top:clamp(22px,3vw,36px)}
+section.sec.plain>.shd{padding:0 0 14px}
+section.sec.plain>.shd h2{margin:0}
+section.sec.plain>.shd .hint{color:var(--muted)}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1142,23 +1157,11 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
       <a href="en.html" hreflang="en-CA" lang="en" data-langswitch>EN</a>
     </nav>
     <button class="btn btn-o btn-s acct-btn" type="button" data-acct-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">Mon compte</span></button>
-    <a class="btn btn-o btn-s" href="boutique.html">Boutique</a>
     <a class="btn btn-o btn-s" href="tel:+14388811604">Appeler</a>
     <a class="btn btn-p btn-s" href="#contact">Soumission gratuite <span class="arr" aria-hidden="true">→</span></a>
   </div>
-  <nav class="subnav" aria-label="Sections de la page">
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#realisations">Réalisations</a></li>
-      <li><a href="#planchers">Planchers</a></li>
-      <li><a href="boutique.html">Boutique</a></li>
-      <li><a href="#prix">Prix</a></li>
-      <li><a href="#equipe">Équipe</a></li>
-      <li><a href="#avis">Avis</a></li>
-      <li><a href="#villes">Villes</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+  <nav class="subnav tabs" aria-label="Pages du site">
+    <ul><li><a href="./" aria-current="page">Services</a></li><li><a href="boutique.html">Boutique</a></li><li><a href="equipe.html">Notre équipe</a></li></ul>
   </nav>
 </header>
 
@@ -1351,42 +1354,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
   </div>
 </details>
 
-<details class="sec" id="equipe">
-  <summary><span><h2>Notre <em>équipe</em></h2><span class="hint">Entrepreneur certifié RBQ et CCQ</span></span><span class="chev" aria-hidden="true">→</span></summary>
-  <div class="body">
-    <div class="team-photo"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/equipe-plancher-nouveau-monde_result-scaled.webp" alt="L'équipe de Plancher Nouveau Monde" width="1600" height="900" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-    <p class="swipe-hint" aria-hidden="true">Glissez pour voir la suite →</p>
-    <div class="grid g4 team">
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/marie-plancher-nouveau-monde_result.webp" alt="Marie-Claude, présidente de Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Marie-Claude</h3><p>Présidente et chef de projets</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/david-plancher-nouveau-monde_result.webp" alt="David, chef d'équipe chez Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>David</h3><p>Chef d'équipe</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/jays-plancher-nouveau-monde_result.webp" alt="Jays, charpentier-menuisier chez Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Jays</h3><p>Charpentier-menuisier</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/tommy-plancher-nouveau-monde_result.webp" alt="Tommy, membre de l'équipe Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Tommy</h3><p>[Titre] <span class="proto">À confirmer</span></p></article>
-    </div>
-    <h3 style="margin-top:26px">Nos engagements</h3>
-    <ul class="promise">
-      <li>Chaque étape est vérifiée par la direction</li>
-      <li>Respect des délais convenus</li>
-      <li>Chantier propre, du début à la fin</li>
-      <li>Entrepreneur certifié RBQ (licence 5788-5592-01) et CCQ (950390)</li>
-    </ul>
-  </div>
-</details>
 
-<details class="sec" id="avis">
-  <summary><span><h2>Avis de nos <em>clients</em></h2><span class="hint">Ce qu'ils disent de nos planchers</span></span><span class="chev" aria-hidden="true">→</span></summary>
-  <div class="body">
-    <p class="swipe-hint" aria-hidden="true">Glissez pour voir la suite →</p>
-    <div class="revs">
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Service impeccable du début à la fin. Professionnels, efficaces et un résultat magnifique. »</p></blockquote><figcaption>Sophie H.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Travail de grande qualité, communication rapide et résultats au-delà de nos attentes. Je recommande fortement. »</p></blockquote><figcaption>Julia K.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Ponctuels, minutieux et un service clé en main. Nos planchers semblent neufs. »</p></blockquote><figcaption>Jean-Sébastien D.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Réparations et sablage réalisés en seulement deux jours. Le résultat est au-delà de nos attentes. »</p></blockquote><figcaption>Suzanne M.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Excellent service, rapide et courtois. Notre plancher a retrouvé sa beauté d&#x27;origine pour plusieurs années. »</p></blockquote><figcaption>Julie P.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>« Professionnels, flexibles et un résultat impeccable. Je les recommande sans hésiter. »</p></blockquote><figcaption>Pierre G.</figcaption></figure>
-    </div>
-    <p style="margin-top:20px"><a class="btn btn-o" href="[LIEN-FICHE-GOOGLE]" rel="noopener" target="_blank">Laisser un avis Google</a> <span class="proto">Lien à ajouter</span></p>
-  </div>
-</details>
 
 <details class="sec" id="villes">
   <summary><span><h2>Villes <em>desservies</em> en Montérégie</h2><span class="hint">Basés à Saint-Jean-sur-Richelieu, partout sur la Rive-Sud</span></span><span class="chev" aria-hidden="true">→</span></summary>

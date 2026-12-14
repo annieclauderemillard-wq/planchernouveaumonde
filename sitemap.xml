@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/shop.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/boutique.html"/>
   </url>
+  <url>
+    <loc>https://planchernouveaumonde.ca/equipe.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://planchernouveaumonde.ca/equipe.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/equipe.html"/>
+  </url>
+  <url>
+    <loc>https://planchernouveaumonde.ca/team.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://planchernouveaumonde.ca/equipe.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/equipe.html"/>
+  </url>
 </urlset>

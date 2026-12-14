@@ -582,6 +582,21 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
 .shop-page .shop-head .back{font:600 .88rem/1 var(--f);color:var(--c2);text-decoration:none}
 .shop-page .body{padding:0}
 .subnav a[aria-current="page"]{color:var(--c1);font-weight:800}
+
+/* ---------- 3 onglets ---------- */
+.subnav.tabs ul{justify-content:center;gap:6px;padding-bottom:10px}
+.subnav.tabs a{font-size:.98rem;font-weight:700;padding:8px 18px;border-radius:999px;color:var(--ink2)}
+.subnav.tabs a::after{display:none}
+.subnav.tabs a:hover{background:var(--ice);color:var(--c1)}
+.subnav.tabs a[aria-current="page"]{background:var(--c1);color:#fff}
+.page-plain{padding:clamp(28px,5vw,56px) 0 20px}
+.page-plain .ph1{margin:0 0 6px;font:800 clamp(2rem,4.8vw,3.4rem)/1.03 var(--disp);letter-spacing:-.035em;color:var(--c1)}
+.page-plain .ph1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--c2)}
+.page-plain .lead{color:var(--ink2);font-size:1.08rem;max-width:44em;margin:0 0 10px}
+section.sec.plain{margin-top:clamp(22px,3vw,36px)}
+section.sec.plain>.shd{padding:0 0 14px}
+section.sec.plain>.shd h2{margin:0}
+section.sec.plain>.shd .hint{color:var(--muted)}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1142,23 +1157,11 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
       <span aria-current="true" lang="en">EN</span>
     </nav>
     <button class="btn btn-o btn-s acct-btn" type="button" data-acct-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">My account</span></button>
-    <a class="btn btn-o btn-s" href="shop.html">Shop</a>
     <a class="btn btn-o btn-s" href="tel:+14388811604">Call</a>
     <a class="btn btn-p btn-s" href="#contact">Free quote <span class="arr" aria-hidden="true">→</span></a>
   </div>
-  <nav class="subnav" aria-label="Page sections">
-    <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#realisations">Projects</a></li>
-      <li><a href="#planchers">Flooring</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="#prix">Pricing</a></li>
-      <li><a href="#equipe">Team</a></li>
-      <li><a href="#avis">Reviews</a></li>
-      <li><a href="#villes">Service area</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+  <nav class="subnav tabs" aria-label="Site pages">
+    <ul><li><a href="en.html" aria-current="page">Services</a></li><li><a href="shop.html">Shop</a></li><li><a href="team.html">Our team</a></li></ul>
   </nav>
 </header>
 
@@ -1351,42 +1354,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
   </div>
 </details>
 
-<details class="sec" id="equipe">
-  <summary><span><h2>Meet the <em>team</em></h2><span class="hint">RBQ and CCQ certified contractor</span></span><span class="chev" aria-hidden="true">→</span></summary>
-  <div class="body">
-    <div class="team-photo"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/equipe-plancher-nouveau-monde_result-scaled.webp" alt="The Plancher Nouveau Monde team" width="1600" height="900" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
-    <div class="grid g4 team">
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/marie-plancher-nouveau-monde_result.webp" alt="Marie-Claude, president of Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Marie-Claude</h3><p>President &amp; project manager</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/david-plancher-nouveau-monde_result.webp" alt="David, crew lead at Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>David</h3><p>Crew lead</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/jays-plancher-nouveau-monde_result.webp" alt="Jays, carpenter at Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Jays</h3><p>Carpenter-joiner</p></article>
-      <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/tommy-plancher-nouveau-monde_result.webp" alt="Tommy, Plancher Nouveau Monde team member" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Tommy</h3><p>[Title] <span class="proto">To confirm</span></p></article>
-    </div>
-    <h3 style="margin-top:26px">Our commitments</h3>
-    <ul class="promise">
-      <li>Management checks every step</li>
-      <li>We stick to the agreed schedule</li>
-      <li>A clean job site from start to finish</li>
-      <li>RBQ licensed (5788-5592-01) and CCQ certified (950390)</li>
-    </ul>
-  </div>
-</details>
 
-<details class="sec" id="avis">
-  <summary><span><h2>Client <em>reviews</em></h2><span class="hint">What homeowners say about our work</span></span><span class="chev" aria-hidden="true">→</span></summary>
-  <div class="body">
-    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
-    <div class="revs">
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“Flawless service from start to finish. Professional, efficient, and the result is beautiful.”</p></blockquote><figcaption>Sophie H.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“High-quality work, quick communication and results beyond our expectations. Highly recommend.”</p></blockquote><figcaption>Julia K.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“On time, meticulous and fully turnkey. Our floors look brand new.”</p></blockquote><figcaption>Jean-Sébastien D.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“Repairs and sanding done in just two days. The result went beyond our expectations.”</p></blockquote><figcaption>Suzanne M.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“Excellent service, fast and courteous. Our floor has its original beauty back for years to come.”</p></blockquote><figcaption>Julie P.</figcaption></figure>
-      <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“Professional, flexible and a flawless result. I recommend them without hesitation.”</p></blockquote><figcaption>Pierre G.</figcaption></figure>
-    </div>
-    <p style="margin-top:20px"><a class="btn btn-o" href="[GOOGLE-PROFILE-LINK]" rel="noopener" target="_blank">Leave a Google review</a> <span class="proto">Link to add</span></p>
-  </div>
-</details>
 
 <details class="sec" id="villes">
   <summary><span><h2>Service area: <em>South Shore</em> &amp; Montérégie</h2><span class="hint">Based in Saint-Jean-sur-Richelieu, serving Montreal's South Shore</span></span><span class="chev" aria-hidden="true">→</span></summary>
