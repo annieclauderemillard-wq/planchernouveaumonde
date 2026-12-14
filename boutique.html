@@ -1163,12 +1163,15 @@ section.sec.plain>.shd .hint{color:var(--muted)}
       var pg=d.collection.products;
       var out=pg.nodes.map(function(n){
         var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
-        return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:n.featuredImage&&n.featuredImage.url,alt:n.featuredImage&&n.featuredImage.altText,
+        return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
                 pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),tags:n.tags,price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
       });
       return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
     });
   }
+  /* Photos fournisseur en attendant de les ajouter dans Shopify (accès admin) */
+  var IMG_FIX={"Othelia – Dynamix Grande Plank":"https://fuzionfloorings3-1c124.kxcdn.com/Room%20Scene/Vinyl/Dynamix%20Grande%20Plank/Othelia.jpg?width=600",
+    "Érable Naturel — Signature":"https://planchersappalaches.com/wp-content/uploads/2023/11/Maple-Excel-3_25-Natural.jpg"};
   function loadProducts(){return loadPage(null);}
 
   /* ----- Panier ----- */
