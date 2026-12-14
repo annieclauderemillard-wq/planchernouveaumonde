@@ -273,26 +273,77 @@ main{background:var(--paper);padding:56px 0 70px}
 .brands li:hover img{filter:none;opacity:1}
 
 /* ---------- Boutique ---------- */
+.shop-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.shop-filters[hidden]{display:none}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 14px;font:600 .85rem/1.2 var(--f);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--c3)}
+.chip[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
 .prod{display:flex;flex-direction:column;border-radius:18px}
+.prod[hidden]{display:none}
 .prod .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
 .prod .ph{position:relative;overflow:hidden;aspect-ratio:1/1;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,var(--ice),#fff);display:grid;place-items:center;color:var(--muted);font-size:.8rem;font-weight:600}
-.prod .badge{position:absolute;z-index:2;top:10px;left:10px;background:#fff6c7;border:1px dashed #c9a400;font:700 .7rem/1 var(--f);padding:5px 8px;border-radius:6px;color:#5c4a00}
-.prod .price{font-weight:700;margin:auto 0 12px}
+.prod .badges{position:absolute;z-index:2;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.prod .badge{background:#fff6c7;border:1px dashed #c9a400;font:700 .7rem/1 var(--f);padding:5px 8px;border-radius:6px;color:#5c4a00}
+.prod .badge.store{background:var(--c3);border:0;color:#fff}
+.prod .badge.out{background:var(--ink);border:0;color:#fff}
+.prod .ptype{margin:0 0 4px;font:700 .72rem/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--c2)}
+.prod h3{font-size:1.02rem;margin-bottom:6px}
+.prod .price{margin:auto 0 10px;padding-top:6px;color:var(--ink2);font-size:.88rem}
+.prod .price b{font:750 1.35rem/1 var(--disp);color:var(--c1);letter-spacing:-.02em}
+.prod .price.store b{font-size:1.05rem;color:var(--c3)}
+.pcalc{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--ice);font-size:.86rem;color:var(--ink2);line-height:1.45}
+.pcalc[hidden]{display:none}
+.pcalc b{color:var(--c1)}
+.buy{display:flex;gap:8px;align-items:center}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.qty button{width:32px;height:38px;border:0;background:#fff;color:var(--c1);font:700 1.05rem/1 var(--f);cursor:pointer}
+.qty input{width:44px;padding:0;border:0;border-radius:0;background:#fff;text-align:center;font-weight:700;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.buy .btn{flex:1;padding-left:12px;padding-right:12px}
 .prod button[disabled]{opacity:.55;cursor:not-allowed}
-.shopify-slot{border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:20px;font-size:.9rem;color:var(--muted)}
 .shop-gate{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--ice);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-body:has(.shopify-buy-frame--cart.is-active) .mbar{display:none}
 .shop-gate[hidden]{display:none}
-.shopify-slot.live{border:0;padding:0;margin-top:0}
-[data-shop-examples][hidden]{display:none}
+.shop-msg{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#fff1f0;color:#7a1c12;font-size:.9rem}
+.shop-msg[hidden]{display:none}
+.shop-note{margin-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Calculateur de boîtes */
+/* Panier */
+.cart-fab{position:fixed;right:16px;bottom:16px;z-index:65;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:var(--c1);color:#fff;font:700 .92rem/1 var(--f);cursor:pointer;box-shadow:0 14px 30px -10px rgba(1,40,107,.65);transition:transform .25s var(--ease),background .2s}
+.cart-fab:hover{background:var(--c2);transform:translateY(-2px)}
+.cart-fab[hidden]{display:none}
+.cart-fab span{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--c3);font-size:.8rem}
+.cart-fab.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+dialog.cart{margin:0 0 0 auto;width:min(420px,100%);height:100%;max-height:none;padding:0;border:0;background:#fff;color:var(--ink);display:none;flex-direction:column}
+dialog.cart[open]{display:flex;animation:slidein .35s var(--ease)}
+dialog.cart::backdrop{background:rgba(10,30,56,.45)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}}
+.cart-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cart-h h2{font-size:1.4rem;margin:0}
+.cart-x{width:40px;height:40px;border:0;border-radius:999px;background:var(--ice);color:var(--c1);font-size:1.4rem;cursor:pointer}
+.cart-lines{flex:1;overflow:auto;padding:8px 22px}
+.cline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cline img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--ice)}
+.cline h3{font:650 .9rem/1.3 var(--f);margin:0 0 6px;letter-spacing:0}
+.cline .amt{font-weight:700;font-size:.92rem;text-align:right}
+.cline .rm{display:block;margin-top:4px;border:0;background:none;padding:0;color:var(--muted);font-size:.78rem;text-decoration:underline;cursor:pointer}
+.cart-empty{padding:30px 0;color:var(--muted)}
+.cart-f{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--paper)}
+.cart-sub{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px;font-weight:600}
+.cart-sub b{font:750 1.35rem/1 var(--disp);color:var(--c1)}
+.cart-f .btn{width:100%;margin-top:12px}
+.cart.busy .cart-lines,.cart.busy .cart-f{opacity:.55;pointer-events:none}
+body:has(dialog.cart[open]) .mbar{display:none}
+@media(max-width:899px){.cart-fab{bottom:84px}}
+
+/* Calculateur de superficie */
 .calc{border:1px solid var(--line);border-top:3px solid var(--c2);border-radius:16px;padding:22px;margin:0 0 22px;background:#fff}
 .calc h3{margin-bottom:14px}
 .calc-row{display:grid;gap:14px}
 .calc-out{margin:16px 0 6px;font-size:1.05rem;color:var(--ink2)}
 .calc-out b{color:var(--c1);font-size:1.35rem}
-@media(min-width:700px){.calc-row{grid-template-columns:1.2fr 1fr 1.2fr}}
+@media(min-width:700px){.calc-row{grid-template-columns:1fr 1fr}}
 
 /* ---------- Étapes et prix ---------- */
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
@@ -469,6 +520,59 @@ footer .big em{color:var(--glow)}
  .js [data-type] .ch{visibility:visible}
  .js [data-type] .caret{display:none}
 }
+
+/* ---------- Profils, « Voir plus », compte client ---------- */
+.shop-filters.prof{margin-bottom:10px}
+.shop-filters .flabel{width:100%;font:700 .72rem/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 -2px}
+.chip.rec{position:relative}
+.chip.rec::after{content:"★";margin-left:6px;color:var(--c3)}
+.shop-more{display:flex;justify-content:center;margin:22px 0 4px}
+.shop-more[hidden]{display:none}
+.shop-more small{color:var(--muted);margin-left:8px;font-weight:600}
+.acct-btn{display:inline-flex!important;align-items:center;gap:8px}
+.acct-btn svg{flex:none}
+@media(max-width:699px){.acct-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.acct-btn{padding:9px!important;border-radius:999px}}
+dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
+.acct-tabs{display:flex;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+.acct-sec[hidden]{display:none}
+.acct-q{border:0;padding:0;margin:0 0 16px}
+.acct-q legend{font:700 .9rem/1.3 var(--f);color:var(--ink);margin-bottom:8px}
+.acct-q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.acct-q .opts label{position:relative}
+.acct-q .opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.acct-q .opts span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font:600 .84rem/1.2 var(--f);color:var(--ink2);background:#fff;transition:all .2s}
+.acct-q .opts input:checked+span{background:var(--c1);border-color:var(--c1);color:#fff}
+.acct-q .opts input:focus-visible+span{outline:2px solid var(--c3);outline-offset:2px}
+.acct-ord{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.acct-ord h4{margin:0 0 4px;font-size:.98rem}
+.acct-ord p{margin:0 0 6px;font-size:.86rem;color:var(--ink2)}
+.acct-msg{font-size:.88rem;margin:10px 0 0;color:var(--c1);font-weight:600}
+.acct-msg.err{color:#b3261e}
+
+/* ---------- Mobile : sections plus courtes (cartes qui glissent) ---------- */
+@media(max-width:699px){
+ #services .grid,.proj-grid,.revs,.team,.cities,.floors{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:2px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #services .grid::-webkit-scrollbar,.proj-grid::-webkit-scrollbar,.revs::-webkit-scrollbar,.team::-webkit-scrollbar,.cities::-webkit-scrollbar,.floors::-webkit-scrollbar{display:none}
+ #services .grid>*,.proj-grid>*,.revs>*,.team>*,.cities>*,.floors>*{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+ .revs>*,.cities>*{flex-basis:78%}
+ .svc-detail ul{display:none}
+ .sec .body .intro{font-size:.95rem}
+ .swipe-hint{display:flex;align-items:center;gap:6px;font:600 .78rem/1 var(--f);color:var(--muted);margin:-4px 0 10px}
+ [data-shop-grid].grid{grid-template-columns:1fr 1fr!important;gap:10px}
+ [data-shop-grid] .prod{padding:10px}
+ [data-shop-grid] .prod .small{display:none}
+ [data-shop-grid] .prod h3{font-size:.88rem}
+ [data-shop-grid] .prod .price{font-size:.76rem}
+ [data-shop-grid] .prod .price b{font-size:1.05rem}
+ [data-shop-grid] .prod .buy{flex-wrap:wrap}
+ [data-shop-grid] .prod .buy .btn,[data-shop-grid] .prod .btn{width:100%;justify-content:center;font-size:.8rem;padding:10px 8px}
+ [data-shop-grid] .prod .qty{width:100%;justify-content:space-between}
+ .shop-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px 4px}
+ .shop-filters::-webkit-scrollbar{display:none}
+ .shop-filters .chip{flex:none}
+ .shop-filters .flabel{display:none}
+}
+@media(min-width:700px){.swipe-hint{display:none}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1014,26 +1118,6 @@ footer .big em{color:var(--glow)}
      }
     }
    ]
-  },
-  {
-   "@type": "Product",
-   "name": "Natural red oak 3¼\" – Solid hardwood (sample)",
-   "description": "¾\" solid hardwood, 20 sq ft box ($5.49/sq ft)."
-  },
-  {
-   "@type": "Product",
-   "name": "Smoked white oak 7½\" – Engineered (sample)",
-   "description": "⅝\" engineered, radiant-heat friendly, 24 sq ft box."
-  },
-  {
-   "@type": "Product",
-   "name": "Natural oak SPC vinyl 6 mm (sample)",
-   "description": "100% waterproof, attached underlay, 22 sq ft box."
-  },
-  {
-   "@type": "Product",
-   "name": "Rustic oak 12 mm – Floating floor (sample)",
-   "description": "AC4 click laminate, 16 sq ft box ($2.49/sq ft)."
   }
  ]
 }</script>
@@ -1048,6 +1132,8 @@ footer .big em{color:var(--glow)}
       <a href="./" hreflang="fr-CA" lang="fr" data-langswitch>FR</a>
       <span aria-current="true" lang="en">EN</span>
     </nav>
+    <button class="btn btn-o btn-s acct-btn" type="button" data-acct-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">My account</span></button>
+    <a class="btn btn-o btn-s" href="#boutique">Shop</a>
     <a class="btn btn-o btn-s" href="tel:+14388811604">Call</a>
     <a class="btn btn-p btn-s" href="#contact">Free quote <span class="arr" aria-hidden="true">→</span></a>
   </div>
@@ -1074,6 +1160,7 @@ footer .big em{color:var(--glow)}
       <h1 id="h1"><span class="w"><span style="--i:0"><em>Floor</em></span></span> <span class="w"><span style="--i:1">Installation,</span></span> <span class="w"><span style="--i:2">Sanding</span></span> <span class="w"><span style="--i:3">&amp;</span></span> <span class="w"><span style="--i:4">Repair</span></span><span class="sr"> – </span><span class="where"><span class="w"><span style="--i:7">Saint-Jean-sur-Richelieu</span></span> <span class="w"><span style="--i:8">&amp;</span></span> <span class="w"><span style="--i:9">Montérégie</span></span></span></h1>
       <div class="cta">
         <a class="btn btn-g" href="#contact">Get a free quote <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#boutique">Shop online</a>
         <a class="tel" href="tel:+14388811604">or call (438) 881-1604</a>
       </div>
     </div>
@@ -1099,6 +1186,7 @@ footer .big em{color:var(--glow)}
   <summary><span><h2>Our flooring <em>services</em></h2><span class="hint">Installation · Dust-free sanding · Repair · Stairs</span></span><span class="chev" aria-hidden="true">→</span></summary>
   <div class="body">
     <p class="intro">From the subfloor to the last coat of finish, our crew handles it all. Management checks every step before we move on to the next one.</p>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="grid">
       <article class="svc-detail" id="installation">
         <div class="img"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/INSTALLATION-DE-PLANCHERS.jpg" alt="Engineered hardwood installation by Plancher Nouveau Monde" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
@@ -1143,6 +1231,7 @@ footer .big em{color:var(--glow)}
       <button type="button" data-filter="sablage" aria-pressed="false">Sanding</button>
       <button type="button" data-filter="reparation" aria-pressed="false">Repair</button>
     </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="proj-grid">
       <article class="proj rv" data-service="installation">
         <div class="ph"><span class="badge">After</span><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/projet-01-01_result-scaled.webp" alt="Engineered hardwood installation in Saint-Jean-sur-Richelieu: engineered hardwood, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-le-havre-avant.jpg" alt="Engineered hardwood installation in Saint-Jean-sur-Richelieu: engineered hardwood, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
@@ -1219,47 +1308,39 @@ footer .big em{color:var(--glow)}
 <details class="sec" id="boutique">
   <summary><span><h2>Shop: <em>flooring</em> &amp; products</h2><span class="hint">Hardwood, engineered, floating, vinyl, tile · Pickup in Saint-Blaise or delivery</span></span><span class="chev" aria-hidden="true">→</span></summary>
   <div class="body">
-    <p class="intro">Order your flooring online by the box, with secure checkout. Pick up at our Saint-Blaise-sur-Richelieu store or get it delivered.</p>
+    <p class="intro">Order your flooring online by the box, with secure checkout. Pick up at our Saint-Blaise-sur-Richelieu store or get it delivered. Some products are sold at in-store prices only: just ask us for a price.</p>
     <div class="calc" id="calculateur">
-      <h3>How many boxes do you need?</h3>
+      <h3>What area do you want to cover?</h3>
       <div class="calc-row">
-        <div><label for="c-type">Flooring type</label>
-          <select id="c-type"><option value="20">Solid hardwood · 20 sq ft/box</option><option value="24">Engineered · 24 sq ft/box</option><option value="16">Floating · 16 sq ft/box</option><option value="22">Vinyl · 22 sq ft/box</option><option value="15.5">Ceramic tile · 15.5 sq ft/box</option></select></div>
-        <div><label for="c-area">Area to cover (sq ft)</label><input id="c-area" type="number" min="1" inputmode="decimal" placeholder="e.g. 250"></div>
+        <div><label for="c-area">Room area (sq ft)</label><input id="c-area" type="number" min="1" inputmode="decimal" placeholder="e.g. 250"></div>
         <div><label for="c-waste">Cutting allowance</label>
-          <select id="c-waste"><option value="5">5% · simple straight lay</option><option value="10" selected>10% · recommended</option><option value="15">15% · diagonal or herringbone</option></select></div>
+          <select id="c-waste"><option value="5">5% · simple straight layout</option><option value="10" selected>10% · recommended</option><option value="15">15% · diagonal or herringbone</option></select></div>
       </div>
-      <p class="calc-out" aria-live="polite" data-calc-out>Enter your area to see how many boxes you need.</p>
-      <p class="small">Tip: multiply each room's length by its width, in feet. Then choose the number of boxes in the shop.</p>
+      <p class="calc-out" aria-live="polite" data-calc-out>Enter your area: the number of boxes and the total will show under each product.</p>
+      <p class="small">Tip: multiply each room's length by its width, in feet, then add the rooms together.</p>
     </div>
-    <p class="shop-gate" data-shop-gate><button class="btn btn-o btn-s" type="button" data-shop-load>Show the shop</button> <span class="small">The shop uses Shopify cookies (cart). Showing it means you accept them.</span></p>
-    <div class="grid g4" data-shop-examples>
-      <article class="card prod">
-        <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1573869908170-64b53a60d8da?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Natural red oak 3¼&quot; – Solid hardwood" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-        <h3>Natural red oak 3¼&quot; – Solid hardwood</h3><p class="small">¾&quot; solid hardwood, 20 sq ft box ($5.49/sq ft).</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
-      </article>
-      <article class="card prod">
-        <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1598718544285-7180f670198b?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Smoked white oak 7½&quot; – Engineered" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-        <h3>Smoked white oak 7½&quot; – Engineered</h3><p class="small">⅝&quot; engineered, radiant-heat friendly, 24 sq ft box.</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
-      </article>
-      <article class="card prod">
-        <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1575204015311-0fe377370780?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Natural oak SPC vinyl 6 mm" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-        <h3>Natural oak SPC vinyl 6 mm</h3><p class="small">100% waterproof, attached underlay, 22 sq ft box.</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
-      </article>
-      <article class="card prod">
-        <div class="ph"><span class="badge">Sample</span><img src="https://images.unsplash.com/photo-1585128792020-803d29415281?w=600&amp;h=600&amp;fit=crop&amp;q=75" alt="Rustic oak 12 mm – Floating floor" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-        <h3>Rustic oak 12 mm – Floating floor</h3><p class="small">AC4 click laminate, 16 sq ft box ($2.49/sq ft).</p><p class="price">Price: [coming soon]</p>
-        <button class="btn btn-p btn-s" type="button" data-shop-load>Show the shop</button>
-      </article>
-    </div>
-    <div class="shopify-slot" id="shopify-boutique">
-      <span class="proto">Shopify shop connected (sample products)</span> The live shop appears here once you accept functional cookies.
-    </div>
+    <p class="shop-msg" data-shop-msg role="status" hidden></p>
+    <div class="shop-filters prof" data-shop-prof role="group" aria-label="By project" hidden></div>
+    <div class="shop-filters" data-shop-filters role="group" hidden></div>
+    <div class="grid g4" data-shop-grid><p class="small">Loading products…</p></div>
+    <p class="shop-more" data-shop-more hidden><button class="btn btn-o" type="button">Show more products</button><small data-shop-left></small></p>
+    <p class="small shop-note">Online prices, valid for purchases made on this site. In-store prices may differ. Taxes, delivery or pickup calculated at checkout.</p>
   </div>
 </details>
+<button class="cart-fab" type="button" data-cart-open hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Cart <span data-cart-count>0</span></button>
+<dialog class="cart acct" id="compte" aria-labelledby="acct-t">
+  <div class="cart-h"><h2 id="acct-t">My account</h2><button class="cart-x" type="button" data-acct-close aria-label="Close">×</button></div>
+  <div class="acct-b" data-acct-body></div>
+</dialog>
+<dialog class="cart" id="panier" aria-labelledby="cart-t">
+  <div class="cart-h"><h2 id="cart-t">Your cart</h2><button class="cart-x" type="button" data-cart-close aria-label="Close">×</button></div>
+  <div class="cart-lines" data-cart-lines><p class="cart-empty">Your cart is empty.</p></div>
+  <div class="cart-f">
+    <p class="cart-sub"><span>Subtotal</span><b data-cart-sub>0,00 $</b></p>
+    <p class="small">Taxes and pickup or delivery are chosen at checkout.</p>
+    <a class="btn btn-p" href="#" data-cart-checkout>Checkout</a>
+  </div>
+</dialog>
 
 <details class="sec" id="prix">
   <summary><span><h2>Pricing &amp; <em>how it works</em></h2><span class="hint">Cost to refinish hardwood floors per sq ft, step by step</span></span><span class="chev" aria-hidden="true">→</span></summary>
@@ -1287,6 +1368,7 @@ footer .big em{color:var(--glow)}
   <summary><span><h2>Meet the <em>team</em></h2><span class="hint">RBQ and CCQ certified contractor</span></span><span class="chev" aria-hidden="true">→</span></summary>
   <div class="body">
     <div class="team-photo"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/equipe-plancher-nouveau-monde_result-scaled.webp" alt="The Plancher Nouveau Monde team" width="1600" height="900" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="grid g4 team">
       <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/marie-plancher-nouveau-monde_result.webp" alt="Marie-Claude, president of Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>Marie-Claude</h3><p>President &amp; project manager</p></article>
       <article><div class="ph"><img src="https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/david-plancher-nouveau-monde_result.webp" alt="David, crew lead at Plancher Nouveau Monde" width="400" height="400" loading="lazy" decoding="async" onerror="this.hidden=true"></div><h3>David</h3><p>Crew lead</p></article>
@@ -1306,6 +1388,7 @@ footer .big em{color:var(--glow)}
 <details class="sec" id="avis">
   <summary><span><h2>Client <em>reviews</em></h2><span class="hint">What homeowners say about our work</span></span><span class="chev" aria-hidden="true">→</span></summary>
   <div class="body">
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="revs">
       <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“Flawless service from start to finish. Professional, efficient, and the result is beautiful.”</p></blockquote><figcaption>Sophie H.</figcaption></figure>
       <figure class="rev rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote><p>“High-quality work, quick communication and results beyond our expectations. Highly recommend.”</p></blockquote><figcaption>Julia K.</figcaption></figure>
@@ -1322,6 +1405,7 @@ footer .big em{color:var(--glow)}
   <summary><span><h2>Service area: <em>South Shore</em> &amp; Montérégie</h2><span class="hint">Based in Saint-Jean-sur-Richelieu, serving Montreal's South Shore</span></span><span class="chev" aria-hidden="true">→</span></summary>
   <div class="body">
     <p class="intro">Our shop is in Saint-Jean-sur-Richelieu and we serve all of Montérégie. <span class="proto">List to match Facebook and Google</span></p>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="grid g3 cities">
       <article><h3>Saint-Jean-sur-Richelieu</h3><p>Our home base. Floor sanding, installation and repair in every area: Iberville, Saint-Luc, L&#x27;Acadie and Old Saint-Jean.</p></article>
       <article><h3>Chambly</h3><p>Hardwood floor and stair refinishing for Chambly homes, just minutes from our shop.</p></article>
@@ -1389,6 +1473,7 @@ footer .big em{color:var(--glow)}
               <option>Floor sanding &amp; refinishing</option>
               <option>Floor repair</option>
               <option>Stair refinishing</option>
+              <option>Flooring purchase (in-store price)</option>
               <option>Other</option>
             </select></div>
           <div><label for="f-ville">City</label><input id="f-ville" name="city" autocomplete="address-level2" required></div>
@@ -1455,8 +1540,9 @@ footer .big em{color:var(--glow)}
       <p>The form is sent through [Formspree], and online purchases are processed by Shopify. These providers may store information outside Québec, with adequate safeguards.</p>
       <h4>Cookies</h4>
       <ul>
-        <li><b>Necessary</b> (always on): remember your cookie choice, 12 months, in your browser.</li>
-        <li><b>Functional</b>: Shopify online shop and cart, only if you accept them.</li>
+        <li><b>Necessary</b> (always on): remember your cookie choice (12 months) and, if you add a product, your Shopify cart, in your browser.</li>
+        <li><b>Customer account (optional)</b>: if you create an account, Shopify keeps your email, orders and cart. Project questionnaire answers are kept only with your consent, and you can erase them at any time in “My account”.</li>
+        <li><b>Functional</b>: [no active tool for now].</li>
         <li><b>Statistics</b> and <b>marketing</b>: [no tools active at this time].</li>
       </ul>
       <p>Fonts are hosted on this site: no data is sent to Google to display them. <button class="linkbtn" type="button" data-cc="open">Change my cookie choices</button></p>
@@ -1471,7 +1557,7 @@ footer .big em{color:var(--glow)}
   <p>This site only uses the cookies it needs to work. With your consent, we'll also turn on the online shop (Shopify) and, where applicable, visitor statistics. Nothing optional runs before you choose, and you can change your mind anytime. <a href="#confidentialite">Privacy policy</a></p>
   <div class="prefs" id="cc-prefs" hidden>
     <label class="opt"><b>Necessary</b><span class="sw"><input type="checkbox" checked disabled aria-label="Necessary cookies, always on"><span></span></span><small>Remember your cookie choice. Always on.</small></label>
-    <label class="opt"><b>Functional</b><span class="sw"><input type="checkbox" name="functional" aria-label="Functional cookies"><span></span></span><small>Online shop and cart (Shopify).</small></label>
+    <label class="opt"><b>Functional</b><span class="sw"><input type="checkbox" name="functional" aria-label="Functional cookies"><span></span></span><small>No active tool for now.</small></label>
     <label class="opt"><b>Statistics</b><span class="sw"><input type="checkbox" name="stats" aria-label="Statistics cookies"><span></span></span><small>Audience measurement to improve the site.</small></label>
     <label class="opt"><b>Marketing</b><span class="sw"><input type="checkbox" name="marketing" aria-label="Marketing cookies"><span></span></span><small>Tailored ads on social media.</small></label>
   </div>
@@ -1568,15 +1654,6 @@ footer .big em{color:var(--glow)}
     typers.forEach(function(el){tio.observe(el);});
   }
 
-  /* ---------- Calculateur de boîtes ---------- */
-  var cA=document.getElementById('c-area'),cT=document.getElementById('c-type'),cW=document.getElementById('c-waste'),cO=document.querySelector('[data-calc-out]');
-  if(cA&&cO){var cDef=cO.innerHTML;
-    function calc(){var a=parseFloat(String(cA.value).replace(',','.')),per=parseFloat(cT.value),w=parseFloat(cW.value);
-      if(!(a>0)){cO.innerHTML=cDef;return;}
-      var need=a*(1+w/100),boxes=Math.ceil(need/per),tot=boxes*per,fmt=function(n){return (Math.round(n*10)/10).toLocaleString(FR?'fr-CA':'en-CA');};
-      cO.innerHTML=FR?'Il vous faut <b>'+boxes+' boîtes</b>, soit '+fmt(tot)+' pi² (incluant '+w+' % de marge).':'You need <b>'+boxes+' boxes</b>, or '+fmt(tot)+' sq ft (including a '+w+'% allowance).';}
-    [cA,cT,cW].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});}
-
   /* ---------- Compteurs (le chiffre final est déjà dans le HTML) ---------- */
   function count(el){
     if(reduce)return;
@@ -1607,7 +1684,6 @@ footer .big em{color:var(--glow)}
     cc.hidden=false;var f=cc.querySelector('button:not([hidden])');if(f)f.focus({preventScroll:true});}
   function hide(){if(cc)cc.hidden=true;}
   function apply(c){
-    if(c.functional)loadShop();
     if(c.stats){/* STATISTIQUES : insérer ici le chargement de Google Analytics 4 (ou autre), seulement si c.stats est vrai. */}
     if(c.marketing){/* MARKETING : insérer ici un pixel (Meta, etc.), seulement si c.marketing est vrai. */}
   }
@@ -1621,66 +1697,360 @@ footer .big em{color:var(--glow)}
     else if(a==='open')show(true);
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cc&&!cc.hidden&&read())hide();});
-  var c0=read();if(c0)apply(c0);else show(false);
 
-  /* ---------- Boutique Shopify : chargée seulement avec le consentement « fonctionnels » ---------- */
-  var shopLoaded=false;
-  /* Boutique de transfert client « Plancher Nouveau Monde » (compte Partner de Stratégie Pragmatik).
-     La clé Storefront est publique par nature (lecture du catalogue + panier) : elle peut être dans la page. */
-  var SHOP={domain:'plancher-nouveau-monde-4dv0qnij.myshopify.com',token:'1fbe42126ea072416693d595aa255beb',collection:'341954494636'};
-  var T=FR?{add:'Ajouter au panier',sold:'Épuisé',cart:'Panier',subtotal:'Sous-total',empty:'Votre panier est vide.',notice:'Taxes et livraison calculées à la caisse.',checkout:'Passer à la caisse',money:'{{amount_with_comma_separator}} $',more:'Voir plus'}
-             :{add:'Add to cart',sold:'Sold out',cart:'Cart',subtotal:'Subtotal',empty:'Your cart is empty.',notice:'Taxes and shipping calculated at checkout.',checkout:'Checkout',money:'${{amount}}',more:'Show more'};
+  /* ---------- Boutique sur mesure (Shopify Storefront API) ----------
+     Produits en ligne : prix au pi² + prix de la boîte, calcul de boîtes, ajout au panier.
+     Produits « prix en magasin » : aucun prix affiché, bouton « Demander un prix » (formulaire).
+     - Dans Shopify, l'étiquette (tag) « prix-magasin » cache le prix et le bouton d'achat d'un produit.
+       Attention : un produit publié sur le canal du site garde son prix lisible par l'API.
+       Pour un prix vraiment confidentiel, ne pas le publier sur ce canal et l'ajouter à VITRINE ci-dessous.
+     - Pi² par boîte : métachamp produit pnm.pi2_par_boite (accès Storefront activé),
+       sinon le premier « NN pi² » trouvé dans le titre ou la description.
+     - Les prix du magasin (Shopify POS) se gèrent à part : marché « Commerce de détail » (POS Pro). */
+  var SHOP={domain:'plancher-nouveau-monde-4dv0qnij.myshopify.com',token:'1fbe42126ea072416693d595aa255beb',collection:'341954494636',api:'2026-07',hide:'prix-magasin'};
+  var L={"profLabel": "By project", "acct": "My account", "rec": "Recommended for you", "left": "{n} more", "area": "Approximate area (sq ft)", "lang": "EN", "loc": "en-CA", "sqft": "sq ft", "box": "box", "boxes": "boxes", "example": "Example", "storeBadge": "In-store price", "soldOut": "Sold out", "storePrice": "In-store price", "boxOf": "{n} sq ft box", "perBox": "per {n} sq ft box", "ask": "Ask for a price", "less": "One box less", "more": "One box more", "qty": "Number of boxes", "add": "Add to cart", "addDemo": "Show the shop", "adding": "Adding…", "added": "Added ✓", "error": "Sorry, that didn't work. Please try again or call us at (438) 881-1604.", "down": "The online shop is temporarily unavailable. Call us at (438) 881-1604: we can take your order by phone.", "filterLabel": "Filter by floor type", "all": "All", "forArea": "For {a} sq ft: {n}, or {t} sq ft", "calcOut": "Area to order: {t} ({a} sq ft + {w}% allowance). The number of boxes and the total show under each product.", "cart": "Cart", "remove": "Remove", "empty": "Your cart is empty.", "svc": "Flooring purchase (in-store price)", "askLine": "Price request: {p}", "firstField": "f-prenom"};
+  /* Produits à prix magasin qui ne sont PAS publiés sur le canal du site (prix confidentiel). */
+  var VITRINE=[];
+  /* Exemples affichés avant le chargement de la vraie boutique (prototype). */
+  var EXEMPLES=[];
+  var CART_KEY='pnm-cart',shopLoaded=false,area=0,cart=null,items=[],filter='';
+  var grid=document.querySelector('[data-shop-grid]'),filtersEl=document.querySelector('[data-shop-filters]'),msgEl=document.querySelector('[data-shop-msg]');
+  var fab=document.querySelector('[data-cart-open]'),dlg=document.getElementById('panier');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(n){return Number(n).toLocaleString(L.loc,{style:'currency',currency:'CAD'}).replace('CA','');}
+  function num(n){return (Math.round(n*10)/10).toLocaleString(L.loc);}
+  function boxes(per){return area>0&&per>0?Math.ceil(area/per):0;}
+
+  /* ----- Calculateur de superficie (partagé par tous les produits) ----- */
+  var cA=document.getElementById('c-area'),cW=document.getElementById('c-waste'),cO=document.querySelector('[data-calc-out]');
+  if(cA&&cO){var cDef=cO.innerHTML;
+    var calc=function(){var a=parseFloat(String(cA.value).replace(',','.')),w=parseFloat(cW.value);
+      area=a>0?a*(1+w/100):0;
+      cO.innerHTML=area?L.calcOut.replace('{t}','<b>'+num(area)+' '+L.sqft+'</b>').replace('{a}',num(a)).replace('{w}',w):cDef;
+      refreshCalcs(true);};
+    [cA,cW].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});}
+
+  /* ----- Cartes produits ----- */
+  function card(p,i){
+    var badges='';
+    if(p.demo)badges+='<span class="badge">'+L.example+'</span>';
+    if(p.store)badges+='<span class="badge store">'+L.storeBadge+'</span>';
+    else if(!p.avail)badges+='<span class="badge out">'+L.soldOut+'</span>';
+    var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.alt||p.title)+'" width="600" height="600" loading="lazy" decoding="async" onerror="this.hidden=true">':'';
+    var price=p.store
+      ?'<p class="price store"><b>'+L.storePrice+'</b>'+(p.pi2?' · '+L.boxOf.replace('{n}',num(p.pi2)):'')+'</p>'
+      :'<p class="price">'+(p.pi2?'<b>'+money(p.price/p.pi2)+'</b>/'+L.sqft+' · '+money(p.price)+' '+L.perBox.replace('{n}',num(p.pi2)):'<b>'+money(p.price)+'</b> / '+L.box)+'</p>';
+    var act=p.store
+      ?'<button class="btn btn-o btn-s" type="button" data-ask="'+i+'">'+L.ask+'</button>'
+      :'<div class="buy"><span class="qty"><button type="button" data-step="-1" aria-label="'+L.less+'">−</button><input type="number" min="1" value="1" inputmode="numeric" aria-label="'+L.qty+'" data-qty><button type="button" data-step="1" aria-label="'+L.more+'">+</button></span>'
+       +'<button class="btn btn-p btn-s" type="button" data-add="'+i+'"'+(p.avail&&p.id?'':' disabled')+'>'+(p.id?L.add:L.addDemo)+'</button></div>';
+    return '<article class="card prod" data-i="'+i+'" data-type="'+esc(p.type)+'"><div class="ph"><div class="badges">'+badges+'</div>'+img+'</div>'
+      +(p.type?'<p class="ptype">'+esc(p.type)+'</p>':'')+'<h3>'+esc(p.title)+'</h3>'+(p.desc?'<p class="small">'+esc(p.desc)+'</p>':'')
+      +price+'<p class="pcalc" data-pcalc hidden></p>'+act+'</article>';
+  }
+  function render(list){
+    items=list;
+    grid.innerHTML=list.map(card).join('');
+    var types=[];list.forEach(function(p){if(p.type&&types.indexOf(p.type)<0)types.push(p.type);});
+    if(filter&&types.indexOf(filter)<0)filter='';
+    filtersEl.hidden=types.length<2;
+    filtersEl.setAttribute('aria-label',L.filterLabel);
+    filtersEl.innerHTML=['<button class="chip" type="button" data-filter="" aria-pressed="'+!filter+'">'+L.all+'</button>']
+      .concat(types.map(function(t){return '<button class="chip" type="button" data-filter="'+esc(t)+'" aria-pressed="'+(filter===t)+'">'+esc(t)+'</button>';})).join('');
+    drawProfs();applyFilter();refreshCalcs(true);
+  }
+  function applyFilter(){
+    var k=0,tot=0;if(!shown)shown=PAGE;
+    [].forEach.call(grid.children,function(c){var p=items[+c.getAttribute('data-i')];if(!p){return;}
+      var ok=(!filter||c.getAttribute('data-type')===filter)&&(!prof||(p.prof||[]).indexOf(prof)>=0);
+      if(ok){tot++;k++;c.hidden=k>shown;}else c.hidden=true;});
+    [].forEach.call(filtersEl.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===filter));});
+    if(moreEl){var left=tot-Math.min(tot,shown);moreEl.hidden=left<=0;var sm=moreEl.querySelector('[data-shop-left]');if(sm)sm.textContent=L.left.replace('{n}',left);}
+  }
+  function refreshCalcs(setQty){
+    [].forEach.call(grid.children,function(c){
+      var p=items[+c.getAttribute('data-i')],out=c.querySelector('[data-pcalc]'),q=c.querySelector('[data-qty]');
+      var n=boxes(p.pi2);
+      if(!n){out.hidden=true;return;}
+      out.hidden=false;
+      out.innerHTML=L.forArea.replace('{a}',num(area)).replace('{n}','<b>'+n+' '+(n>1?L.boxes:L.box)+'</b>').replace('{t}',num(n*p.pi2))
+        +(p.store?'':' · <b>'+money(n*p.price)+'</b>');
+      if(q&&setQty)q.value=n;
+    });
+  }
+
+  grid.addEventListener('click',function(e){
+    var s=e.target.closest('[data-step]');
+    if(s){var q=s.parentNode.querySelector('[data-qty]');q.value=Math.max(1,(parseInt(q.value,10)||1)+(+s.getAttribute('data-step')));return;}
+    var a=e.target.closest('[data-add]');
+    if(a){var p=items[+a.getAttribute('data-add')],qv=parseInt(a.closest('.prod').querySelector('[data-qty]').value,10)||1;
+      if(!p.id){openShop();return;}
+      a.disabled=true;var lbl=a.textContent;a.textContent=L.adding;
+      addToCart(p.id,qv).then(function(){a.textContent=L.added;openCart();},function(){a.textContent=lbl;alert(L.error);})
+        .then(function(){setTimeout(function(){a.disabled=false;a.textContent=lbl;},1800);});
+      return;}
+    var k=e.target.closest('[data-ask]');
+    if(k)askPrice(items[+k.getAttribute('data-ask')]);
+  });
+  filtersEl.addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(!b)return;filter=b.getAttribute('data-filter');shown=PAGE;applyFilter();});
+
+  /* « Demander un prix » : ouvre le formulaire avec le produit et la quantité déjà inscrits */
+  function askPrice(p){
+    var sec=document.getElementById('contact');if(!sec)return;sec.open=true;
+    var sv=document.getElementById('f-service'),m=document.getElementById('f-message');
+    if(sv)sv.value=L.svc;
+    if(m){var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
+      m.value=line+(m.value?'\n'+m.value:'');}
+    setTimeout(function(){sec.scrollIntoView({behavior:'smooth',block:'start'});var f=document.getElementById(L.firstField);if(f)f.focus({preventScroll:true});},150);
+  }
+
+  /* ----- Storefront API ----- */
+  function sf(query,vars){
+    return fetch('https://'+SHOP.domain+'/api/'+SHOP.api+'/graphql.json',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':SHOP.token},
+      body:JSON.stringify({query:query,variables:vars||{}})})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(j){if(j.errors)throw new Error(j.errors[0].message);return j.data;});
+  }
+  var CTX='@inContext(country: CA, language: '+L.lang+')';
+  function pi2Of(mf,txt){
+    var v=mf&&parseFloat(String(mf.value).replace(',','.'));if(v>0)return v;
+    var m=/(\d+(?:[.,]\d+)?)\s*(?:pi²|pi2|pi ca|sq\.? ?ft)/i.exec(txt||'');return m?parseFloat(m[1].replace(',','.')):0;
+  }
+  function loadPage(after){
+    return sf('query P($id: ID!, $after: String) '+CTX+' { collection(id: $id) { products(first: 250, after: $after) { pageInfo { hasNextPage endCursor } nodes { title productType description(truncateAt: 120) tags '
+      +'featuredImage { url(transform: {maxWidth: 600, maxHeight: 600, crop: CENTER}) altText } '
+      +'pi2: metafield(namespace: "pnm", key: "pi2_par_boite") { value } '
+      +'variants(first: 1) { nodes { id availableForSale price { amount } } } } } } }',
+      {id:'gid://shopify/Collection/'+SHOP.collection,after:after||null})
+    .then(function(d){
+      if(!d.collection)throw new Error('collection');
+      var pg=d.collection.products;
+      var out=pg.nodes.map(function(n){
+        var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
+        return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:n.featuredImage&&n.featuredImage.url,alt:n.featuredImage&&n.featuredImage.altText,
+                pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
+      });
+      return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
+    });
+  }
+  function loadProducts(){return loadPage(null);}
+
+  /* ----- Panier ----- */
+  var CART_F='id checkoutUrl totalQuantity cost { subtotalAmount { amount } } lines(first: 100) { nodes { id quantity cost { totalAmount { amount } } '
+    +'merchandise { ... on ProductVariant { id product { title } image { url(transform: {maxWidth: 120, maxHeight: 120, crop: CENTER}) } } } } }';
+  function cartId(){try{return localStorage.getItem(CART_KEY);}catch(e){return null;}}
+  function setCart(c){cart=c;try{if(c)localStorage.setItem(CART_KEY,c.id);else localStorage.removeItem(CART_KEY);}catch(e){}drawCart();}
+  function mutate(name,q,vars){
+    return sf('mutation M('+q+') '+CTX+' { '+name+' { cart { '+CART_F+' } userErrors { message } } }',vars).then(function(d){
+      var r=d[Object.keys(d)[0]];if(r.userErrors&&r.userErrors.length)throw new Error(r.userErrors[0].message);setCart(r.cart);return r.cart;});
+  }
+  function addToCart(id,q){
+    var line=[{merchandiseId:id,quantity:q}],c=cartId();
+    if(c)return mutate('cartLinesAdd(cartId: $c, lines: $l)','$c: ID!, $l: [CartLineInput!]!',{c:c,l:line})
+      .catch(function(){setCart(null);return addToCart(id,q);});
+    return mutate('cartCreate(input: {lines: $l, buyerIdentity: {countryCode: CA}})','$l: [CartLineInput!]!',{l:line});
+  }
+  function updateLine(lineId,q){
+    dlg.classList.add('busy');
+    var p=q>0?mutate('cartLinesUpdate(cartId: $c, lines: $l)','$c: ID!, $l: [CartLineUpdateInput!]!',{c:cart.id,l:[{id:lineId,quantity:q}]})
+             :mutate('cartLinesRemove(cartId: $c, lineIds: $l)','$c: ID!, $l: [ID!]!',{c:cart.id,l:[lineId]});
+    p.catch(function(){alert(L.error);}).then(function(){dlg.classList.remove('busy');});
+  }
+  function loadCart(){
+    var c=cartId();if(!c)return;
+    sf('query C($c: ID!) '+CTX+' { cart(id: $c) { '+CART_F+' } }',{c:c}).then(function(d){setCart(d.cart||null);},function(){});
+  }
+  function drawCart(){
+    var n=cart?cart.totalQuantity:0,cnt=fab.querySelector('[data-cart-count]');
+    if(String(n)!==cnt.textContent&&n){fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');}
+    cnt.textContent=n;fab.hidden=!n;
+    fab.setAttribute('aria-label',L.cart+' : '+n+' '+(n>1?L.boxes:L.box));
+    var box=dlg.querySelector('[data-cart-lines]'),lines=cart?cart.lines.nodes:[];
+    box.innerHTML=lines.length?lines.map(function(l){var m=l.merchandise;
+      return '<div class="cline"><img src="'+esc(m.image&&m.image.url||'')+'" alt="" width="56" height="56" onerror="this.style.visibility=\'hidden\'">'
+        +'<div><h3>'+esc(m.product.title)+'</h3><span class="qty"><button type="button" data-line="'+esc(l.id)+'" data-q="'+(l.quantity-1)+'" aria-label="'+L.less+'">−</button>'
+        +'<input type="number" min="0" value="'+l.quantity+'" aria-label="'+L.qty+'" data-line-input="'+esc(l.id)+'"><button type="button" data-line="'+esc(l.id)+'" data-q="'+(l.quantity+1)+'" aria-label="'+L.more+'">+</button></span></div>'
+        +'<div class="amt">'+money(l.cost.totalAmount.amount)+'<button class="rm" type="button" data-line="'+esc(l.id)+'" data-q="0">'+L.remove+'</button></div></div>';}).join('')
+      :'<p class="cart-empty">'+L.empty+'</p>';
+    dlg.querySelector('[data-cart-sub]').textContent=money(cart?cart.cost.subtotalAmount.amount:0);
+    var co=dlg.querySelector('[data-cart-checkout]');co.href=cart&&lines.length?cart.checkoutUrl:'#';co.toggleAttribute('aria-disabled',!lines.length);
+  }
+  function openCart(){if(!dlg.open){dlg.showModal();}}
+  fab.addEventListener('click',openCart);
+  dlg.addEventListener('click',function(e){
+    if(e.target===dlg||e.target.closest('[data-cart-close]')){dlg.close();return;}
+    var b=e.target.closest('[data-line]');if(b)updateLine(b.getAttribute('data-line'),+b.getAttribute('data-q'));
+    var co=e.target.closest('[data-cart-checkout]');if(co&&co.getAttribute('href')==='#')e.preventDefault();
+  });
+  dlg.addEventListener('change',function(e){var i=e.target.closest('[data-line-input]');if(i)updateLine(i.getAttribute('data-line-input'),Math.max(0,parseInt(i.value,10)||0));});
+
+
+  /* ---------- Profils de projet (filtres) ----------
+     Règles par type et par collection ; Marie-Claude peut aussi ajouter l'étiquette
+     profil-famille, profil-sous-sol, profil-locatif ou profil-haut à un produit dans Shopify. */
+  var PROFS=[["famille", "Families and pets"], ["sous-sol", "Basements and wet areas"], ["locatif", "Plexes and rentals"], ["haut", "Premium"]],prof='',shown=0,PAGE=window.matchMedia('(max-width:699px)').matches?12:24,REC='';
+  var WET=['Nautiq Pro','NxWood Pro','NxWood'],FAM=['Nautiq Pro','FuzGuard','NxWood Pro','NxWood','Waterfront','Alta Moda'],RENT=['FuzGuard','Nautiq Pro','Waterfront','Bavaria'];
+  function profilesOf(type,tags){
+    var r=[],has=function(l){return l.some(function(x){return tags.indexOf(x)>=0;});};
+    if(type==='Vinyle'||type==='Vinyl'||has(FAM))r.push('famille');
+    if(type==='Vinyle'||type==='Vinyl'||has(WET))r.push('sous-sol');
+    if(type==='Vinyle'||type==='Vinyl'||has(RENT))r.push('locatif');
+    if(type==='Bois franc'||type==='Ingénierie'||type==='Hardwood'||type==='Engineered')r.push('haut');
+    tags.forEach(function(t){var m=/^profil-(.+)$/.exec(t);if(m&&r.indexOf(m[1])<0)r.push(m[1]);});
+    return r;
+  }
+  var profEl=document.querySelector('[data-shop-prof]'),moreEl=document.querySelector('[data-shop-more]');
+  function drawProfs(){
+    if(!profEl)return;profEl.hidden=false;
+    profEl.innerHTML='<span class="flabel">'+L.profLabel+'</span><button class="chip" type="button" data-prof="" aria-pressed="'+!prof+'">'+L.all+'</button>'
+      +PROFS.map(function(p){return '<button class="chip'+(REC===p[0]?' rec':'')+'" type="button" data-prof="'+p[0]+'" aria-pressed="'+(prof===p[0])+'"'+(REC===p[0]?' title="'+L.rec+'"':'')+'>'+esc(p[1])+'</button>';}).join('');
+  }
+  if(profEl)profEl.addEventListener('click',function(e){var b=e.target.closest('[data-prof]');if(!b)return;prof=b.getAttribute('data-prof');shown=PAGE;applyFilter();drawProfs();});
+  if(moreEl)moreEl.addEventListener('click',function(e){if(!e.target.closest('button'))return;shown+=PAGE;applyFilter();});
+
+  /* ---------- Compte client (Customer Account API, client public + PKCE) ---------- */
+  var ACCT={shop:'79258255532',client:'addda8f5-5157-4482-a365-9ee7f6e3f6f0',api:'2026-07',key:'pnm-acct',hosts:['planchernouveaumonde.ca','www.planchernouveaumonde.ca','annieclauderemillard-wq.github.io']};
+  var A={"title": "My account", "intro": "Create your account in 30 seconds: we email you a code, no password needed. Track your orders, find your cart on any device and get advice tailored to your project.", "login": "Sign in or create my account", "hello": "Hello {n}", "tabs": ["My project", "My orders", "My cart"], "noorders": "No orders yet.", "order": "Order {n}", "view": "Track order", "openCart": "Open my cart", "cartEmpty": "Your cart is empty.", "cartItems": "{n} box(es) in your cart · {t}", "logout": "Sign out", "save": "Save my profile", "saved": "Profile saved ✓. The shop now shows the products recommended for you.", "err": "Oops, sign-in didn’t work. Try again or call us at (438) 881-1604.", "notReady": "Sign-in will be available once the site is live at planchernouveaumonde.ca.", "qIntro": "Optional: answer a few questions so we can advise you better. You can change or erase them at any time.", "consent": "I agree that Plancher Nouveau Monde keeps these answers to advise me and suggest products. See the privacy policy.", "needConsent": "Check the consent box to save your answers.", "erase": "Erase my answers", "erased": "Answers erased.", "status": {"PAID": "Paid", "PENDING": "Pending", "REFUNDED": "Refunded", "PARTIALLY_PAID": "Partially paid", "PARTIALLY_REFUNDED": "Partially refunded", "AUTHORIZED": "Authorized", "VOIDED": "Voided"}},Q=[["profil", "You are…", 0, ["A homeowner", "A contractor or professional"], ["Particulier", "Entrepreneur ou professionnel"]], ["projet", "Your project", 0, ["Renovation", "New construction"], ["Rénovation", "Construction neuve"]], ["propriete", "Property type", 0, ["House", "Condo", "Plex", "Commercial"], ["Maison", "Condo", "Plex", "Commercial"]], ["occupation", "You will…", 0, ["Live there", "Rent it out"], ["Habiter les lieux", "Louer à des locataires"]], ["pieces", "Rooms", 1, ["Living and dining room", "Kitchen", "Bedrooms", "Basement", "Bathroom", "Stairs"], ["Salon et salle à manger", "Cuisine", "Chambres", "Sous-sol", "Salle de bain", "Escalier"]], ["contraintes", "To consider", 1, ["Kids", "Pets", "Moisture or water damage", "Radiant heating"], ["Enfants", "Animaux", "Humidité ou dégât d’eau", "Plancher chauffant"]], ["priorite", "Your priority", 0, ["Quality first", "Best price", "A good balance"], ["La qualité avant tout", "Le meilleur prix", "Un bon équilibre"]], ["pose", "Installation", 0, ["I’ll install it myself", "Installed by Plancher Nouveau Monde", "Not sure yet"], ["Je l’installe moi-même", "Installation par Plancher Nouveau Monde", "Je ne sais pas encore"]], ["echeancier", "Timeline", 0, ["Under a month", "1 to 3 months", "Over 3 months", "Just browsing"], ["Moins d’un mois", "1 à 3 mois", "Plus de 3 mois", "Je magasine"]]];
+  var AUTH='https://shopify.com/authentication/'+ACCT.shop+'/oauth/',CAPI='https://shopify.com/'+ACCT.shop+'/account/customer/api/'+ACCT.api+'/graphql';
+  var adlg=document.getElementById('compte'),abody=adlg&&adlg.querySelector('[data-acct-body]'),me=null,atab=0;
+  function ready(){return ACCT.hosts.indexOf(location.hostname)>=0;}
+  function redirectUri(){return location.origin+location.pathname;}
+  function tok(){try{return JSON.parse(localStorage.getItem(ACCT.key));}catch(e){return null;}}
+  function setTok(t){try{if(t)localStorage.setItem(ACCT.key,JSON.stringify(t));else localStorage.removeItem(ACCT.key);}catch(e){}}
+  function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return b64u(a);}
+  function login(){
+    if(!ready()){acctMsg(A.notReady,true);return;}
+    var v=rnd(48),st=rnd(16),no=rnd(16);
+    try{sessionStorage.setItem('pnm-pkce',JSON.stringify({v:v,s:st,n:no}));}catch(e){}
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(h){
+      var p=new URLSearchParams({scope:'openid email customer-account-api:full',client_id:ACCT.client,response_type:'code',redirect_uri:redirectUri(),
+        state:st,nonce:no,code_challenge:b64u(h),code_challenge_method:'S256',ui_locales:L.lang==='FR'?'fr':'en'});
+      location.href=AUTH+'authorize?'+p.toString();
+    });
+  }
+  function tokenReq(body){
+    return fetch(AUTH+'token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)})
+      .then(function(r){if(!r.ok)throw new Error('token '+r.status);return r.json();})
+      .then(function(j){var t={a:j.access_token,r:j.refresh_token||(tok()||{}).r,id:j.id_token||(tok()||{}).id,exp:Date.now()+((j.expires_in||3600)-60)*1000};setTok(t);return t;});
+  }
+  function access(){
+    var t=tok();if(!t)return Promise.reject(new Error('none'));
+    if(Date.now()<t.exp)return Promise.resolve(t.a);
+    return tokenReq({grant_type:'refresh_token',client_id:ACCT.client,refresh_token:t.r}).then(function(n){return n.a;},function(e){setTok(null);throw e;});
+  }
+  function cq(query,vars){
+    return access().then(function(a){return fetch(CAPI,{method:'POST',headers:{'Content-Type':'application/json','Authorization':a},body:JSON.stringify({query:query,variables:vars||{}})});})
+      .then(function(r){if(r.status===401){setTok(null);throw new Error('401');}return r.json();})
+      .then(function(j){if(j.errors)throw new Error(j.errors[0].message);return j.data;});
+  }
+  function handleCallback(){
+    var u=new URL(location.href),code=u.searchParams.get('code'),st=u.searchParams.get('state');
+    if(!code||!st)return Promise.resolve(false);
+    var k;try{k=JSON.parse(sessionStorage.getItem('pnm-pkce'));sessionStorage.removeItem('pnm-pkce');}catch(e){}
+    history.replaceState(null,'',redirectUri()+'#compte');
+    if(!k||k.s!==st)return Promise.resolve(false);
+    return tokenReq({grant_type:'authorization_code',client_id:ACCT.client,redirect_uri:redirectUri(),code:code,code_verifier:k.v}).then(function(){return true;},function(){acctMsg(A.err,true);return false;});
+  }
+  var MEQ='query { customer { id firstName emailAddress { emailAddress } metafield(namespace: "pnm", key: "profil") { value } '
+    +'orders(first: 10, sortKey: PROCESSED_AT, reverse: true) { nodes { id name processedAt financialStatus statusPageUrl totalPrice { amount } lineItems(first: 4) { nodes { title quantity } } } } } }';
+  function loadMe(){
+    return cq(MEQ).then(function(d){me=d.customer;var p={};try{p=JSON.parse(me.metafield&&me.metafield.value||'{}');}catch(e){}me.prof=p;
+      REC=recommend(p);if(REC&&!prof){prof=REC;shown=PAGE;}drawProfs();if(items.length)applyFilter();
+      linkCart(p);updateBtn();return me;});
+  }
+  function recommend(p){
+    var c=p.contraintes||[],pc=p.pieces||[];
+    if(c.indexOf(Q[5][4][2])>=0||pc.indexOf(Q[4][4][3])>=0||pc.indexOf(Q[4][4][4])>=0)return 'sous-sol';
+    if(c.indexOf(Q[5][4][0])>=0||c.indexOf(Q[5][4][1])>=0)return 'famille';
+    if(p.occupation===Q[3][4][1]||p.propriete===Q[2][4][2])return 'locatif';
+    if(p.priorite===Q[6][4][0])return 'haut';
+    return '';
+  }
+  /* Panier lié au compte : retrouvé sur tous les appareils */
+  function linkCart(p){
+    var t=tok();if(!t)return;
+    var c=cartId();
+    if(!c&&p.cart){try{localStorage.setItem(CART_KEY,p.cart);}catch(e){}loadCart();c=p.cart;}
+    if(c){sf('mutation B($c: ID!, $b: CartBuyerIdentityInput!) '+CTX+' { cartBuyerIdentityUpdate(cartId: $c, buyerIdentity: $b) { cart { id } } }',{c:c,b:{customerAccessToken:t.a,countryCode:'CA'}}).catch(function(){});
+      if(p.cart!==c)saveProfile(Object.assign({},p,{cart:c}),true);}
+  }
+  function saveProfile(p,silent){
+    if(!me)return Promise.resolve();
+    return cq('mutation S($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { message } } }',
+      {m:[{ownerId:me.id,namespace:'pnm',key:'profil',type:'json',value:JSON.stringify(p)}]})
+      .then(function(d){var e=d.metafieldsSet.userErrors;if(e&&e.length)throw new Error(e[0].message);me.prof=p;if(!silent){REC=recommend(p);prof=REC;shown=PAGE;drawProfs();applyFilter();}});
+  }
+  function logout(){
+    var t=tok();setTok(null);me=null;
+    var back=location.origin+(location.hostname.indexOf('github.io')>=0?'/planchernouveaumonde/':'/');
+    location.href=AUTH.replace('oauth/','logout')+'?'+new URLSearchParams({id_token_hint:(t&&t.id)||'',post_logout_redirect_uri:back}).toString();
+  }
+  function updateBtn(){[].forEach.call(document.querySelectorAll('[data-acct-open] .lbl'),function(s){s.textContent=me&&me.firstName?me.firstName:L.acct;});}
+  function acctMsg(m,err){var e=abody&&abody.querySelector('[data-acct-msg]');if(e){e.textContent=m;e.className='acct-msg'+(err?' err':'');e.hidden=false;}}
+  function drawAcct(){
+    if(!abody)return;
+    if(!me){abody.innerHTML='<p>'+A.intro+'</p><p><button class="btn btn-p" type="button" data-acct-login>'+A.login+'</button></p><p class="acct-msg" data-acct-msg hidden></p>';return;}
+    var h='<p><b>'+esc(A.hello.replace('{n}',me.firstName||''))+'</b> <span class="small">'+esc(me.emailAddress&&me.emailAddress.emailAddress||'')+'</span></p>'
+      +'<div class="acct-tabs" role="tablist">'+A.tabs.map(function(t,i){return '<button class="chip" type="button" role="tab" data-acct-tab="'+i+'" aria-pressed="'+(atab===i)+'">'+t+'</button>';}).join('')+'</div>';
+    var p=me.prof||{};
+    h+='<form class="acct-sec" data-acct-form'+(atab!==0?' hidden':'')+'><p class="small">'+A.qIntro+'</p>'
+      +Q.map(function(q){return '<fieldset class="acct-q"><legend>'+q[1]+'</legend><div class="opts">'+q[3].map(function(o,j){var v=q[4][j];
+        var on=q[2]?(p[q[0]]||[]).indexOf(v)>=0:p[q[0]]===v;
+        return '<label><input type="'+(q[2]?'checkbox':'radio')+'" name="'+q[0]+'" value="'+esc(v)+'"'+(on?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div></fieldset>';}).join('')
+      +'<label class="acct-q" style="display:block"><b style="display:block;margin-bottom:6px">'+L.area+'</b><input type="number" min="1" name="superficie" value="'+esc(p.superficie||'')+'" inputmode="numeric"></label>'
+      +'<label class="consent"><input type="checkbox" name="ok"'+(p.consentement?' checked':'')+'> <span>'+A.consent+'</span></label>'
+      +'<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p btn-s" type="submit">'+A.save+'</button>'
+      +(p.consentement?'<button class="btn btn-o btn-s" type="button" data-acct-erase>'+A.erase+'</button>':'')+'</p></form>';
+    var o=me.orders&&me.orders.nodes||[];
+    h+='<div class="acct-sec"'+(atab!==1?' hidden':'')+'>'+(o.length?o.map(function(x){
+      return '<article class="acct-ord"><h4>'+esc(A.order.replace('{n}',x.name))+'</h4><p>'+new Date(x.processedAt).toLocaleDateString(L.loc)+' · '+money(x.totalPrice.amount)+' · '+(A.status[x.financialStatus]||x.financialStatus||'')+'</p>'
+        +'<p class="small">'+x.lineItems.nodes.map(function(l){return esc(l.title)+' × '+l.quantity;}).join(' · ')+'</p>'
+        +(x.statusPageUrl?'<a class="btn btn-o btn-s" href="'+esc(x.statusPageUrl)+'" target="_blank" rel="noopener">'+A.view+'</a>':'')+'</article>';}).join(''):'<p>'+A.noorders+'</p>')+'</div>';
+    h+='<div class="acct-sec"'+(atab!==2?' hidden':'')+'>'+(cart&&cart.totalQuantity?'<p>'+A.cartItems.replace('{n}',cart.totalQuantity).replace('{t}',money(cart.cost.subtotalAmount.amount))+'</p><p><button class="btn btn-p btn-s" type="button" data-acct-cart>'+A.openCart+'</button></p>':'<p>'+A.cartEmpty+'</p>')+'</div>';
+    h+='<p class="acct-msg" data-acct-msg hidden></p><p style="margin-top:22px"><button class="btn btn-o btn-s" type="button" data-acct-logout>'+A.logout+'</button></p>';
+    abody.innerHTML=h;
+  }
+  function openAcct(){if(!adlg)return;drawAcct();if(adlg.showModal&&!adlg.open)adlg.showModal();else adlg.setAttribute('open','');
+    if(tok()&&!me)loadMe().then(drawAcct,function(){drawAcct();});}
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-acct-open]')){e.preventDefault();openAcct();return;}
+    if(!adlg||!adlg.contains(e.target))return;
+    if(e.target.closest('[data-acct-close]')){adlg.close();return;}
+    if(e.target.closest('[data-acct-login]')){login();return;}
+    if(e.target.closest('[data-acct-logout]')){logout();return;}
+    var tb=e.target.closest('[data-acct-tab]');if(tb){atab=+tb.getAttribute('data-acct-tab');drawAcct();return;}
+    if(e.target.closest('[data-acct-cart]')){adlg.close();openCart();return;}
+    if(e.target.closest('[data-acct-erase]')){saveProfile({cart:(me.prof||{}).cart}).then(function(){drawAcct();acctMsg(A.erased);},function(){acctMsg(A.err,true);});}
+  });
+  if(adlg)adlg.addEventListener('submit',function(e){
+    var f=e.target.closest('[data-acct-form]');if(!f)return;e.preventDefault();
+    if(!f.ok.checked){acctMsg(A.needConsent,true);return;}
+    var p={consentement:new Date().toISOString().slice(0,10),cart:(me.prof||{}).cart};
+    Q.forEach(function(q){var v=[].filter.call(f.querySelectorAll('[name="'+q[0]+'"]'),function(i){return i.checked;}).map(function(i){return i.value;});if(v.length)p[q[0]]=q[2]?v:v[0];});
+    if(f.superficie.value)p.superficie=+f.superficie.value;
+    saveProfile(p).then(function(){drawAcct();acctMsg(A.saved);},function(){acctMsg(A.err,true);});
+  });
+  handleCallback().then(function(back){if(tok())loadMe().then(function(){if(back)openAcct();},function(){});});
+
+  /* ----- Chargement (seulement avec le consentement « fonctionnels ») ----- */
   function loadShop(){
     if(shopLoaded)return;shopLoaded=true;
     var g=document.querySelector('[data-shop-gate]');if(g)g.hidden=true;
-    var node=document.getElementById('shopify-boutique');if(!node)return;
-    function init(){
-      var client=ShopifyBuy.buildClient({domain:SHOP.domain,storefrontAccessToken:SHOP.token});
-      ShopifyBuy.UI.onReady(client).then(function(ui){
-        node.innerHTML='';node.classList.add('live');
-        var ex=document.querySelector('[data-shop-examples]');if(ex)ex.hidden=true;
-        var btn={'font-family':'Helvetica Neue, Arial, sans-serif','font-weight':'600','background-color':'#01286b','border-radius':'999px','padding-left':'22px','padding-right':'22px',':hover':{'background-color':'#00a3ec'},':focus':{'background-color':'#00a3ec'}};
-        ui.createComponent('collection',{
-          id:SHOP.collection,node:node,moneyFormat:encodeURIComponent(T.money),
-          options:{
-            product:{
-              styles:{img:{'aspect-ratio':'1 / 1','object-fit':'cover','border-radius':'12px','width':'100%'},product:{'@media (min-width: 601px)':{'max-width':'calc(25% - 20px)','margin-left':'20px','margin-bottom':'40px','width':'calc(25% - 20px)'}},
-                      title:{'font-family':'Helvetica Neue, Arial, sans-serif','font-weight':'700','font-size':'16px','color':'#0a1e38'},
-                      price:{'font-size':'15px','color':'#0a1e38'},button:btn},
-              text:{button:T.add,outOfStock:T.sold},
-              buttonDestination:'cart',
-              contents:{img:true,title:true,price:true,options:true,quantity:true,button:true}
-            },
-            productSet:{styles:{products:{'@media (min-width: 601px)':{'margin-left':'-20px'}}},text:{nextPageButton:T.more}},
-            modalProduct:{styles:{button:btn},text:{button:T.add},contents:{img:false,imgWithCarousel:true,quantity:true,button:true,description:true}},
-            cart:{styles:{button:btn,title:{color:'#0a1e38'},header:{color:'#0a1e38'},lineItems:{color:'#0a1e38'},subtotalText:{color:'#0a1e38'},subtotal:{color:'#0a1e38'}},
-                  text:{title:T.cart,total:T.subtotal,empty:T.empty,notice:T.notice,button:T.checkout}},
-            toggle:{styles:{toggle:{'background-color':'#01286b',':hover':{'background-color':'#00a3ec'},':focus':{'background-color':'#00a3ec'}}}}
-          }
-        });
-        [300,1200,3000].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});
-      });
-    }
-    /* Shopify calcule la hauteur de son cadre au chargement : si la section Boutique est fermée,
-       le cadre reste à 150 px et les produits sont cachés. On attend donc que la section soit ouverte,
-       et on force un recalcul à chaque ouverture. */
-    var sec=node.closest('details');
-    function start(){
-      if(window.ShopifyBuy&&window.ShopifyBuy.UI){init();return;}
-      var s=document.createElement('script');s.async=true;
-      s.src='https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-      s.onload=init;document.head.appendChild(s);
-    }
-    if(!sec||sec.open)start();
-    else sec.addEventListener('toggle',function once(){if(sec.open){sec.removeEventListener('toggle',once);start();}});
-    if(sec)sec.addEventListener('toggle',function(){if(sec.open)[60,600,1500].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});});
+    loadProducts().then(function(list){msgEl.hidden=true;render(list.concat(VITRINE));},
+      function(){msgEl.textContent=L.down;msgEl.hidden=false;});
+    loadCart();
   }
+  function openShop(){
+    var sec=document.getElementById('boutique');if(sec){sec.open=true;setTimeout(function(){grid.scrollIntoView({block:'start',behavior:'smooth'});},300);}}
   /* Tout bouton « Afficher la boutique » vaut consentement aux témoins fonctionnels (Shopify) */
-  document.addEventListener('click',function(e){
-    if(!e.target.closest('[data-shop-load]'))return;
-    var c=read()||{stats:false,marketing:false};c.functional=true;save(c);
-    var n=document.getElementById('shopify-boutique');if(n)setTimeout(function(){n.scrollIntoView({block:'start',behavior:'smooth'});},300);
-  });
+  document.addEventListener('click',function(e){if(e.target.closest('[data-shop-load]'))openShop();});
+  /* Applique le choix de témoins déjà enregistré (charge la boutique au besoin) */
+  var secB=document.getElementById('boutique');
+  if(secB){secB.addEventListener('toggle',function(){if(secB.open)loadShop();});if(secB.open)loadShop();}
+  if(cartId())loadCart();
+  var c0=read();if(c0)apply(c0);else show(false);
 })();
 </script>
 </body>
