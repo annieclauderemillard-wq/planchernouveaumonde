@@ -651,6 +651,7 @@ dialog.acct .acct-b{padding:18px 22px 26px;overflow:auto;flex:1}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
 .tiles{grid-auto-columns:clamp(220px,23vw,300px)}
+@media(min-width:641px) and (max-width:900px){#r-types{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:10px}#r-types .tile2{border-radius:18px}#r-types .tile2 b{font-size:1rem;margin-bottom:4px}#r-types .tile2 .t{left:12px;right:12px;bottom:12px}#r-types .tile2 small{font-size:.72rem}#r-types .tile2 small i{display:none}.nav2 .rbtn[data-rail=r-types]{display:none}}
 @media(min-width:901px){#r-types{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:14px}#r-types .tile2 b{font-size:1.25rem}#r-types .tile2 .t{left:16px;right:16px}.nav2 .rbtn[data-rail=r-types]{display:none}}
 .tile2{position:relative;display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--c1);color:#fff;text-align:left;font:inherit}
 .tile2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
