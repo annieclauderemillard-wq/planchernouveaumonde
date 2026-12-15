@@ -1165,7 +1165,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
         var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
         return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
                 pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),tags:n.tags,price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
-      });
+      }).filter(function(p){return p.img||p.type==='Accessoires'||p.type==='Accessories';}); /* planchers sans photo : cachés jusqu'à l'ajout d'une photo */
       return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
     });
   }
