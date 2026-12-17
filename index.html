@@ -600,6 +600,12 @@ section.sec.plain>.shd h2{margin:0}
 section.sec.plain>.shd .hint{color:var(--muted)}
 .quote-ok{margin-top:12px;padding:14px 16px;border-radius:12px;background:#e8f7ff;border:1px solid #bfe9ff;color:var(--ink);font-size:.92rem}
 .svc-more{margin:14px 0 0}
+.inst{display:block;margin:8px 0 0;padding:0;border:0;background:none;font:600 .82rem/1.3 var(--f);color:var(--c2,#1F5FD1);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.inst:hover{color:var(--c3,#00A3EC)}
+.inst-note{margin:12px 0 10px;padding:10px 12px;border-radius:10px;background:var(--ice,#eef6fd);font-size:.84rem;line-height:1.45;color:var(--ink2,#333)}
+.inst-note .btn{margin-top:8px;width:100%}
+.inst-band{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:0 0 22px;padding:16px 20px;border-radius:18px;border:1px solid var(--line,#dde3ec);background:#fff}
+.inst-band p{margin:0;max-width:62ch}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1331,6 +1337,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   <div class="cart-f">
     <p class="cart-sub"><span>Sous-total</span><b data-cart-sub>0,00 $</b></p>
     <p class="small">Taxes et mode de réception (cueillette ou livraison) choisis à la caisse.</p>
+    <div class="inst-note"><span data-inst-txt></span><button class="btn btn-o btn-s" type="button" data-inst-cart></button></div>
     <a class="btn btn-p" href="#" data-cart-checkout>Passer à la caisse</a>
   </div>
 </dialog>
@@ -1661,7 +1668,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
        sinon le premier « NN pi² » trouvé dans le titre ou la description.
      - Les prix du magasin (Shopify POS) se gèrent à part : marché « Commerce de détail » (POS Pro). */
   var SHOP={domain:'plancher-nouveau-monde-4dv0qnij.myshopify.com',token:'1fbe42126ea072416693d595aa255beb',collection:'341954494636',api:'2026-07',hide:'prix-magasin'};
-  var L={"profLabel": "Selon votre projet", "acct": "Mon compte", "rec": "Recommandé pour vous", "left": "{n} autres", "area": "Superficie approximative (pi²)", "lang": "FR", "loc": "fr-CA", "sqft": "pi²", "box": "boîte", "boxes": "boîtes", "example": "Exemple", "storeBadge": "Prix en magasin", "soldOut": "Épuisé", "storePrice": "Prix en magasin", "boxOf": "boîte de {n} pi²", "perBox": "la boîte de {n} pi²", "ask": "Demander un prix", "less": "Une boîte de moins", "more": "Une boîte de plus", "qty": "Nombre de boîtes", "add": "Ajouter au panier", "addDemo": "Afficher la boutique", "adding": "Ajout…", "added": "Ajouté ✓", "error": "Oups, l'ajout n'a pas fonctionné. Réessayez ou appelez-nous au (438) 881-1604.", "down": "La boutique en ligne est momentanément indisponible. Appelez-nous au (438) 881-1604 : on peut prendre votre commande par téléphone.", "filterLabel": "Filtrer par type de plancher", "all": "Tous", "forArea": "Pour {a} pi² : {n}, soit {t} pi²", "calcOut": "Superficie à commander : {t} ({a} pi² + {w} % de marge). Le nombre de boîtes et le total s’affichent sous chaque produit.", "cart": "Panier", "remove": "Retirer", "empty": "Votre panier est vide.", "svc": "Achat de plancher (prix en magasin)", "askLine": "Demande de prix : {p}", "firstField": "f-prenom"};
+  var L={"profLabel": "Selon votre projet", "acct": "Mon compte", "rec": "Recommandé pour vous", "left": "{n} autres", "area": "Superficie approximative (pi²)", "lang": "FR", "loc": "fr-CA", "sqft": "pi²", "box": "boîte", "boxes": "boîtes", "example": "Exemple", "storeBadge": "Prix en magasin", "soldOut": "Épuisé", "storePrice": "Prix en magasin", "boxOf": "boîte de {n} pi²", "perBox": "la boîte de {n} pi²", "ask": "Demander un prix", "less": "Une boîte de moins", "more": "Une boîte de plus", "qty": "Nombre de boîtes", "add": "Ajouter au panier", "addDemo": "Afficher la boutique", "adding": "Ajout…", "added": "Ajouté ✓", "error": "Oups, l'ajout n'a pas fonctionné. Réessayez ou appelez-nous au (438) 881-1604.", "down": "La boutique en ligne est momentanément indisponible. Appelez-nous au (438) 881-1604 : on peut prendre votre commande par téléphone.", "filterLabel": "Filtrer par type de plancher", "all": "Tous", "forArea": "Pour {a} pi² : {n}, soit {t} pi²", "calcOut": "Superficie à commander : {t} ({a} pi² + {w} % de marge). Le nombre de boîtes et le total s’affichent sous chaque produit.", "cart": "Panier", "remove": "Retirer", "empty": "Votre panier est vide.", "svc": "Achat de plancher (prix en magasin)", "askLine": "Demande de prix : {p}", "inst": "Avec installation? Prix sur soumission", "instLine": "Soumission plancher + installation : {p}", "instCart": "Vous voulez aussi l’installation? Le prix du plancher peut être plus avantageux quand nous faisons la pose. Demandez plutôt une soumission à Marie-Claude.", "instCartBtn": "Demander une soumission avec installation", "instCartLine": "Soumission plancher + installation pour mon panier :", "firstField": "f-prenom"};
   /* Produits à prix magasin qui ne sont PAS publiés sur le canal du site (prix confidentiel). */
   var VITRINE=[];
   /* Exemples affichés avant le chargement de la vraie boutique (prototype). */
@@ -1699,7 +1706,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
        +'<button class="btn btn-p btn-s" type="button" data-add="'+i+'"'+(p.avail&&p.id?'':' disabled')+'>'+(p.id?L.add:L.addDemo)+'</button></div>';
     return '<article class="card prod" data-i="'+i+'" data-type="'+esc(p.type)+'"><div class="ph"><div class="badges">'+badges+'</div>'+img+'</div>'
       +(p.type?'<p class="ptype">'+esc(p.type)+'</p>':'')+'<h3>'+esc(p.title)+'</h3>'+(p.desc?'<p class="small">'+esc(p.desc)+'</p>':'')
-      +price+'<p class="pcalc" data-pcalc hidden></p>'+act+'</article>';
+      +price+'<p class="pcalc" data-pcalc hidden></p>'+act+((typeof isAcc==='function'&&isAcc(p))?'':'<button class="inst" type="button" data-inst="'+i+'">'+L.inst+' →</button>')+'</article>';
   }
   function render(list){
     items=list;
@@ -1744,9 +1751,13 @@ section.sec.plain>.shd .hint{color:var(--muted)}
       return;}
     var k=e.target.closest('[data-ask]');
     if(k)askPrice(items[+k.getAttribute('data-ask')]);
+    var q=e.target.closest('[data-inst]');
+    if(q)askInstall(L.instLine.replace('{p}',items[+q.getAttribute('data-inst')].title)+(function(p){var n=boxes(p.pi2);return n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'';})(items[+q.getAttribute('data-inst')]));
   });
   if(filtersEl)filtersEl.addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(!b)return;filter=b.getAttribute('data-filter');shown=PAGE;applyFilter();});
 
+  /* Achat avec installation : soumission (prix possiblement plus bas) */
+  function askInstall(msg){location.href='./?service=installation&msg='+encodeURIComponent(msg)+'#contact';}
   /* « Demander un prix » : ouvre le formulaire avec le produit et la quantité déjà inscrits */
   function askPrice(p){
     var n=boxes(p.pi2),line=L.askLine.replace('{p}',p.title)+(n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'');
@@ -1829,12 +1840,14 @@ section.sec.plain>.shd .hint{color:var(--muted)}
     dlg.querySelector('[data-cart-sub]').textContent=money(cart?cart.cost.subtotalAmount.amount:0);
     var co=dlg.querySelector('[data-cart-checkout]');co.href=cart&&lines.length?cart.checkoutUrl:'#';co.toggleAttribute('aria-disabled',!lines.length);
   }
+  (function(){var t=dlg.querySelector('[data-inst-txt]'),b=dlg.querySelector('[data-inst-cart]');if(t)t.textContent=L.instCart;if(b)b.textContent=L.instCartBtn;})();
   function openCart(){if(!dlg.open){dlg.showModal();}}
   fab.addEventListener('click',openCart);
   dlg.addEventListener('click',function(e){
     if(e.target===dlg||e.target.closest('[data-cart-close]')){dlg.close();return;}
     var b=e.target.closest('[data-line]');if(b)updateLine(b.getAttribute('data-line'),+b.getAttribute('data-q'));
     var co=e.target.closest('[data-cart-checkout]');if(co&&co.getAttribute('href')==='#')e.preventDefault();
+    if(e.target.closest('[data-inst-cart]')){var ls=cart?cart.lines.nodes:[];askInstall(L.instCartLine+'\n'+ls.map(function(l){return '- '+l.merchandise.product.title+' : '+l.quantity+' '+(l.quantity>1?L.boxes:L.box);}).join('\n'));}
   });
   dlg.addEventListener('change',function(e){var i=e.target.closest('[data-line-input]');if(i)updateLine(i.getAttribute('data-line-input'),Math.max(0,parseInt(i.value,10)||0));});
 
