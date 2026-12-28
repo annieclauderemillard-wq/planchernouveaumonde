@@ -832,7 +832,8 @@ section.sec.plain>.shd .hint{color:var(--muted)}
    "sameAs": [
     "https://www.facebook.com/planchernouveaumonde",
     "https://www.instagram.com/planchernouveaumonde",
-    "https://www.tiktok.com/@pnm_plancher"
+    "https://www.tiktok.com/@pnm_plancher",
+    "https://ca.linkedin.com/in/plancher-nouveau-monde-inc-69525524b"
    ],
    "knowsLanguage": [
     "fr",
@@ -1172,6 +1173,15 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   }
  ]
 }</script>
+<script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
+window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
+window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments);}window.gtag=g;
+g('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'denied'});
+g('js',new Date());g('config','AW-16702831799');
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-16702831799';document.head.appendChild(s);
+function cv(l){g('event','conversion',{send_to:'AW-16702831799/'+l});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(!a)return;cv(a.getAttribute('href').indexOf('tel:')===0?'JQRPCLyL-JYcELf5w5w-':'7GNhCPWt_pYcELf5w5w-');},true);
+document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-');});};</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -1482,6 +1492,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
             <a href="https://www.facebook.com/planchernouveaumonde" rel="noopener" target="_blank">Facebook</a>
             <a href="https://www.instagram.com/planchernouveaumonde" rel="noopener" target="_blank">Instagram</a>
             <a href="https://www.tiktok.com/@pnm_plancher" rel="noopener" target="_blank">TikTok</a>
+            <a href="https://ca.linkedin.com/in/plancher-nouveau-monde-inc-69525524b" rel="noopener" target="_blank">LinkedIn</a>
           </dd>
         </dl>
       </div>
@@ -1521,7 +1532,8 @@ section.sec.plain>.shd .hint{color:var(--muted)}
         <li><b>Nécessaires</b> (toujours actifs) : mémoriser votre choix de témoins (12 mois) et, si vous ajoutez un produit, votre panier Shopify, dans votre navigateur.</li>
         <li><b>Compte client (facultatif)</b> : si vous créez un compte, Shopify conserve votre courriel, vos commandes et votre panier. Les réponses au questionnaire de projet sont gardées seulement si vous y consentez, et vous pouvez les effacer en tout temps dans « Mon compte ».</li>
         <li><b>Fonctionnels</b> : Visualiseur de pièce Roomvo (Leap Tools, Toronto) : seulement si vous l'utilisez, la photo de votre pièce et votre adresse IP sont traitées par Roomvo pour afficher le plancher.</li>
-        <li><b>Statistiques</b> et <b>marketing</b> : [aucun outil actif pour l'instant].</li>
+        <li><b>Statistiques</b> : aucun outil actif pour l'instant.</li>
+        <li><b>Marketing</b> : Google Ads, seulement si vous l'acceptez. Il mesure si une visite venant de nos annonces mène à un appel, à un courriel ou à une demande de soumission. Google peut traiter ces données hors du Québec.</li>
       </ul>
       <p>Les polices de caractères sont hébergées sur ce site : aucune donnée n'est envoyée à Google pour les afficher. <button class="linkbtn" type="button" data-cc="open">Modifier mes choix de témoins</button></p>
       <h4>Vos droits</h4>
@@ -1537,7 +1549,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
     <label class="opt"><b>Nécessaires</b><span class="sw"><input type="checkbox" checked disabled aria-label="Témoins nécessaires, toujours actifs"><span></span></span><small>Mémoriser votre choix de témoins. Toujours actifs.</small></label>
     <label class="opt"><b>Fonctionnels</b><span class="sw"><input type="checkbox" name="functional" aria-label="Témoins fonctionnels"><span></span></span><small>Visualiseur de pièce Roomvo, si vous l'utilisez.</small></label>
     <label class="opt"><b>Statistiques</b><span class="sw"><input type="checkbox" name="stats" aria-label="Témoins de statistiques"><span></span></span><small>Mesure d'audience pour améliorer le site.</small></label>
-    <label class="opt"><b>Marketing</b><span class="sw"><input type="checkbox" name="marketing" aria-label="Témoins marketing"><span></span></span><small>Publicités adaptées sur les réseaux sociaux.</small></label>
+    <label class="opt"><b>Marketing</b><span class="sw"><input type="checkbox" name="marketing" aria-label="Témoins marketing"><span></span></span><small>Mesure des appels et des demandes venant de nos annonces Google.</small></label>
   </div>
   <div class="acts">
     <button class="btn btn-p" type="button" data-cc="reject">Tout refuser</button>
@@ -1663,7 +1675,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   function hide(){if(cc)cc.hidden=true;}
   function apply(c){
     if(c.stats){/* STATISTIQUES : insérer ici le chargement de Google Analytics 4 (ou autre), seulement si c.stats est vrai. */}
-    if(c.marketing){/* MARKETING : insérer ici un pixel (Meta, etc.), seulement si c.marketing est vrai. */}
+    if(c.marketing&&window.pnmAds)window.pnmAds();
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-cc]');if(!b)return;
@@ -2035,7 +2047,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
   if(secB){if(secB.tagName!=='DETAILS')loadShop();else{secB.addEventListener('toggle',function(){if(secB.open)loadShop();});if(secB.open)loadShop();}}
   if(cartId())loadCart();
   /* Aucun outil optionnel actif pour l'instant : la bannière ne s'ouvre pas d'elle-même (lien « Gérer les témoins » dans le pied de page). Passer à true quand on ajoute des statistiques ou de la publicité. */
-  var OPTIONAL_ACTIVE=false;var c0=read();if(c0)apply(c0);else if(OPTIONAL_ACTIVE)show(false);
+  var OPTIONAL_ACTIVE=true;var c0=read();if(c0)apply(c0);else if(OPTIONAL_ACTIVE)show(false);
 })();
 </script>
 <script>(function(){var f=document.querySelector('form[data-quote]');if(!f)return;
@@ -2047,10 +2059,10 @@ var val=function(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value:
 function subj(){return 'Nouvelle demande de soumission – '+val('Prénom')+' '+val('Nom');}
 var live=f.getAttribute('action').indexOf('[ID')<0,okEl=f.querySelector('[data-quote-ok]');
 f.addEventListener('submit',function(e){svc();if(!f.reportValidity()){e.preventDefault();return;}f.querySelector('[name=_subject]').value=subj();
-if(live){e.preventDefault();fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();svc();okEl.innerHTML='<b>Merci! Votre demande est envoyée.</b> On vous revient rapidement, du lundi au samedi de 8 h à 19 h.';okEl.hidden=false;}).catch(function(){f.submit();});return;}
+if(live){e.preventDefault();fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();svc();okEl.innerHTML='<b>Merci! Votre demande est envoyée.</b> On vous revient rapidement, du lundi au samedi de 8 h à 19 h.';okEl.hidden=false;document.dispatchEvent(new Event('pnm-soumission'));}).catch(function(){f.submit();});return;}
 e.preventDefault();var L=['Prénom','Nom','Courriel','Téléphone','Type de services','Type de projet','Adresse ligne 1','Adresse ligne 2','Ville','Code postal','Message'];
 var body=L.map(function(l){return l+' : '+val(l);}).join('\n');
-location.href='mailto:info@planchernouveaumonde.ca?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body);okEl.innerHTML='<b>Votre logiciel de courriel s’est ouvert avec votre demande.</b> Il ne reste qu’à cliquer sur « Envoyer ». Rien ne s’est ouvert? Écrivez-nous à <a href="mailto:info@planchernouveaumonde.ca">info@planchernouveaumonde.ca</a> ou appelez au <a href="tel:+14388811604">(438) 881-1604</a>.';okEl.hidden=false;});})();</script>
+location.href='mailto:info@planchernouveaumonde.ca?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body);okEl.innerHTML='<b>Votre logiciel de courriel s’est ouvert avec votre demande.</b> Il ne reste qu’à cliquer sur « Envoyer ». Rien ne s’est ouvert? Écrivez-nous à <a href="mailto:info@planchernouveaumonde.ca">info@planchernouveaumonde.ca</a> ou appelez au <a href="tel:+14388811604">(438) 881-1604</a>.';okEl.hidden=false;document.dispatchEvent(new Event('pnm-soumission'));});})();</script>
 <dialog class="lb" id="galerie" aria-label="Voir les photos du projet"><div class="lb-top"><span class="lb-title"></span><button type="button" class="lb-close" aria-label="Fermer">×</button></div><button type="button" class="lb-prev" aria-label="Photo précédente">‹</button><figure class="lb-fig"><img alt=""></figure><button type="button" class="lb-next" aria-label="Photo suivante">›</button><div class="lb-count" aria-live="polite"></div></dialog>
 
 <script>
