@@ -1,3 +1,4 @@
-# Prototype de démonstration : ne pas indexer
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://planchernouveaumonde.ca/sitemap.xml
