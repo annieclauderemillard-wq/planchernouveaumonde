@@ -1,0 +1,22 @@
+name: Archiver la vidéo de l'ancien site
+on:
+  push:
+    branches: [archive-ancien-site]
+    paths: ['.github/workflows/archiver-video.yml']
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p videos
+          curl -fsSL --retry 3 -o videos/plancher-nouveau-monde-trailer.mp4 "https://www.planchernouveaumonde.ca/wp-content/uploads/2025/10/plancher-nouveau-monde-trailer-.mp4"
+          ls -la videos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/archiver-video.yml
+          git add videos
+          git commit -m "Archive : vidéo de présentation de l'ancien site ; retrait de l'automatisation"
+          git push
