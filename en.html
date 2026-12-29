@@ -624,6 +624,32 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 .inst-note .btn{margin-top:8px;width:100%}
 .inst-band{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:0 0 22px;padding:16px 20px;border-radius:18px;border:1px solid var(--line,#dde3ec);background:#fff}
 .inst-band p{margin:0;max-width:62ch}
+
+/* ---------- Accueil mobile : on arrive directement sur les 3 services ---------- */
+.mob-trust-sec{display:none}
+@media(max-width:699px){
+ .mob-trust-sec{display:block}
+ .hero{padding-top:0}
+ .hero .bento{display:block}
+ .hero .t-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;margin:-1px}
+ .hero .t-h{background:none;color:var(--ink);padding:4px 2px 0;min-height:0;display:block}
+ .hero .t-h .aurora,.hero .t-h .cta{display:none}
+ .hero .t-h h1{color:var(--ink);font-size:1.75rem;line-height:1.05;margin:0;text-shadow:none;max-width:none}
+ .hero .t-h h1 em{color:var(--sky)}
+ .hero .t-h h1 .where{color:var(--muted);font-size:.95rem;margin-top:.5em}
+ .hero .bento>.tile:not(.t-h),.hero .statement-wrap{display:none}
+ .svc-strip{padding:14px 0 26px}
+ .svc-strip .sh{display:none}
+ .svc-bento{gap:10px}
+ .svc-card{min-height:calc((100svh - 300px) / 3);min-height:max(170px,calc((100svh - 300px) / 3))}
+ .svc-card .t{padding:16px 18px}
+ .svc-card h3{font-size:1.3rem;margin-bottom:3px}
+ .svc-card p{font-size:.85rem;line-height:1.35}
+ .svc-card .no,.svc-card .go{top:12px}
+ .svc-card .go{width:36px;height:36px}
+ .mob-trust{margin-bottom:10px}
+ .mob-trust-sec .statement-wrap{padding-top:30px}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1229,6 +1255,16 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
   </div>
 </section>
 
+<section class="mob-trust-sec">
+<div class="wrap bento mob-trust">
+    <div class="tile t-rate rv" style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span><div><span class="big">5.0</span><p>/ 5 · 62 Google reviews</p></div></div>
+    <div class="tile t-team rv" style="--d:3"><img src="img/equipe-plancher-nouveau-monde.webp" alt="Marie-Claude, David, Jays and Tommy, the Plancher Nouveau Monde team" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
+    <div class="tile t-stat s1 rv" style="--d:3"><b data-count="15" data-suffix="+" data-sep="">15+</b><span>years of experience</span></div><div class="tile t-stat s2 rv" style="--d:4"><b data-count="850" data-suffix="+" data-sep="">850+</b><span>completed projects</span></div><div class="tile t-stat s3 rv" style="--d:5"><b data-count="1000" data-suffix="+" data-sep=",">1,000+</b><span>happy clients</span></div>
+    <div class="tile t-lic rv" style="--d:6"><span class="badge" aria-hidden="true">RBQ</span><div><b>RBQ licence 5788-5592-01</b><span>CCQ 950390 · Management checks every step</span></div></div>
+  </div>
+  <div class="wrap statement-wrap"><p class="typed" data-type-m>A floor done right <em>shows</em> every single day.</p></div>
+</section>
+
 <main id="contenu" class="secs">
 
 <details class="sec" id="services">
@@ -1545,7 +1581,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 
 <div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden>
   <h2 id="cc-t">Your cookies, <em>your choice</em></h2>
-  <p>This site only uses the cookies it needs to work. If we ever add visitor statistics, they will only be turned on with your consent. Nothing optional runs before you choose, and you can change your mind anytime. <a href="#confidentialite">Privacy policy</a></p>
+  <p>This site uses the cookies it needs to work. With your consent, it also measures the calls and requests that come from our Google ads. Nothing optional runs before you choose, and you can change your mind anytime. <a href="#confidentialite">Privacy policy</a></p>
   <div class="prefs" id="cc-prefs" hidden>
     <label class="opt"><b>Necessary</b><span class="sw"><input type="checkbox" checked disabled aria-label="Necessary cookies, always on"><span></span></span><small>Remember your cookie choice. Always on.</small></label>
     <label class="opt"><b>Functional</b><span class="sw"><input type="checkbox" name="functional" aria-label="Functional cookies"><span></span></span><small>Roomvo room visualizer, if you use it.</small></label>
