@@ -717,6 +717,17 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .svc-card,.svc-card:first-child{min-height:0;height:clamp(190px,calc((100vh - 196px) * .5 - 14px),330px)}
  .svc-card .t{padding:18px 22px}
 }
+
+/* Accueil ordinateur : grand titre « Ce qu'on fait pour vos planchers », mots-clés en sous-titre */
+.hero-big{display:none}
+@media(min-width:700px){
+ .hero .t-h .hero-big{display:block;margin:0 0 12px;color:#fff;font:700 clamp(2rem,min(3.4vw,6.6vh),3.5rem)/1 var(--disp);letter-spacing:-.045em}
+ .hero .t-h .hero-big em{color:var(--glow)}
+ .hero .t-h h1{font:500 clamp(.98rem,1.25vw,1.15rem)/1.45 var(--f)!important;letter-spacing:0;color:rgba(255,255,255,.88);margin:0 0 20px;max-width:30em}
+ .hero .t-h h1 em{font-family:inherit;font-style:normal;color:inherit;font-size:1em}
+ .hero .t-h h1 .where{display:inline;font-size:1em;color:inherit;margin:0}
+ .hero .t-h h1 .sr{position:static;width:auto;height:auto;clip:auto}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1174,6 +1185,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
   <div class="wrap bento">
     <div class="tile t-h">
       <span class="aurora" aria-hidden="true"></span>
+      <p class="hero-big" aria-hidden="true">What we do for <em>your floors</em></p>
       <h1 id="h1"><span class="w"><span style="--i:0"><em>Floor</em></span></span> <span class="w"><span style="--i:1">Installation,</span></span> <span class="w"><span style="--i:2">Sanding</span></span> <span class="w"><span style="--i:3">&amp;</span></span> <span class="w"><span style="--i:4">Repair</span></span><span class="sr"> – </span><span class="where"><span class="w"><span style="--i:7">Saint-Jean-sur-Richelieu</span></span> <span class="w"><span style="--i:8">&amp;</span></span> <span class="w"><span style="--i:9">Montérégie</span></span></span></h1>
       <div class="cta">
         <a class="btn btn-g" href="#contact">Get a free quote <span class="arr" aria-hidden="true">→</span></a>
