@@ -17,7 +17,11 @@
 - Téléphone : Marie-Claude (438) 881-1604 · David (514) 926-0186
 - Courriel : info@planchernouveaumonde.ca
 - Heures : du lundi au samedi, de 8 h à 19 h
-- Questions fréquentes : https://planchernouveaumonde.ca/#faq
+- Questions fréquentes : https://planchernouveaumonde.ca/questions-frequentes.html
+- Réalisations : https://planchernouveaumonde.ca/realisations.html
+- Types de planchers : https://planchernouveaumonde.ca/types-de-planchers.html
+- Prix : https://planchernouveaumonde.ca/prix.html
+- Villes desservies : https://planchernouveaumonde.ca/villes-desservies.html
 
 ## English
 
@@ -32,4 +36,8 @@
 - Phone: Marie-Claude (438) 881-1604 · David (514) 926-0186
 - Email: info@planchernouveaumonde.ca
 - Hours: Monday to Saturday, 8 a.m. to 7 p.m.
-- FAQ: https://planchernouveaumonde.ca/en.html#faq
+- FAQ: https://planchernouveaumonde.ca/flooring-faq.html
+- Our work: https://planchernouveaumonde.ca/our-work.html
+- Flooring types: https://planchernouveaumonde.ca/flooring-types.html
+- Pricing: https://planchernouveaumonde.ca/pricing.html
+- Service area: https://planchernouveaumonde.ca/service-area.html
