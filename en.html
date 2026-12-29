@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Floor Sanding &amp; Installation – Saint-Jean-sur-Richelieu</title>
 <meta name="description" content="Floor installation, dust-free sanding and repair: hardwood, engineered, floating, vinyl. Saint-Jean-sur-Richelieu &amp; South Shore. Licensed RBQ.">
 <link rel="canonical" href="https://planchernouveaumonde.ca/en.html">
@@ -812,6 +813,27 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 #en-savoir-plus .mc .go{background:var(--a);color:#fff;width:36px;height:36px}
 #en-savoir-plus .mc .tx b{color:var(--c1)}
 #en-savoir-plus .mc .tx span{color:#3d5370}
+
+/* Mobile : section confiance compacte */
+@media(max-width:699px){
+ .mob-trust{grid-template-columns:repeat(3,1fr);gap:8px}
+ .mob-trust>.tile{min-height:0}
+ .mob-trust .t-vid{grid-column:1/-1;min-height:200px}
+ .mob-trust .t-rate{grid-column:span 1;padding:12px;justify-content:center;gap:4px}
+ .mob-trust .t-rate .stars{font-size:.7rem;letter-spacing:1px}
+ .mob-trust .t-rate .big{font-size:1.8rem}
+ .mob-trust .t-rate p{font-size:.7rem}
+ .mob-trust .t-team{grid-column:span 2;min-height:118px}
+ .mob-trust .t-stat{grid-column:span 1;padding:12px;min-height:92px;justify-content:flex-end}
+ .mob-trust .t-stat b{font-size:1.55rem}
+ .mob-trust .t-stat span{font-size:.7rem;line-height:1.2;margin-top:4px}
+ .mob-trust .t-lic{grid-column:1/-1;padding:12px 14px;gap:12px;flex-direction:row;align-items:center}
+ .mob-trust .t-lic .badge{width:40px;height:40px;font-size:.68rem}
+ .mob-trust .t-lic b{font-size:.95rem}
+ .mob-trust .t-lic span{font-size:.75rem}
+ .mob-trust-sec .statement-wrap{padding-top:22px}
+ .mob-trust-sec .typed{font-size:1.6rem}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
