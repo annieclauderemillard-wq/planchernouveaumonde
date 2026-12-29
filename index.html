@@ -700,6 +700,10 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .svc-strip .sh{margin-bottom:12px;align-items:center}
 }
 .svc-card .no{background:var(--navy);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+/* Accueil : pas de texte entre le haut et les 3 services */
+.svc-strip .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:700px){.svc-strip{padding-top:14px}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
