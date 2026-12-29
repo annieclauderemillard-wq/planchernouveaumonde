@@ -835,6 +835,13 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .mob-trust-sec .statement-wrap{padding-top:22px}
  .mob-trust-sec .typed{font-size:1.6rem}
 }
+
+/* Mobile : plus d'espace avant « Un plancher bien fait », moins après */
+@media(max-width:699px){
+ .mob-trust-sec .statement-wrap{padding-top:84px!important;padding-bottom:0!important}
+ main#contenu.secs{padding-top:0}
+ #en-savoir-plus{margin-top:22px!important}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
