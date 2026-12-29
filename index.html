@@ -704,6 +704,19 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 /* Accueil : pas de texte entre le haut et les 3 services */
 .svc-strip .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(min-width:700px){.svc-strip{padding-top:14px}}
+
+/* Accueil ordinateur : le haut et les 3 services tiennent dans l'écran */
+@media(min-width:1000px){
+ .hero{padding-top:14px}
+ .hero .t-h,.hero .t-photo{min-height:0;height:clamp(230px,calc((100vh - 196px) * .5),400px)}
+ .hero .t-h{padding:24px 36px;justify-content:center}
+ .hero .t-h h1{font-size:clamp(1.9rem,min(3.2vw,6.2vh),3.3rem);margin-bottom:16px}
+ .hero .t-h h1 .where{margin-top:.6em}
+ .hero .t-h .tel{display:none}
+ .svc-strip{padding-top:12px}
+ .svc-card,.svc-card:first-child{min-height:0;height:clamp(190px,calc((100vh - 196px) * .5 - 14px),330px)}
+ .svc-card .t{padding:18px 22px}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
