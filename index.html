@@ -674,6 +674,32 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 /* Vidéo de l'équipe */
 .tile>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.tile>video{display:none}.tile.t-vid{background:url(video/pnm-en-action.webp) center/cover}}
+
+/* ---------- Accueil ordinateur et tablette : titre + vidéo, puis les 3 services ---------- */
+@media(min-width:700px){
+ .hero .bento>.t-rate,.hero .bento>.t-team,.hero .bento>.t-stat,.hero .bento>.t-lic,.hero .statement-wrap{display:none}
+ .hero .t-photo{grid-column:1/-1;min-height:320px}
+ .mob-trust-sec{display:block}
+ .mob-trust .t-vid{display:none}
+ .mob-trust .t-photo{grid-column:auto}
+ .mob-trust-sec .statement-wrap{padding-top:50px}
+ .svc-strip{padding:30px 0 50px}
+ .svc-strip .sh{margin-bottom:16px}
+ .svc-bento{grid-template-columns:repeat(3,1fr)}
+ .svc-card,.svc-card:first-child{grid-row:auto;min-height:300px}
+}
+@media(min-width:1000px){
+ .hero .bento{grid-template-areas:"h h p p"}
+ .hero .t-h{min-height:320px;padding:30px 40px}
+ .hero .t-h h1{font-size:clamp(2.3rem,3.7vw,3.4rem);margin-bottom:22px}
+ .hero .t-photo{grid-area:p;min-height:320px}
+ .mob-trust{grid-template-areas:"r t s1 s2" "s3 c c c"}
+ .svc-card,.svc-card:first-child{min-height:270px}
+ .svc-strip{padding-top:22px}
+ .svc-strip .sh h2{font-size:2.1rem}
+ .svc-strip .sh{margin-bottom:12px;align-items:center}
+}
+.svc-card .no{background:var(--navy);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
