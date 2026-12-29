@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/en.html">
 <link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/">
 <meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b2f5c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
@@ -639,7 +642,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .hero .t-h h1 .where{color:var(--muted);font-size:.95rem;margin-top:.5em}
  .hero .bento>.tile:not(.t-h),.hero .statement-wrap{display:none}
  .svc-strip{padding:14px 0 96px}
- .svc-strip .sh{display:none}
+ .svc-strip .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .svc-bento{gap:10px}
  .svc-card{min-height:calc((100vh - 278px) / 3);min-height:max(112px,calc((100svh - 278px) / 3))}
  .svc-card .t{padding:16px 18px}
@@ -663,6 +666,14 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 .more-grid b{display:block;font:700 1.05rem var(--disp);letter-spacing:-.01em;margin-bottom:4px}
 .more-grid span{display:block;font-size:.88rem;color:var(--muted)}
 .more-grid span::after{content:" →";color:var(--sky)}
+
+/* Accessibilité : contraste du cyan sur fond pâle, zones tactiles */
+.typed em,.shd h2 em,.sh h2 em,#cc h2 em,.svp h2 em,.more-grid span::after{color:#0076bd}
+.coords dd a{display:inline-block;min-height:24px;padding:2px 0}
+
+/* Vidéo de l'équipe */
+.tile>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.tile>video{display:none}.tile.t-vid{background:url(video/pnm-en-action.webp) center/cover}}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -691,6 +702,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
    "email": "info@planchernouveaumonde.ca",
    "address": {
     "@type": "PostalAddress",
+    "streetAddress": "504, rue Dorchester",
     "addressLocality": "Saint-Jean-sur-Richelieu",
     "addressRegion": "QC",
     "addressCountry": "CA"
@@ -877,7 +889,8 @@ section.sec.plain>.shd .hint{color:var(--muted)}
    "knowsLanguage": [
     "fr",
     "en"
-   ]
+   ],
+   "foundingDate": "2014"
   },
   {
    "@type": "Service",
@@ -1125,10 +1138,10 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
         <a class="tel" href="tel:+14388811604">ou appelez le (438) 881-1604</a>
       </div>
     </div>
-    <div class="tile t-photo rv" style="--d:1"><img src="img/hero-01.webp" alt="Sablage de plancher de bois franc par l'équipe de Plancher Nouveau Monde" width="1200" height="800" fetchpriority="high" onerror="this.hidden=true"><span class="cap">Sablage sans poussière, Saint-Jean-sur-Richelieu</span></div>
-    <div class="tile t-rate rv" style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span><div><span class="big">5,0</span><p>/ 5 · 62 avis Google</p></div></div>
+    <div class="tile t-photo t-vid rv" style="--d:1"><video src="video/pnm-en-action.mp4" poster="video/pnm-en-action.webp" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo : l'équipe de Plancher Nouveau Monde livre, pose et sable des planchers"></video><span class="cap">Notre équipe en action</span></div>
+    <div class="tile t-rate rv" style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span><div><span class="big">5,0</span><p>/ 5 sur Google</p></div></div>
     <div class="tile t-team rv" style="--d:3"><img src="img/equipe-plancher-nouveau-monde.webp" alt="Marie-Claude, David, Jays et Tommy, l'équipe de Plancher Nouveau Monde" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-    <div class="tile t-stat s1 rv" style="--d:3"><b data-count="15" data-suffix="+" data-sep="">15+</b><span>années d'expérience</span></div><div class="tile t-stat s2 rv" style="--d:4"><b data-count="850" data-suffix="+" data-sep="">850+</b><span>projets réalisés</span></div><div class="tile t-stat s3 rv" style="--d:5"><b data-count="1000" data-suffix="+" data-sep="">1000+</b><span>clients satisfaits</span></div>
+    <div class="tile t-stat s1 rv" style="--d:3"><b>2014</b><span>année de fondation</span></div><div class="tile t-stat s2 rv" style="--d:4"><b data-count="850" data-suffix="+" data-sep="">850+</b><span>projets réalisés</span></div><div class="tile t-stat s3 rv" style="--d:5"><b data-count="1000" data-suffix="+" data-sep="">1000+</b><span>clients satisfaits</span></div>
     <div class="tile t-lic rv" style="--d:6"><span class="badge" aria-hidden="true">RBQ</span><div><b>Licence RBQ 5788-5592-01</b><span>CCQ 950390 · Chaque étape vérifiée par la direction</span></div></div>
   </div>
   <div class="wrap statement-wrap"><p class="typed" data-type>Un plancher bien fait, <em>ça se voit</em> tous les jours.</p></div>
@@ -1143,9 +1156,10 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 
 <section class="mob-trust-sec">
 <div class="wrap bento mob-trust">
-    <div class="tile t-rate rv" style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span><div><span class="big">5,0</span><p>/ 5 · 62 avis Google</p></div></div>
+    <div class="tile t-photo t-vid"><video src="video/pnm-en-action.mp4" poster="video/pnm-en-action.webp" autoplay data-m muted loop playsinline preload="metadata" aria-label="Vidéo : l'équipe de Plancher Nouveau Monde livre, pose et sable des planchers"></video><span class="cap">Notre équipe en action</span></div>
+    <div class="tile t-rate rv" style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span><div><span class="big">5,0</span><p>/ 5 sur Google</p></div></div>
     <div class="tile t-team rv" style="--d:3"><img src="img/equipe-plancher-nouveau-monde.webp" alt="Marie-Claude, David, Jays et Tommy, l'équipe de Plancher Nouveau Monde" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
-    <div class="tile t-stat s1 rv" style="--d:3"><b data-count="15" data-suffix="+" data-sep="">15+</b><span>années d'expérience</span></div><div class="tile t-stat s2 rv" style="--d:4"><b data-count="850" data-suffix="+" data-sep="">850+</b><span>projets réalisés</span></div><div class="tile t-stat s3 rv" style="--d:5"><b data-count="1000" data-suffix="+" data-sep="">1000+</b><span>clients satisfaits</span></div>
+    <div class="tile t-stat s1 rv" style="--d:3"><b>2014</b><span>année de fondation</span></div><div class="tile t-stat s2 rv" style="--d:4"><b data-count="850" data-suffix="+" data-sep="">850+</b><span>projets réalisés</span></div><div class="tile t-stat s3 rv" style="--d:5"><b data-count="1000" data-suffix="+" data-sep="">1000+</b><span>clients satisfaits</span></div>
     <div class="tile t-lic rv" style="--d:6"><span class="badge" aria-hidden="true">RBQ</span><div><b>Licence RBQ 5788-5592-01</b><span>CCQ 950390 · Chaque étape vérifiée par la direction</span></div></div>
   </div>
   <div class="wrap statement-wrap"><p class="typed" data-type-m>Un plancher bien fait, <em>ça se voit</em> tous les jours.</p></div>
@@ -1184,7 +1198,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 
 
 
-<section class="sec plain" id="en-savoir-plus"><div class="shd"><h2>Pour en savoir <em>plus</em></h2><p class="hint">Tout ce qu'il faut savoir avant votre projet de plancher</p></div><div class="more-grid"><a href="escalier.html"><b>Escaliers</b><span>Sablage et remise à neuf de marches, contremarches et rampes</span></a><a href="realisations.html"><b>Nos réalisations</b><span>Photos avant / après de nos projets</span></a><a href="types-de-planchers.html"><b>Types de planchers</b><span>Bois franc, ingénierie, flottant, vinyle ou céramique</span></a><a href="prix.html"><b>Prix et fonctionnement</b><span>Prix au pi² et étapes du projet</span></a><a href="villes-desservies.html"><b>Villes desservies</b><span>Saint-Jean-sur-Richelieu, Rive-Sud et Montérégie</span></a><a href="questions-frequentes.html"><b>Questions fréquentes</b><span>Choix, installation, entretien et prix</span></a></div></section>
+<section class="sec plain" id="en-savoir-plus"><div class="shd"><h2>Pour en savoir <em>plus</em></h2><p class="hint">Tout ce qu'il faut savoir avant votre projet de plancher</p></div><div class="more-grid"><a href="escalier.html"><b>Escaliers</b><span>Sablage et remise à neuf de marches, contremarches et rampes</span></a><a href="realisations.html"><b>Nos réalisations</b><span>Photos de nos projets</span></a><a href="types-de-planchers.html"><b>Types de planchers</b><span>Bois franc, ingénierie, flottant, vinyle ou céramique</span></a><a href="prix.html"><b>Prix et fonctionnement</b><span>Prix au pi² et étapes du projet</span></a><a href="villes-desservies.html"><b>Villes desservies</b><span>Saint-Jean-sur-Richelieu, Rive-Sud et Montérégie</span></a><a href="questions-frequentes.html"><b>Questions fréquentes</b><span>Choix, installation, entretien et prix</span></a></div></section>
 <section class="sec plain" id="contact"><div class="shd"><h2>Soumission <em>gratuite</em> et contact</h2><p class="hint">Réponse rapide · Du lundi au samedi, de 8 h à 19 h</p></div>
   <div class="body">
     <div class="contact-grid">
@@ -1228,10 +1242,11 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
           <dt>Marie-Claude</dt><dd><a href="tel:+14388811604">(438) 881-1604</a></dd>
           <dt>David</dt><dd><a href="tel:+15149260186">(514) 926-0186</a></dd>
           <dt>Courriel</dt><dd><a href="mailto:info@planchernouveaumonde.ca">info@planchernouveaumonde.ca</a></dd>
+          <dt>Adresse</dt><dd>504, rue Dorchester<br>Saint-Jean-sur-Richelieu (Québec)</dd>
           <dt>Heures</dt><dd>Du lundi au samedi, de 8 h à 19 h</dd>
           <dt>Licences</dt><dd>RBQ : 5788-5592-01<br>CCQ : 950390</dd>
           <dt>Messenger</dt><dd><a href="https://m.me/planchernouveaumonde" target="_blank" rel="noopener">Écrire sur Messenger</a></dd>
-          <dt>Avis Google</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Plancher+Nouveau+Monde+Saint-Jean-sur-Richelieu" target="_blank" rel="noopener">★★★★★ 5,0 · 62 avis</a></dd>
+          <dt>Avis Google</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Plancher+Nouveau+Monde+Saint-Jean-sur-Richelieu" target="_blank" rel="noopener">★★★★★ 5,0 sur Google</a></dd>
           <dt>Réseaux sociaux</dt>
           <dd class="social">
             <a href="https://www.facebook.com/planchernouveaumonde" rel="noopener" target="_blank">Facebook</a>

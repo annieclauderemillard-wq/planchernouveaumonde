@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our flooring projects: before &amp; after | Plancher Nouveau Monde</title>
+<title>Our flooring projects | Plancher Nouveau Monde</title>
 <meta name="description" content="Photos of our floor installation, sanding and repair projects in Saint-Jean-sur-Richelieu, on the South Shore and in Montérégie.">
 <link rel="canonical" href="https://planchernouveaumonde.ca/our-work.html">
 <link rel="alternate" hreflang="fr-CA" href="https://planchernouveaumonde.ca/realisations.html">
 <link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/our-work.html">
 <link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/realisations.html">
 <meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b2f5c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:site_name" content="Plancher Nouveau Monde">
-<meta property="og:title" content="Our flooring projects: before &amp; after | Plancher Nouveau Monde">
+<meta property="og:title" content="Our flooring projects | Plancher Nouveau Monde">
 <meta property="og:description" content="Photos of our floor installation, sanding and repair projects in Saint-Jean-sur-Richelieu, on the South Shore and in Montérégie.">
 <meta property="og:url" content="https://planchernouveaumonde.ca/our-work.html">
 <meta property="og:image" content="https://planchernouveaumonde.ca/img/equipe-plancher-nouveau-monde.webp">
@@ -23,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Freshly refinished hardwood floor by Plancher Nouveau Monde">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Our flooring projects: before &amp; after | Plancher Nouveau Monde">
+<meta name="twitter:title" content="Our flooring projects | Plancher Nouveau Monde">
 <meta name="twitter:description" content="Photos of our floor installation, sanding and repair projects in Saint-Jean-sur-Richelieu, on the South Shore and in Montérégie.">
 <meta name="twitter:image" content="https://planchernouveaumonde.ca/img/equipe-plancher-nouveau-monde.webp">
 <link rel="preload" href="bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -639,7 +642,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .hero .t-h h1 .where{color:var(--muted);font-size:.95rem;margin-top:.5em}
  .hero .bento>.tile:not(.t-h),.hero .statement-wrap{display:none}
  .svc-strip{padding:14px 0 96px}
- .svc-strip .sh{display:none}
+ .svc-strip .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .svc-bento{gap:10px}
  .svc-card{min-height:calc((100vh - 278px) / 3);min-height:max(112px,calc((100svh - 278px) / 3))}
  .svc-card .t{padding:16px 18px}
@@ -704,6 +707,10 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
 .sec-page{margin-top:clamp(28px,4vw,48px)}
 .sec-page>.body{padding-top:26px}
+
+/* Accessibilité : contraste du cyan sur fond pâle, zones tactiles */
+.typed em,.shd h2 em,.sh h2 em,#cc h2 em,.svp h2 em,.more-grid span::after{color:#0076bd}
+.coords dd a{display:inline-block;min-height:24px;padding:2px 0}
 </style>
 
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
@@ -737,9 +744,9 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 </header>
 
 <main id="contenu" class="secs svp-main" style="padding-top:0;padding-left:0;padding-right:0">
-<section class="svp-hero" aria-labelledby="h1"><img class="bg" src="img/realisations/le-havre-01.webp" alt="" fetchpriority="high"><div class="wrap"><p class="crumb"><a href="en.html">Home</a> › Our work</p><span class="kick">Our work</span><h1 id="h1">Our <em>work</em>: before &amp; after</h1><p class="lead">Projects in Saint-Jean-sur-Richelieu, Montreal, Saint-Hubert and beyond</p><div class="acts"><a class="btn btn-g" href="en.html#contact">Get my free quote <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="tel:+14388811604">(438) 881-1604</a></div></div></section>
+<section class="svp-hero" aria-labelledby="h1"><img class="bg" src="img/realisations/le-havre-01.webp" alt="" fetchpriority="high"><div class="wrap"><p class="crumb"><a href="en.html">Home</a> › Our work</p><span class="kick">Our work</span><h1 id="h1">Our <em>work</em></h1><p class="lead">Projects in Saint-Jean-sur-Richelieu, Montreal, Saint-Hubert and beyond</p><div class="acts"><a class="btn btn-g" href="en.html#contact">Get my free quote <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="tel:+14388811604">(438) 881-1604</a></div></div></section>
 <div class="wrap">
-<section class="sec plain sec-page" id="realisations">
+<section class="sec plain sec-page" id="realisations"><h2 class="sr-only sec-h2">Our work</h2>
 <div class="body">
     <div class="filters" role="group" aria-label="Filter projects">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -750,31 +757,31 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     <p class="swipe-hint" aria-hidden="true">Swipe to see more →</p>
     <div class="proj-grid">
       <article class="proj rv" data-photos="img/realisations/le-havre-01.webp,img/realisations/le-havre-02.webp,img/realisations/le-havre-03.webp,img/realisations/le-havre-04.webp,img/realisations/le-havre-05.webp,img/realisations/le-havre-06.webp,img/realisations/le-havre-07.webp,img/realisations/le-havre-08.webp" data-service="installation">
-        <div class="ph"><span class="badge">After</span><img src="img/projet-01-01.webp" alt="Engineered hardwood installation in Saint-Jean-sur-Richelieu: engineered hardwood, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-le-havre-avant.jpg" alt="Engineered hardwood installation in Saint-Jean-sur-Richelieu: engineered hardwood, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/projet-01-01.webp" alt="Engineered hardwood installation in Saint-Jean-sur-Richelieu: engineered hardwood, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>Le Havre project</h3><dl><dt>City</dt><dd>Saint-Jean-sur-Richelieu</dd><dt>Wood</dt><dd>Engineered hardwood</dd><dt>Service</dt><dd>Engineered hardwood installation</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>8 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/musee-01.webp,img/realisations/musee-02.webp,img/realisations/musee-03.webp,img/realisations/musee-04.webp,img/realisations/musee-05.webp,img/realisations/musee-06.webp" data-service="sablage">
-        <div class="ph"><span class="badge">After</span><img src="img/projet-03-01.webp" alt="Floor sanding in Saint-Jean-sur-Richelieu: hardwood, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-musee-haut-richelieu-avant.jpg" alt="Floor sanding in Saint-Jean-sur-Richelieu: hardwood, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/projet-03-01.webp" alt="Floor sanding in Saint-Jean-sur-Richelieu: hardwood, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>Musée du Haut-Richelieu</h3><dl><dt>City</dt><dd>Saint-Jean-sur-Richelieu</dd><dt>Wood</dt><dd>Hardwood</dd><dt>Service</dt><dd>Floor sanding</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>6 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/noyer-01.webp,img/realisations/noyer-02.webp,img/realisations/noyer-03.webp" data-service="sablage">
-        <div class="ph"><span class="badge">After</span><img src="img/projet-04-01.webp" alt="Sanding &amp; refinishing in Saint-Jean-sur-Richelieu: brazilian walnut, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-noyer-bresilien-avant.jpg" alt="Sanding &amp; refinishing in Saint-Jean-sur-Richelieu: brazilian walnut, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/projet-04-01.webp" alt="Sanding &amp; refinishing in Saint-Jean-sur-Richelieu: brazilian walnut, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>Brazilian walnut refinish</h3><dl><dt>City</dt><dd>Saint-Jean-sur-Richelieu</dd><dt>Wood</dt><dd>Brazilian walnut</dd><dt>Service</dt><dd>Sanding &amp; refinishing</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>3 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/chevrons-01.webp,img/realisations/chevrons-02.webp,img/realisations/chevrons-03.webp,img/realisations/chevrons-04.webp" data-service="installation">
-        <div class="ph"><span class="badge">After</span><img src="img/projet-02-01.webp" alt="Floor installation in Saint-Jean-sur-Richelieu: hardwood, herringbone pattern, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-chevrons-avant.jpg" alt="Floor installation in Saint-Jean-sur-Richelieu: hardwood, herringbone pattern, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/projet-02-01.webp" alt="Floor installation in Saint-Jean-sur-Richelieu: hardwood, herringbone pattern, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>High-end herringbone floor</h3><dl><dt>City</dt><dd>Saint-Jean-sur-Richelieu</dd><dt>Wood</dt><dd>Hardwood, herringbone pattern</dd><dt>Service</dt><dd>Floor installation</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>4 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/chene-rouge-01.webp,img/realisations/chene-rouge-02.webp,img/realisations/chene-rouge-03.webp,img/realisations/chene-rouge-04.webp,img/realisations/chene-rouge-05.webp,img/realisations/chene-rouge-06.webp,img/realisations/chene-rouge-07.webp,img/realisations/chene-rouge-08.webp" data-service="installation">
-        <div class="ph"><span class="badge">After</span><img src="img/realisations/chene-rouge-01.webp" alt="Installation &amp; staining in Saint-Agapit: red oak, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-chene-rouge-saint-agapit-avant.jpg" alt="Installation &amp; staining in Saint-Agapit: red oak, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/realisations/chene-rouge-01.webp" alt="Installation &amp; staining in Saint-Agapit: red oak, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>Red oak, fruitwood stain, matte finish</h3><dl><dt>City</dt><dd>Saint-Agapit</dd><dt>Wood</dt><dd>Red oak</dd><dt>Service</dt><dd>Installation &amp; staining</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>8 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/erable-01.webp,img/realisations/erable-02.webp,img/realisations/erable-03.webp,img/realisations/erable-04.webp" data-service="installation">
-        <div class="ph"><span class="badge">After</span><img src="img/received-1345580609304995.webp" alt="Hardwood floor installation in Montreal: maple, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-erable-montreal-avant.jpg" alt="Hardwood floor installation in Montreal: maple, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/received-1345580609304995.webp" alt="Hardwood floor installation in Montreal: maple, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>4¼-inch maple</h3><dl><dt>City</dt><dd>Montreal</dd><dt>Wood</dt><dd>Maple</dd><dt>Service</dt><dd>Hardwood floor installation</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>4 photos</span></button></article>
       <article class="proj rv" data-photos="img/realisations/flottant-01.webp,img/realisations/flottant-02.webp,img/realisations/flottant-03.webp,img/realisations/flottant-04.webp,img/realisations/flottant-05.webp,img/realisations/flottant-06.webp,img/realisations/flottant-07.webp,img/realisations/flottant-08.webp" data-service="installation">
-        <div class="ph"><span class="badge">After</span><img src="img/realisations/flottant-01.webp" alt="Floating floor installation in Saint-Hubert: floating floor, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"><figure class="before"><img src="pnm-flottant-saint-hubert-avant.jpg" alt="Floating floor installation in Saint-Hubert: floating floor, before" width="300" height="225" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption>Before</figcaption></figure></div>
+        <div class="ph"><img src="img/realisations/flottant-01.webp" alt="Floating floor installation in Saint-Hubert: floating floor, after" width="800" height="600" loading="lazy" decoding="async" onerror="this.hidden=true"></div>
         <div class="meta"><h3>Floating floor installation</h3><dl><dt>City</dt><dd>Saint-Hubert</dd><dt>Wood</dt><dd>Floating floor</dd><dt>Service</dt><dd>Floating floor installation</dd></dl></div>
       <button type="button" class="gal-btn" aria-label="See the project photos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span>8 photos</span></button></article>
     </div>

@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="en-CA" href="https://planchernouveaumonde.ca/flooring-faq.html">
 <link rel="alternate" hreflang="x-default" href="https://planchernouveaumonde.ca/questions-frequentes.html">
 <meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b2f5c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
@@ -639,7 +642,7 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .hero .t-h h1 .where{color:var(--muted);font-size:.95rem;margin-top:.5em}
  .hero .bento>.tile:not(.t-h),.hero .statement-wrap{display:none}
  .svc-strip{padding:14px 0 96px}
- .svc-strip .sh{display:none}
+ .svc-strip .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .svc-bento{gap:10px}
  .svc-card{min-height:calc((100vh - 278px) / 3);min-height:max(112px,calc((100svh - 278px) / 3))}
  .svc-card .t{padding:16px 18px}
@@ -704,6 +707,10 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
 .sec-page{margin-top:clamp(28px,4vw,48px)}
 .sec-page>.body{padding-top:26px}
+
+/* Accessibilité : contraste du cyan sur fond pâle, zones tactiles */
+.typed em,.shd h2 em,.sh h2 em,#cc h2 em,.svp h2 em,.more-grid span::after{color:#0076bd}
+.coords dd a{display:inline-block;min-height:24px;padding:2px 0}
 </style>
 
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
@@ -739,7 +746,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 <main id="contenu" class="secs svp-main" style="padding-top:0;padding-left:0;padding-right:0">
 <section class="svp-hero" aria-labelledby="h1"><img class="bg" src="img/realisations/noyer-01.webp" alt="" fetchpriority="high"><div class="wrap"><p class="crumb"><a href="./">Accueil</a> › FAQ</p><span class="kick">FAQ</span><h1 id="h1">Questions <em>fréquentes</em> sur les planchers</h1><p class="lead">Choix du plancher, installation, entretien, prix</p><div class="acts"><a class="btn btn-g" href="./#contact">Obtenir ma soumission gratuite <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="tel:+14388811604">(438) 881-1604</a></div></div></section>
 <div class="wrap">
-<section class="sec plain sec-page" id="faq">
+<section class="sec plain sec-page" id="faq"><h2 class="sr-only sec-h2">Questions fréquentes</h2>
 <div class="body">
     <div class="faq-group">
       <h3>Choisir son plancher</h3>
