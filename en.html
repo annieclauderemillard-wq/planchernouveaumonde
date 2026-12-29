@@ -843,6 +843,46 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  main#contenu.secs{padding-top:0}
  #en-savoir-plus{margin-top:22px!important}
 }
+
+/* Mobile : « Pour en savoir plus » sur un seul écran, formulaire condensé */
+@media(max-width:599px){
+ #en-savoir-plus .shd{padding:18px 18px 0}
+ #en-savoir-plus .shd .hint{display:none}
+ #en-savoir-plus .more-cards{grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 16px}
+ #en-savoir-plus .mc{flex-direction:column;align-items:center;text-align:center;padding:14px 10px 14px!important;min-height:0}
+ #en-savoir-plus .mc .im{width:62px;height:62px}
+ #en-savoir-plus .mc .imw .ic{width:30px;height:30px;right:-10px;bottom:-4px}
+ #en-savoir-plus .mc .imw .ic svg{width:15px;height:15px}
+ #en-savoir-plus .mc .tx{padding:10px 0 0!important;align-items:center}
+ #en-savoir-plus .mc .tx b{font-size:.92rem}
+ #en-savoir-plus .mc .tx>span:not(.ic){display:none}
+ #en-savoir-plus .mc .go{display:none!important}
+}
+@media(max-width:699px){
+ #contact .shd{padding:18px 18px 0}
+ #contact .body{padding:12px 18px 18px}
+ form[data-quote] .row{grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+ form[data-quote] label{font-size:.78rem;margin-bottom:3px}
+ form[data-quote] legend{font-size:.78rem;margin:8px 0 4px}
+ form[data-quote] input,form[data-quote] select,form[data-quote] textarea{padding:9px 11px;font-size:16px;border-radius:10px}
+ form[data-quote] input::placeholder{font-size:.85rem}
+ form[data-quote]>div,form[data-quote]>fieldset{margin-top:6px}
+ form[data-quote] textarea{min-height:76px}
+ form[data-quote] .radios{gap:6px}
+ form[data-quote] .radios label{padding:6px 10px;font-size:.8rem}
+ form[data-quote] .consent{font-size:.78rem}
+}
+
+@media(max-width:699px){
+ form[data-quote] .radios{flex-wrap:wrap}
+ form[data-quote] .radios label{padding:5px 9px;font-size:.76rem;gap:5px}
+ .coords{padding:18px}
+ .coords h3{font-size:1.25rem;margin-bottom:4px}
+ .coords dl{display:grid;grid-template-columns:80px 1fr;column-gap:10px;align-items:baseline}
+ .coords dt{margin-top:9px;font-size:.6rem}
+ .coords dd{margin:9px 0 0;font-size:.84rem;overflow-wrap:anywhere}
+ .coords dd a{min-height:0;padding:0}
+}
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -1379,11 +1419,11 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
         <input type="hidden" name="_subject" value="Nouvelle demande de soumission">
         <input type="hidden" name="Type de services" data-svc-out>
         <div class="row">
-          <div><label for="f-prenom">First name <span class="req">*</span></label><input id="f-prenom" name="Prénom" placeholder="Enter your first name" autocomplete="given-name" required></div>
-          <div><label for="f-nom">Last name <span class="req">*</span></label><input id="f-nom" name="Nom" placeholder="Enter your last name" autocomplete="family-name" required></div>
+          <div><label for="f-prenom">First name <span class="req">*</span></label><input id="f-prenom" name="Prénom" placeholder="First name" autocomplete="given-name" required></div>
+          <div><label for="f-nom">Last name <span class="req">*</span></label><input id="f-nom" name="Nom" placeholder="Last name" autocomplete="family-name" required></div>
         </div>
         <div class="row">
-          <div><label for="f-courriel">Email <span class="req">*</span></label><input id="f-courriel" name="Courriel" type="email" placeholder="Enter your email address" autocomplete="email" required></div>
+          <div><label for="f-courriel">Email <span class="req">*</span></label><input id="f-courriel" name="Courriel" type="email" placeholder="you@example.com" autocomplete="email" required></div>
           <div><label for="f-tel">Phone <span class="req">*</span></label><input id="f-tel" name="Téléphone" type="tel" placeholder="(---) --- ----" autocomplete="tel" required></div>
         </div>
         <fieldset>
