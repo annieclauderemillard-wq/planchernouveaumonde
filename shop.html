@@ -811,6 +811,24 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 
 /* Photo d'équipe : garder les têtes */
 .team-photo img,.t-team>img{object-position:50% 8%}
+
+/* Boutique mobile : filtres repliés derrière un bouton */
+.fbtn{display:none}
+@media(max-width:699px){
+ .shopbar{padding:8px 20px 6px;margin-bottom:12px}
+ .shopbar .r1{flex-wrap:nowrap;margin-bottom:4px}
+ .shopbar .srch{flex:1 1 auto}
+ .shopbar .srch input{padding:9px 0;font-size:.9rem}
+ .fbtn{display:inline-flex;align-items:center;gap:6px;flex:none;border:1.5px solid var(--c1);border-radius:999px;background:#fff;color:var(--c1);padding:8px 14px;font:700 .86rem var(--f);cursor:pointer}
+ .shopbar.open .fbtn{background:var(--c1);color:#fff}
+ .shopbar:not(.open) .r1 select,.shopbar:not(.open) .r1 .tog,.shopbar:not(.open) .shop-filters{display:none!important}
+ .shopbar.open .r1{flex-wrap:wrap}
+ .shopbar.open .r1 select{flex:1;max-width:none}
+ .shopbar .shop-filters:not([hidden]){display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;margin:0 -20px 6px;padding:0 20px}
+ .shopbar .shop-filters::-webkit-scrollbar{display:none}
+ .shopbar .shop-filters .chip{flex:none}
+ .shopbar .count{margin:2px 0 0;font-size:.75rem}
+}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -866,7 +884,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 </div>
     <p class="shop-msg" data-shop-msg role="status" hidden></p>
 <div class="shopbar" data-shopbar>
-  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search a colour or collection" aria-label="Search a colour or collection"></label><select data-shop-sort aria-label="Sort"><option value="">Online prices first</option><option value="asc">Price ↑ (per sq ft)</option><option value="desc">Price ↓ (per sq ft)</option><option value="name">Name A → Z</option></select><label class="tog"><input type="checkbox" data-shop-online aria-label="Online products only"><span>Online price only</span></label></div>
+  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search a colour or collection" aria-label="Search a colour or collection"></label><button class="fbtn" type="button" data-fbtn aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</button><select data-shop-sort aria-label="Sort"><option value="">Online prices first</option><option value="asc">Price ↑ (per sq ft)</option><option value="desc">Price ↓ (per sq ft)</option><option value="name">Name A → Z</option></select><label class="tog"><input type="checkbox" data-shop-online aria-label="Online products only"><span>Online price only</span></label></div>
     <div class="shop-filters prof" data-shop-prof role="group" aria-label="By project" hidden></div>
     <div class="shop-filters" data-shop-filters role="group" hidden></div>
     <p class="count" data-shop-count></p>
@@ -1543,5 +1561,6 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 </script>
 <script>(function(){if(!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.id='roomvoAssistant';s.type='text/javascript';s.setAttribute('data-locale','en-ca');s.setAttribute('data-position','bottom-right');s.src='https://www.roomvo.com/static/scripts/b2b/common/assistant.js';document.body.appendChild(s);var v=document.querySelector('[data-viz]');if(v)v.hidden=false;})();</script>
 <script>(function(){var f=document.querySelector('.cart-fab'),b=document.querySelector('[data-hdr-cart]');if(!f||!b)return;var c=f.querySelector('[data-cart-count]'),n=b.querySelector('.n');function sync(){var v=parseInt(c.textContent,10)||0;n.textContent=v;n.hidden=!v;}b.addEventListener('click',function(){f.click();});new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true});sync();})();</script>
+<script>(function(){var b=document.querySelector('[data-fbtn]'),bar=document.querySelector('[data-shopbar]');if(!b||!bar)return;b.addEventListener('click',function(){var o=bar.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </body>
 </html>
