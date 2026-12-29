@@ -713,13 +713,13 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 /* Accueil ordinateur : le haut et les 3 services tiennent dans l'écran */
 @media(min-width:1000px){
  .hero{padding-top:14px}
- .hero .t-h,.hero .t-photo{min-height:0;height:clamp(230px,calc((100vh - 196px) * .5),400px)}
+ .hero .t-h,.hero .t-photo{min-height:0;height:clamp(258px,calc((100vh - 250px) * .5),400px)}
  .hero .t-h{padding:24px 36px;justify-content:center}
  .hero .t-h h1{font-size:clamp(1.9rem,min(3.2vw,6.2vh),3.3rem);margin-bottom:16px}
  .hero .t-h h1 .where{margin-top:.6em}
  .hero .t-h .tel{display:none}
  .svc-strip{padding-top:12px}
- .svc-card,.svc-card:first-child{min-height:0;height:clamp(190px,calc((100vh - 196px) * .5 - 14px),330px)}
+ .svc-card,.svc-card:first-child{min-height:0;height:clamp(175px,calc((100vh - 250px) * .5 - 14px),330px)}
  .svc-card .t{padding:18px 22px}
 }
 
@@ -751,6 +751,14 @@ section.sec.plain>.shd .hint{color:var(--muted)}
  .lang a,.lang span{padding:6px 8px}
  .logo-img svg{height:58px;width:auto}
  footer{padding-bottom:24px}
+}
+
+/* Accueil : petite phrase entre le haut et les 3 services (ordinateur) */
+@media(min-width:700px){
+ .svc-strip .sh{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:6px 0 14px}
+ .svc-strip .sh p{display:none}
+ .svc-strip .sh h2{font-size:clamp(1.5rem,2.2vw,2rem);margin:0}
+ .hero .t-h .hero-big em{display:block}
 }
 </style>
 <script type="application/ld+json">{
@@ -1229,7 +1237,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 
 <section class="svc-strip" id="services" aria-labelledby="h-svc">
   <div class="wrap">
-    <div class="sh"><h2 id="h-svc" data-type>What we do for <em>your floors</em></h2><p>From the subfloor to the last coat of finish, one crew handles it all.</p></div>
+    <div class="sh"><h2 id="h-svc" data-type>Your floors, <em>our pride</em>.</h2><p>From the subfloor to the last coat of finish, one crew handles it all.</p></div>
     <div class="svc-bento"><a class="svc-card rv" style="--d:0" href="floor-installation.html"><img src="img/installation-de-planchers-saint-jean-sur-richelieu.webp" alt="Floor installation in Saint-Jean-sur-Richelieu" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="no">01</span><span class="go" aria-hidden="true">→</span><div class="t"><h3>Floor <em>installation</em></h3><p>Hardwood, engineered, floating, vinyl or tile, installed straight and to standard.</p></div></a><a class="svc-card rv" style="--d:1" href="floor-sanding.html"><picture><source media="(max-width:699px)" srcset="img/hero-01.webp"><img src="img/sablage-de-planchers-2.webp" alt="Dust-free hardwood floor sanding on Montreal's South Shore" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.hidden=true"></picture><span class="no">02</span><span class="go" aria-hidden="true">→</span><div class="t"><h3>Dust-free <em>sanding</em></h3><p>Scratches and stains removed, then stain, varnish or oil finish.</p></div></a><a class="svc-card rv" style="--d:2" href="floor-repair.html"><img src="img/reparation-de-planchers-1.webp" alt="Floor repair in Montérégie" width="1000" height="1200" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="no">03</span><span class="go" aria-hidden="true">→</span><div class="t"><h3>Floor <em>repair</em></h3><p>Damaged boards, squeaks or water damage: we repair instead of replacing everything.</p></div></a></div>
   </div>
 </section>
