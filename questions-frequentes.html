@@ -1290,7 +1290,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     if(!me)return Promise.resolve();
     return cq('mutation S($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { message } } }',
       {m:[{ownerId:me.id,namespace:'pnm',key:'profil',type:'json',value:JSON.stringify(p)}]})
-      .then(function(d){var e=d.metafieldsSet.userErrors;if(e&&e.length)throw new Error(e[0].message);me.prof=p;if(!silent){REC=recommend(p);prof=REC;shown=PAGE;drawProfs();applyFilter();}});
+      .then(function(d){var e=d.metafieldsSet.userErrors;if(e&&e.length)throw new Error(e[0].message);me.prof=p;if(!silent){REC=recommend(p);prof=REC;shown=PAGE;if(grid){drawProfs();applyFilter();}}});
   }
   function logout(){
     var t=tok();setTok(null);me=null;
