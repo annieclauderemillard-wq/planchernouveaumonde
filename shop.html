@@ -766,6 +766,29 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 /* Accessibilité : contraste du cyan sur fond pâle, zones tactiles */
 .typed em,.shd h2 em,.sh h2 em,#cc h2 em,.svp h2 em,.more-grid span::after{color:#0076bd}
 .coords dd a{display:inline-block;min-height:24px;padding:2px 0}
+
+/* Boutique mobile : produits plus haut */
+.calc-jump{display:none}
+@media(max-width:699px){
+ .sband{padding-top:16px}
+ .shead{margin-bottom:10px;align-items:center}
+ .shead p,.shead .rbtn{display:none}
+ .shead h1,.shead h2{font-size:1.3rem}
+ .tiles,.tiles.wide{grid-auto-columns:40%;gap:10px}
+ .tile2,.tiles.wide .tile2{aspect-ratio:1/1;border-radius:16px}
+ .tile2 .t{left:12px;right:12px;bottom:10px}
+ .tile2 b{font-size:1rem;margin:0}
+ .tile2 small,.tile2 .bar{display:none}
+ .promise2{margin-top:16px}
+ .promise2 ul{padding-block:10px}
+ .cat-head{margin:20px 0 8px}
+ .cat-head p{display:none}
+ .calc-jump{display:inline-block;margin-top:6px;font:700 .9rem var(--f);color:var(--c2);text-decoration:none}
+ #boutique .body{display:flex;flex-direction:column}
+ #boutique .body>.intro{display:none}
+ #boutique .body>.viz,#boutique .body>.inst-band,#boutique .body>.calc2{order:3}
+ #boutique .body>.calc2{order:2;margin-top:24px;scroll-margin-top:130px}
+}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -804,7 +827,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 <div class="promise2"><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RBQ licence 5788-5592-01</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Pickup in Saint-Blaise-sur-Richelieu or delivery</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Box calculator on every product</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2z"/></svg>Advice from our installers</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Shopify</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>RBQ licence 5788-5592-01</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Pickup in Saint-Blaise-sur-Richelieu or delivery</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Box calculator on every product</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2z"/></svg>Advice from our installers</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Shopify</li></ul></div>
 <section class="sec shop-page" id="boutique" aria-label="Shop">
   <div class="wrap">
-  <div class="cat-head" id="catalogue"><h2>All <em>products</em></h2><p>Products with online prices first · Pickup in Saint-Blaise or delivery</p></div>
+  <div class="cat-head" id="catalogue"><h2>All <em>products</em></h2><p>Products with online prices first · Pickup in Saint-Blaise or delivery</p><a class="calc-jump" href="#calculateur">Calculate how many boxes ↓</a></div>
   <div class="body">
     <p class="intro">Order your flooring online, by the box, with secure checkout. Some products are sold at in-store prices only: ask us for your price.</p>
     <div class="viz" data-viz hidden><div><span class="kick">New</span><h3>See the floor <i>in your home</i></h3><p>Snap a photo of your room and try our Fuzion and Appalaches floors in seconds.</p></div><a class="btn btn-p" href="?roomvoStartVisualizer=true" data-viz-go>Try it in my room</a></div>
