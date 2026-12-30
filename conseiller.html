@@ -146,7 +146,7 @@ const RULES=[
  [/industriel|loft|beton|ciment|pierre|ceramique|tuile|dalle/,'Industriel / effet pierre',p=>/Industriel/.test(p.f.sty||'')||/tile|tuile|stone|terrastone/i.test(p.t)?2:0],
  [/traditionnel|classique/,'Traditionnel',p=>/Traditionnel/.test(p.f.sty||'')?2:0],
 ];
-const BUDGET=/budget|pas cher|economique|abordable|moins cher|petit prix|rentable/;
+const BUDGET=/budget|pas (trop )?cher|peu couteux|economique|abordable|moins cher|petit prix|rentable/;
 const STOP=new Set('bonjour merci pour avec dans nous vous notre votre nos vos plancher planchers aimerait voudrait serait cette celui elle elles ils sont avons avez faire fait comme mais aussi plus tres bien quel quelle quels quelles pouvez pourriez savoir info information prix combien maison piece pieces environ salut bonne journee cordialement'.split(' '));
 
 function analyse(msg){
