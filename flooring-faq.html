@@ -1421,5 +1421,6 @@ location.href='mailto:info@planchernouveaumonde.ca?subject='+encodeURIComponent(
 })();
 </script>
 <script>(function(){var f=document.querySelector('.cart-fab'),b=document.querySelector('[data-hdr-cart]');if(!f||!b)return;var c=f.querySelector('[data-cart-count]'),n=b.querySelector('.n');function sync(){var v=parseInt(c.textContent,10)||0;n.textContent=v;n.hidden=!v;}b.addEventListener('click',function(){f.click();});new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true});sync();})();</script>
+<script>(function(){function h(){var a=document.getElementById("assistantPopup");if(a&&a.style.getPropertyValue("display")!=="none"){a.style.setProperty("display","none","important");}}new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});h();})();</script>
 </body>
 </html>
