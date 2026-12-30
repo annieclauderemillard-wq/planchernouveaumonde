@@ -1291,7 +1291,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     var calc=function(){var a=parseFloat(String(cA.value).replace(',','.')),w=parseFloat(cW.value);
       area=a>0?a*(1+w/100):0;
       cO.innerHTML=area?L.calcOut.replace('{t}','<b>'+num(area)+' '+L.sqft+'</b>').replace('{a}',num(a)).replace('{w}',w):cDef;
-      var rv=document.querySelector('[data-res]');if(rv){rv.textContent=area?num(Math.ceil(area)):'—';rv.classList.add('pop');setTimeout(function(){rv.classList.remove('pop');},250);}
+      var rv=document.querySelector('[data-res]');if(rv){rv.textContent=area?num(area):'—';rv.classList.add('pop');setTimeout(function(){rv.classList.remove('pop');},250);}
       refreshCalcs(true);};
     [].forEach.call(document.querySelectorAll('.seg [data-w]'),function(b){b.addEventListener('click',function(){cW.value=b.getAttribute('data-w');[].forEach.call(document.querySelectorAll('.seg [data-w]'),function(x){x.setAttribute('aria-pressed',String(x===b));});calc();});});
     var rooms=[],rl=document.querySelector('[data-rooms]');
