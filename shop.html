@@ -1452,7 +1452,7 @@ var FSV={"sheet": "Product sheet", "price": "Price", "specs": "Specifications", 
       y=118;doc.setTextColor(0,163,236);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text((FSV.sheet+(p.type?' · '+fv(p.type):'')).toUpperCase(),M,y);y+=20;
       doc.setTextColor(1,40,107);doc.setFontSize(20);var tl=doc.splitTextToSize(p.title,W-2*M);doc.text(tl,M,y);y+=tl.length*22;
       if(p.sku){doc.setTextColor(100);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text((true?'Product no. ':'No de produit : ')+p.sku,M,y);y+=14;}
-      if(im){var iw=W-2*M,ih=Math.min(300,iw*im.h/im.w);iw=ih*im.w/im.h;doc.addImage(im.d,'JPEG',M,y+6,iw,ih);y+=ih+22;}else y+=10;
+      if(im){var iw=W-2*M,ih=Math.min(210,iw*im.h/im.w);iw=ih*im.w/im.h;doc.addImage(im.d,'JPEG',M,y+6,iw,ih);y+=ih+22;}else y+=10;
       var pr=ficheBody.querySelector('.price');doc.setTextColor(10,30,56);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(FSV.price+' : '+(pr?pr.textContent.replace(/\s+/g,' ').trim():FSV.nop),M,y);y+=20;
       var dsc=(ficheBody.querySelector('.fdesc')||{}).textContent||'';doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(52,70,92);var dl=doc.splitTextToSize(dsc,W-2*M);doc.text(dl,M,y);y+=dl.length*13+12;
       var dts=ficheBody.querySelectorAll('.fspec dt');if(dts.length){doc.setTextColor(1,40,107);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(FSV.specs,M,y);y+=8;doc.setDrawColor(221,230,239);
