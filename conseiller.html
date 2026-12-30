@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Conseiller produits | Plancher Nouveau Monde</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--c1:#01286B;--c3:#00A3EC;--ink:#0d1b2e;--ink2:#3b4a5e;--muted:#6b7a8d;--line:#dde5ee;--ice:#eef5fb;--f:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6f9fc;color:var(--ink);font:16px/1.55 var(--f)}
+header{background:var(--c1);color:#fff;padding:22px 20px}
+header .w{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+header h1{margin:0;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.1}
+header p{margin:4px 0 0;color:#cfe3f5;font-size:.92rem}
+header a{color:#fff}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 60px;display:grid;gap:22px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+h2{margin:0 0 10px;font-size:1.1rem;color:var(--c1)}
+label{font-weight:600;font-size:.92rem}
+textarea{width:100%;min-height:170px;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:16px/1.5 var(--f);resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--c3);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.row label{font-weight:500;display:inline-flex;gap:7px;align-items:center}
+input[type=number]{width:80px;padding:8px;border:1.5px solid var(--line);border-radius:10px;font:16px var(--f)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font:700 .92rem var(--f);cursor:pointer;text-decoration:none}
+.p{background:var(--c1);color:#fff}.p:hover{background:#0a3b8f}
+.o{background:#fff;color:var(--c1);box-shadow:inset 0 0 0 1.5px var(--c1)}.o:hover{background:var(--ice)}
+.status{font-size:.86rem;color:var(--muted)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0;padding:0;list-style:none}
+.steps li{background:var(--ice);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.steps b{color:var(--c1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--ice);color:var(--c1);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:12px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card:hover{border-color:var(--c3)}
+.card .im{aspect-ratio:4/3;background:var(--ice)}.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card div.t{padding:10px 12px;font-size:.85rem}
+.card b{display:block;font-size:.9rem;line-height:1.25;margin-bottom:4px}
+.card small{color:var(--muted);display:block}
+.card .pr{color:var(--c1);font-weight:700;margin-top:4px}
+#out{width:100%;min-height:120px;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--ink2);background:var(--ice);border:0;border-radius:12px;padding:12px}
+.ok{color:#0a7a3e;font-weight:700}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><h1>Conseiller produits</h1><p>Outil interne · Collez le message d’un client, obtenez les produits du catalogue qui lui conviennent.</p></div><a href="boutique.html">Boutique →</a></div></header>
+<main>
+  <section class="box">
+    <ol class="steps">
+      <li><b>1.</b> Collez le courriel ou le message du client ci-dessous.</li>
+      <li><b>2.</b> Cliquez sur « Préparer ». L’outil choisit les produits pertinents dans le catalogue <b>à jour</b> de la boutique.</li>
+      <li><b>3.</b> Cliquez sur « Copier », puis collez dans ChatGPT ou Claude : vous recevez les recommandations et un brouillon de réponse.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <label for="msg">Message du client</label>
+    <textarea id="msg" placeholder="Ex. : Bonjour, nous rénovons notre sous-sol (environ 600 pi²), on a deux chiens et on aimerait un plancher pâle qui résiste à l’eau…"></textarea>
+    <div class="row">
+      <label><input type="checkbox" id="all"> Envoyer tout le catalogue (plus long, pour Claude)</label>
+      <label>Produits proposés à l’IA <input type="number" id="n" min="10" max="200" value="60"></label>
+      <button class="p" id="go" type="button">Préparer</button>
+      <span class="status" id="st">Chargement du catalogue…</span>
+    </div>
+  </section>
+
+  <section class="box" id="res" hidden>
+    <h2>Pour ChatGPT ou Claude</h2>
+    <div class="chips" id="crit"></div>
+    <div class="row">
+      <button class="p" id="copy" type="button">Copier le texte pour l’IA</button>
+      <a class="btn o" href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT</a>
+      <a class="btn o" href="https://claude.ai/new" target="_blank" rel="noopener">Ouvrir Claude</a>
+      <span class="status" id="cst"></span>
+    </div>
+    <p class="note" id="size"></p>
+    <details><summary class="status">Voir le texte</summary><textarea id="out" readonly></textarea></details>
+  </section>
+
+  <section class="box" id="sl" hidden>
+    <h2>Meilleurs résultats sans IA</h2>
+    <p class="note">Les produits qui correspondent le plus au message, selon les mots-clés. Cliquez pour ouvrir la fiche.</p>
+    <div class="grid" id="cards"></div>
+  </section>
+</main>
+
+<script>
+{
+const SHOP={domain:'plancher-nouveau-monde-4dv0qnij.myshopify.com',token:'1fbe42126ea072416693d595aa255beb',collection:'341954494636',api:'2026-07',hide:'prix-magasin'};
+const SITE='https://planchernouveaumonde.ca/boutique.html?p=';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const money=n=>n.toLocaleString('fr-CA',{style:'currency',currency:'CAD'});
+let P=[],FAC={};
+
+function sf(q,v){return fetch('https://'+SHOP.domain+'/api/'+SHOP.api+'/graphql.json',{method:'POST',headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':SHOP.token},body:JSON.stringify({query:q,variables:v})}).then(r=>r.json()).then(j=>{if(j.errors)throw new Error(j.errors[0].message);return j.data;});}
+async function load(){
+  const out=[];let after=null;
+  for(let k=0;k<6;k++){
+    const d=await sf('query($id:ID!,$a:String) @inContext(country:CA,language:FR){collection(id:$id){products(first:250,after:$a){pageInfo{hasNextPage endCursor} nodes{handle title productType tags description(truncateAt:260) featuredImage{url(transform:{maxWidth:400,maxHeight:300,crop:CENTER})} pi2:metafield(namespace:"pnm",key:"pi2_par_boite"){value} variants(first:1){nodes{sku availableForSale price{amount}}}}}}}',{id:'gid://shopify/Collection/'+SHOP.collection,a:after});
+    const pg=d.collection.products;
+    pg.nodes.forEach(n=>{const v=n.variants.nodes[0]||{};const store=n.tags.includes(SHOP.hide);const pi2=parseFloat(n.pi2&&n.pi2.value)||0;const price=store?0:parseFloat(v.price&&v.price.amount)||0;
+      out.push({h:n.handle,t:n.title,type:n.productType,tags:n.tags,d:n.description,img:n.featuredImage&&n.featuredImage.url,sku:v.sku||'',pi2,price,store,avail:!!v.availableForSale});});
+    if(!pg.pageInfo.hasNextPage)break;after=pg.pageInfo.endCursor;
+  }
+  return out.filter(p=>p.img||p.type==='Accessoires');
+}
+Promise.all([load(),fetch('data/facettes.json').then(r=>r.json()).catch(()=>({}))]).then(([p,f])=>{FAC=f;P=p.map(x=>Object.assign(x,{f:FAC[x.h]||{}}));
+  P.forEach(x=>x.hay=norm([x.t,x.type,x.sku,x.tags.join(' '),x.d,Object.values(x.f).join(' ')].join(' ')));
+  $('st').textContent=P.length+' produits chargés (catalogue à jour)';}).catch(e=>{$('st').textContent='Erreur de chargement du catalogue : '+e.message;});
+
+const WET=['Vinyle','Vinyle à coller','Stratifié flottant','Ingénierie hybride'];
+const RULES=[
+ [/sous[- ]?sol|salle de bain|salle d.eau|humid|eau|degat|inond|cuisine|entree|vestibule|lavage|buanderie|etanche|chalet/,'Résistant à l’eau',p=>WET.includes(p.type)?4:(p.type==='Bois franc'?-4:p.type==='Ingénierie'?-2:0)],
+ [/chien|chat|animau|enfant|griff|rayure|resistant|durable|achalande|commercial|locatif|plex|locataire/,'Résistant (famille, animaux)',p=>['Vinyle','Vinyle à coller','Stratifié flottant'].includes(p.type)?3:(p.type==='Ingénierie hybride'?2:p.type==='Bois franc'?-1:0)],
+ [/radiant|chauffage|plancher chauffant|chauffant/,'Chauffage radiant',p=>p.f.rad==='Oui'?4:p.f.rad==='Non'?-4:0],
+ [/bois franc|massif|bois veritable|vrai bois/,'Bois franc',p=>p.type==='Bois franc'?5:p.type==='Ingénierie'||p.type==='Ingénierie hybride'?2:-2],
+ [/ingenierie|engineered/,'Bois d’ingénierie',p=>p.type==='Ingénierie'?5:p.type==='Ingénierie hybride'?4:0],
+ [/hybride|xtremewood/,'Ingénierie hybride',p=>p.type==='Ingénierie hybride'?6:0],
+ [/vinyle|vinyl|lvp|spc/,'Vinyle',p=>p.type==='Vinyle'||p.type==='Vinyle à coller'?5:0],
+ [/coller|colle|dryback|glue/,'Vinyle à coller',p=>p.type==='Vinyle à coller'?6:0],
+ [/stratifie|laminé|lamine|flottant|laminate/,'Stratifié',p=>p.type==='Stratifié flottant'?5:0],
+ [/escalier|marche|nez de marche|moulure|quart de rond|transition|sous[- ]?couche|accessoire/,'Accessoires',p=>p.type==='Accessoires'?5:0],
+ [/pale|clair|blanc|beige|naturel pale|scandinave|lumineu|sable|blond/,'Teinte pâle',p=>p.f.ton==='Léger et frais'?3:p.f.ton&&/Sombre/.test(p.f.ton)?-2:0],
+ [/fonce|brun|espresso|noyer|chocolat|sombre|noir/,'Teinte foncée',p=>p.f.ton&&/Sombre/.test(p.f.ton)?3:p.f.ton==='Léger et frais'?-2:0],
+ [/gris|greige|cendre/,'Gris',p=>p.f.ton==='Gris'?3:0],
+ [/chaleureu|chaud|miel|ambre|dore/,'Teinte chaleureuse',p=>p.f.ton==='Chaleur naturelle'||p.f.ton==='Sombre et chaud'?2:0],
+ [/moyen|neutre/,'Teinte moyenne',p=>p.f.ton==='Teint moyen'?2:0],
+ [/chene blanc/,'Chêne blanc',p=>p.f.ess==='Chêne blanc'?3:0],
+ [/chene rouge/,'Chêne rouge',p=>p.f.ess==='Chêne rouge'?3:0],
+ [/erable/,'Érable',p=>p.f.ess==='Érable'?3:0],
+ [/hickory|caryer/,'Hickory',p=>/Hickory/.test(p.f.ess||'')?3:0],
+ [/merisier/,'Merisier',p=>p.f.ess==='Merisier'?3:0],
+ [/chevron|herringbone|point de hongrie|bâton|baton rompu/,'Chevrons',p=>/chevron|herringbone/i.test(p.t+' '+p.tags.join(' '))?5:0],
+ [/large|grande planche|planches larges|9 po|8 po/,'Planches larges',p=>p.f.lar==='9 po et plus'?2:p.f.lar==='7 à 9 po'?1:0],
+ [/etroit|mince planche|3 ?1\/4|2 ?1\/4/,'Planches étroites',p=>p.f.lar==='Moins de 5 po'?2:0],
+ [/moderne|contemporain|epure|minimal/,'Moderne',p=>/moderne|Contemporain/i.test(p.f.sty||'')?2:0],
+ [/rustique|chalet|campagne|noeud/,'Rustique',p=>/Rustique/.test(p.f.sty||'')?2:0],
+ [/ferme|bord de mer|cottage/,'Ferme / bord de mer',p=>/Ferme/.test(p.f.sty||'')?2:0],
+ [/industriel|loft|beton|ciment|pierre|ceramique|tuile|dalle/,'Industriel / effet pierre',p=>/Industriel/.test(p.f.sty||'')||/tile|tuile|stone|terrastone/i.test(p.t)?2:0],
+ [/traditionnel|classique/,'Traditionnel',p=>/Traditionnel/.test(p.f.sty||'')?2:0],
+];
+const BUDGET=/budget|pas cher|economique|abordable|moins cher|petit prix|rentable/;
+const STOP=new Set('bonjour merci pour avec dans nous vous notre votre nos vos plancher planchers aimerait voudrait serait cette celui elle elles ils sont avons avez faire fait comme mais aussi plus tres bien quel quelle quels quelles pouvez pourriez savoir info information prix combien maison piece pieces environ salut bonne journee cordialement'.split(' '));
+
+function analyse(msg){
+  const m=norm(msg),crit=[],fns=[];
+  RULES.forEach(r=>{if(r[0].test(m)){crit.push(r[1]);fns.push(r[2]);}});
+  const budget=BUDGET.test(m);if(budget)crit.push('Budget');
+  const area=(m.match(/(\d[\d\s]{1,5})\s*(pi2|pi²|pi ca|pieds carres|pc|sq ?ft)/)||[])[1];
+  if(area)crit.push('Surface : '+area.replace(/\s/g,'')+' pi²');
+  const words=[...new Set(m.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!STOP.has(w)))];
+  return {crit,fns,budget,words,area:area?parseInt(area.replace(/\s/g,''),10):0};
+}
+function score(p,a){
+  let s=0;a.fns.forEach(f=>s+=f(p));
+  a.words.forEach(w=>{if(p.hay.includes(w))s+=w.length>5?1.2:.6;});
+  if(p.sku&&a.words.includes(norm(p.sku)))s+=10;
+  if(a.budget&&p.pi2&&p.price)s+=Math.max(0,3-(p.price/p.pi2)/2);
+  if(p.type==='Accessoires'&&!a.crit.includes('Accessoires'))s-=3;
+  return s;
+}
+function priceTxt(p){if(p.store)return 'prix en magasin';if(!p.price)return '';return p.pi2?money(p.price/p.pi2)+'/pi² ('+money(p.price)+' la boîte de '+p.pi2+' pi²)':money(p.price)+' l’unité';}
+function line(p){const f=p.f;return [p.t,p.type,f.col,f.ton,f.sty,f.ess,f.lar&&('largeur '+f.lar),f.ep&&('épaisseur '+f.ep),f.rad==='Oui'?'compatible radiant':f.rad==='Non'?'non compatible radiant':'',priceTxt(p),p.sku&&('no '+p.sku),SITE+encodeURIComponent(p.h)].filter(Boolean).join(' | ');}
+
+function build(){
+  const msg=$('msg').value.trim();if(!msg){$('msg').focus();return;}
+  if(!P.length){$('st').textContent='Le catalogue n’est pas encore chargé.';return;}
+  const a=analyse(msg),n=Math.max(10,Math.min(200,parseInt($('n').value,10)||60));
+  const ranked=P.map(p=>[score(p,a),p]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+  const list=$('all').checked?ranked.filter(p=>p.type!=='Accessoires'||a.crit.includes('Accessoires')):ranked.slice(0,n);
+  $('crit').innerHTML=(a.crit.length?a.crit:['Aucun critère précis détecté : sélection variée']).map(c=>'<span>'+esc(c)+'</span>').join('');
+  const prompt=`Tu es conseillère en planchers chez Plancher Nouveau Monde (Saint-Jean-sur-Richelieu, Rive-Sud et Montérégie ; licences RBQ 5788-5592-01 et CCQ 950390). L’entreprise vend des planchers (boutique en ligne, cueillette à Saint-Blaise-sur-Richelieu ou livraison) et fait l’installation, le sablage, la réparation, la teinture et la finition de planchers et d’escaliers.
+
+Voici le message d’un client, puis une liste de produits du catalogue. Fais ceci :
+1. Résume en 2 ou 3 points ce que le client cherche (pièce, contraintes, goûts, budget, surface).
+2. Recommande de 3 à 5 produits, SEULEMENT parmi la liste fournie. Pour chacun : le nom exact, pourquoi il convient à ce client, le prix tel qu’indiqué et le lien de la fiche. Si un produit indique « prix en magasin », dis qu’il faut passer en magasin ou demander le prix.
+3. S’il manque une information importante (surface, pièce, sous-plancher, budget…), dis quelle question poser au client.
+4. Rédige un brouillon de réponse au client : en français québécois, chaleureux et professionnel, en vouvoyant, avec les produits recommandés et leurs liens, et en offrant une soumission pour l’installation si c’est pertinent. Signe « Marie-Claude, Plancher Nouveau Monde · (438) 881-1604 ».
+N’invente aucun produit, prix, délai ni caractéristique qui n’est pas dans la liste.${a.area?`
+Pour calculer le nombre de boîtes : surface du client ${a.area} pi² + environ 10 % de perte, divisée par les pi² par boîte indiqués.`:''}
+
+MESSAGE DU CLIENT :
+"""
+${msg}
+"""
+
+PRODUITS DU CATALOGUE (${list.length} sur ${P.length}, les plus pertinents d’abord) :
+${list.map((p,i)=>(i+1)+'. '+line(p)).join('\n')}`;
+  $('out').value=prompt;
+  const tk=Math.round(prompt.length/3.6);
+  $('size').textContent=list.length+' produits · environ '+tk.toLocaleString('fr-CA')+' jetons'+(tk>25000?' — long : Claude l’accepte, la version gratuite de ChatGPT pourrait le couper. Réduisez le nombre de produits au besoin.':'');
+  $('cst').textContent='';$('res').hidden=false;
+  $('cards').innerHTML=ranked.slice(0,12).map(p=>'<a class="card" href="'+SITE+encodeURIComponent(p.h)+'" target="_blank" rel="noopener"><div class="im">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</div><div class="t"><b>'+esc(p.t)+'</b><small>'+esc(p.type)+(p.sku?' · '+esc(p.sku):'')+'</small><div class="pr">'+esc(priceTxt(p))+'</div></div></a>').join('');
+  $('sl').hidden=false;
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('go').addEventListener('click',build);
+$('copy').addEventListener('click',()=>{const t=$('out').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const o=$('out');o.closest('details').open=true;o.select();document.execCommand('copy');}).then(()=>{$('cst').innerHTML='<span class="ok">Copié!</span> Collez-le dans ChatGPT ou Claude.';});});
+}
+</script>
+</body>
+</html>
