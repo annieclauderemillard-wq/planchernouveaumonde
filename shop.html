@@ -992,6 +992,7 @@ dialog.fiche::backdrop{background:rgba(10,30,56,.55)}
 .fspec dt{color:var(--muted);font-weight:600}.fspec dd{margin:0;color:var(--ink)}
 .prod .ph,.prod h3{cursor:pointer}
 @media(max-width:760px){dialog.fiche{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.fbody{grid-template-columns:1fr;max-height:100vh}.fgal{position:static;padding:14px}.finfo{padding:20px 18px 40px}.fmainw{aspect-ratio:4/3}}
+.psku{margin:-2px 0 6px;font:600 .72rem/1.2 var(--f);letter-spacing:.04em;color:var(--muted)}.finfo .psku{margin:-6px 0 12px;font-size:.8rem}.fsku{font-weight:700;letter-spacing:.03em}.picks .psku{display:none}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -1047,7 +1048,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 </div>
     <p class="shop-msg" data-shop-msg role="status" hidden></p>
 <div class="shopbar" data-shopbar>
-  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search: colour, species, collection…" aria-label="Search a colour or collection"></label><button class="fbtn" type="button" data-fbtn aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="fcount" data-fcount hidden>0</span></button></div>
+  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search: colour, collection, product no.…" aria-label="Search a colour or collection"></label><button class="fbtn" type="button" data-fbtn aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="fcount" data-fcount hidden>0</span></button></div>
     <div class="shop-filters" data-shop-filters role="group" hidden></div>
   </div>
     <div class="shop-layout" data-shop-layout><aside class="facets" aria-label="Filters"><div class="fside"><div class="fsrch" data-srch-side></div></div><div data-facets></div></aside><div class="shop-main"><p class="count" data-shop-count></p>
@@ -1311,7 +1312,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
       :'<div class="buy"><span class="qty"><button type="button" data-step="-1" aria-label="'+L.less+'">−</button><input type="number" min="1" value="1" inputmode="numeric" aria-label="'+L.qty+'" data-qty><button type="button" data-step="1" aria-label="'+L.more+'">+</button></span>'
        +'<button class="btn btn-p btn-s" type="button" data-add="'+i+'"'+(p.avail&&p.id?'':' disabled')+'>'+(p.id?L.add:L.addDemo)+'</button></div>';
     return '<article class="card prod" data-i="'+i+'" data-type="'+esc(typeof fv==='function'?fv(p.type):p.type)+'"><div class="ph"><div class="badges">'+badges+'</div>'+img+'</div>'
-      +(p.type?'<p class="ptype">'+esc(typeof fv==='function'?fv(p.type):p.type)+'</p>':'')+'<h3>'+esc(p.title)+'</h3>'+(p.desc?'<p class="small">'+esc(p.desc)+'</p>':'')
+      +(p.type?'<p class="ptype">'+esc(typeof fv==='function'?fv(p.type):p.type)+'</p>':'')+'<h3>'+esc(p.title)+'</h3>'+(p.sku?'<p class="psku">'+esc(p.sku)+'</p>':'')+(p.desc?'<p class="small">'+esc(p.desc)+'</p>':'')
       +price+'<p class="pcalc" data-pcalc hidden></p>'+act+((typeof isAcc==='function'&&isAcc(p))?'':'<button class="inst" type="button" data-inst="'+i+'">'+L.inst+' →</button>')+'</article>';
   }
   function render(list){
@@ -1335,7 +1336,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
   var facEl=document.querySelector('[data-facets]'),layEl=document.querySelector('[data-shop-layout]');
   function fv(v){return FL.vals[v]||v;}
   function attachFac(){items.forEach(function(p){var f=(FAC&&p.handle&&FAC[p.handle])||{};p.f={};for(var k in f)p.f[k]=f[k];p.f.type=p.type;
-    p.hay=norm([p.title,p.type,fv(p.type),(p.tags||[]).join(' '),p.longd||p.desc||''].concat(Object.keys(p.f).map(function(k){return p.f[k]+' '+fv(p.f[k]);})).join(' ')+(p.f.rad==='Oui'?' rayonnant radiant':'')+(/herringbone|chevron/i.test(p.title)?' herringbone chevrons':'')+(/vinyle|vinyl|hybride|nxcore|smartdrop|dynamix|nautiq|fuzguard/i.test(p.title+' '+(p.desc||''))?' etanche':''));});}
+    p.hay=norm([p.sku||'',String(p.sku||'').replace(/[^a-z0-9]/gi,''),p.title,p.type,fv(p.type),(p.tags||[]).join(' '),p.longd||p.desc||''].concat(Object.keys(p.f).map(function(k){return p.f[k]+' '+fv(p.f[k]);})).join(' ')+(p.f.rad==='Oui'?' rayonnant radiant':'')+(/herringbone|chevron/i.test(p.title)?' herringbone chevrons':'')+(/vinyle|vinyl|hybride|nxcore|smartdrop|dynamix|nautiq|fuzguard/i.test(p.title+' '+(p.desc||''))?' etanche':''));});}
   fetch('data/facettes.json').then(function(r){return r.json();}).then(function(d){FAC=d;if(items.length){attachFac();applyFilter();}}).catch(function(){});
   function fval(p,g){return (p.f&&p.f[g])||(g==='type'?p.type:'')||'';}
   function facetOk(p,skip){if(skip!=='prof'&&prof&&(p.prof||[]).indexOf(prof)<0)return false;for(var g in FSEL){if(g===skip)continue;var s=FSEL[g];if(s&&s.length&&s.indexOf(fval(p,g))<0)return false;}return true;}
@@ -1429,14 +1430,14 @@ var FT={"close": "Close", "viz": "See this floor in my room", "vizH": "Opens the
     var main=imgs.length?'<img data-fmain src="'+esc(imgs[0])+'" alt="'+esc(p.alt||p.title)+'">':'<div class="nophoto"><b>'+L.nophoto+'</b><small>'+L.nophoto2+'</small></div>';
     var th=imgs.length>1?'<div class="fthumbs">'+imgs.map(function(u,k){return '<button type="button" data-fth="'+esc(u)+'" aria-label="'+FT.photos+' '+(k+1)+'"'+(k?'':' aria-current="true"')+'><img src="'+esc(u.replace(/_1400x1400/,'_200x200'))+'" alt="" loading="lazy"></button>';}).join('')+'</div>':'';
     var sp='';FL.groups.forEach(function(g){if(g[0]==='type')return;var v=p.f&&p.f[g[0]];if(v)sp+='<dt>'+esc(g[1])+'</dt><dd>'+esc(fv(v))+'</dd>';});
-    if(p.pi2)sp+='<dt>'+(true?'Box':'Boîte')+'</dt><dd>'+num(p.pi2)+' '+L.sqft+'</dd>';
+    if(p.sku)sp='<dt>Product no.</dt><dd class="fsku">'+esc(p.sku)+'</dd>'+sp;if(p.pi2)sp+='<dt>'+(true?'Box':'Boîte')+'</dt><dd>'+num(p.pi2)+' '+L.sqft+'</dd>';
     var c=document.createElement('div');c.innerHTML=card(p,i);var cd=c.firstChild;
     var price=cd.querySelector('.price'),calc=cd.querySelector('[data-pcalc]'),act=cd.querySelector('.buy')||cd.querySelector('[data-ask]');
     var desc=String(p.full||p.longd||p.desc||'').replace(/\s*(Structure|Couche d'usure|Installation|Systèmes de Chauffage|Garantie|Wear layer|Core|Warranty|Heating)\s*:/g,'\n$1 :');
     var dl=desc.split('\n'),first=esc(dl.shift()),rest=dl.map(function(x){var k=x.indexOf(' :');return k>0?'<dt>'+esc(x.slice(0,k))+'</dt><dd>'+esc(x.slice(k+2).trim())+'</dd>':'';}).join('');
     var isA=isAcc(p);
     ficheBody.innerHTML='<div class="fgal"><div class="fmainw">'+main+'</div>'+th+'</div>'
-      +'<div class="finfo prod" data-i="'+i+'">'+(p.type?'<p class="ptype">'+esc(fv(p.type))+'</p>':'')+'<h2 id="fiche-t">'+esc(p.title)+'</h2>'
+      +'<div class="finfo prod" data-i="'+i+'">'+(p.type?'<p class="ptype">'+esc(fv(p.type))+'</p>':'')+'<h2 id="fiche-t">'+esc(p.title)+'</h2>'+(p.sku?'<p class="psku">Product no. : '+esc(p.sku)+'</p>':'')
       +(price?price.outerHTML:'')+(calc?calc.outerHTML:'')+(act?act.outerHTML:'')
       +(isA?'':'<div class="fviz"><a class="btn btn-o btn-s" data-fviz href="?roomvoStartVisualizer=true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>'+FT.viz+'</a>'
          +(p.sku?'<button type="button" class="btn btn-o btn-s roomvo-stimr" data-sku="'+esc(p.sku)+'" style="visibility:hidden;position:absolute">'+FT.viz+'</button>':'')+'<small>'+FT.vizH+'</small></div>')
