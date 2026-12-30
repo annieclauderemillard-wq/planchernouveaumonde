@@ -2045,7 +2045,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 <script>(function(){var f=document.querySelector('form[data-quote]');if(!f)return;
 var qs=new URLSearchParams(location.search),p=qs.get('service'),map={installation:0,sablage:1,reparation:2,escaliers:1},cbs=f.querySelectorAll('[data-svc]'),out=f.querySelector('[data-svc-out]'),opt=(p==='achat');
 if(p&&map[p]!=null)cbs[map[p]].checked=true;var mm=qs.get('msg'),ta=f.querySelector('textarea');if(mm&&ta)ta.value=mm;else if(p==='escaliers'&&ta)ta.value='Sablage et remise à neuf d’escalier. ';
-function svc(){var v=[].filter.call(cbs,function(c){return c.checked;}).map(function(c){return c.value;});out.value=v.join(', ');var ok=v.length||opt;cbs[0].setCustomValidity(ok?'':'Choisissez au moins un type de service.');return ok;}
+function svc(){var v=[].filter.call(cbs,function(c){return c.checked;}).map(function(c){return c.value;});out.value=v.join(', ')||(opt?'Achat de produits':'');var ok=v.length||opt;cbs[0].setCustomValidity(ok?'':'Choisissez au moins un type de service.');return ok;}
 [].forEach.call(cbs,function(c){c.addEventListener('change',svc);});svc();
 var val=function(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value:'';};
 function subj(){return 'Nouvelle demande de soumission – '+val('Prénom')+' '+val('Nom');}
