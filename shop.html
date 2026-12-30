@@ -895,6 +895,13 @@ footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-block;padding:4p
 .shop-main>.count button{border:0;background:none;color:var(--c2);font:700 .85rem var(--f);cursor:pointer;text-decoration:underline;margin-left:8px}
 @media(min-width:1000px){.shopbar{display:none!important}}
 @media(max-width:999px){.shopbar .r1{flex-wrap:nowrap!important}.fside .fsrch{display:none}}
+
+/* proportion stepper / bouton panier dans la grille */
+[data-shop-grid] .prod .buy{flex-wrap:wrap;gap:8px}
+[data-shop-grid] .prod .qty{width:100%;justify-content:space-between;height:42px}
+[data-shop-grid] .prod .qty button{height:40px;width:40px}
+[data-shop-grid] .prod .qty input{flex:1;height:40px}
+[data-shop-grid] .prod .buy .btn{flex:1 1 100%;width:100%;height:42px;min-height:0;padding:0 12px;border-radius:999px;justify-content:center;white-space:nowrap;font-size:.88rem;line-height:1}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
