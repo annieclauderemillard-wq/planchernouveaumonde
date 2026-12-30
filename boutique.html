@@ -993,6 +993,7 @@ dialog.fiche::backdrop{background:rgba(10,30,56,.55)}
 .prod .ph,.prod h3{cursor:pointer}
 @media(max-width:760px){dialog.fiche{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.fbody{grid-template-columns:1fr;max-height:100vh}.fgal{position:static;padding:14px}.finfo{padding:20px 18px 40px}.fmainw{aspect-ratio:4/3}}
 .psku{margin:-2px 0 6px;font:600 .72rem/1.2 var(--f);letter-spacing:.04em;color:var(--muted)}.finfo .psku{margin:-6px 0 12px;font-size:.8rem}.fsku{font-weight:700;letter-spacing:.03em}.picks .psku{display:none}
+.fshare{position:relative;display:inline-block;margin:0 0 12px}.fshare .btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px}.fsmenu{position:absolute;z-index:6;top:calc(100% + 6px);left:0;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(10,30,56,.18);padding:6px;display:grid}.fsmenu[hidden]{display:none}.fsmenu a,.fsmenu button{display:block;text-align:left;padding:10px 12px;border-radius:9px;border:0;background:none;font:600 .88rem var(--f);color:var(--ink);text-decoration:none;cursor:pointer}.fsmenu a:hover,.fsmenu button:hover{background:var(--ice);color:var(--c1)}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -1424,6 +1425,18 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     if(q)askInstall(L.instLine.replace('{p}',items[+q.getAttribute('data-inst')].title)+(function(p){var n=boxes(p.pi2);return n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'';})(items[+q.getAttribute('data-inst')]));
   }
 var FT={"close": "Fermer", "viz": "Voir ce plancher dans ma pièce", "vizH": "Ouvre le visualiseur : prenez ou téléversez une photo de votre pièce.", "specs": "Caractéristiques", "inst": "Prix avec installation", "photos": "Photo", "back": "Retour aux produits"};
+var FS={"share": "Partager", "copy": "Copier le lien", "copied": "Lien copié!", "mail": "Courriel", "sms": "Texto", "fb": "Facebook", "ms": "Messenger", "wa": "WhatsApp", "subj": "Un plancher chez Plancher Nouveau Monde", "msg": "Regarde ce plancher :"};
+  function prodUrl(p){return location.origin+location.pathname+'?p='+encodeURIComponent(p.handle);}
+  var curFiche=null;
+  function shareMenu(btn){var p=items[curFiche];if(!p)return;var u=prodUrl(p),t=p.title,m=FS.msg+' '+t+'\n'+u,e=encodeURIComponent;
+    var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var L2=[['copy',FS.copy,'#'],['mail',FS.mail,'mailto:?subject='+e(FS.subj+' : '+t)+'&body='+e(m)],['sms',FS.sms,'sms:?&body='+e(m)],
+      ['fb',FS.fb,'https://www.facebook.com/sharer/sharer.php?u='+e(u)]].concat(mob?[['ms',FS.ms,'fb-messenger://share/?link='+e(u)]]:[]).concat([['wa',FS.wa,'https://wa.me/?text='+e(m)]]);
+    var menu=btn.parentNode.querySelector('[data-fsmenu]');
+    if(!menu.hidden){menu.hidden=true;btn.setAttribute('aria-expanded','false');return;}
+    if(mob&&navigator.share){navigator.share({title:t,text:FS.msg+' '+t,url:u}).catch(function(){});return;}
+    menu.innerHTML=L2.map(function(x){return x[0]==='copy'?'<button type="button" data-fscopy="'+esc(u)+'">'+x[1]+'</button>':'<a href="'+esc(x[2])+'"'+(/^http/.test(x[2])?' target="_blank" rel="noopener"':'')+'>'+x[1]+'</a>';}).join('');
+    menu.hidden=false;btn.setAttribute('aria-expanded','true');}
   var fiche=document.getElementById('fiche'),ficheBody=fiche&&fiche.querySelector('[data-fiche]');
   function openFiche(i){var p=items[i];if(!p||!fiche)return;
     var imgs=(p.gal&&p.gal.length?p.gal:[]);if(!imgs.length&&p.img)imgs=[String(p.img).replace(/width=\d+/,'width=1400')];
@@ -1437,7 +1450,7 @@ var FT={"close": "Fermer", "viz": "Voir ce plancher dans ma pièce", "vizH": "Ou
     var dl=desc.split('\n'),first=esc(dl.shift()),rest=dl.map(function(x){var k=x.indexOf(' :');return k>0?'<dt>'+esc(x.slice(0,k))+'</dt><dd>'+esc(x.slice(k+2).trim())+'</dd>':'';}).join('');
     var isA=isAcc(p);
     ficheBody.innerHTML='<div class="fgal"><div class="fmainw">'+main+'</div>'+th+'</div>'
-      +'<div class="finfo prod" data-i="'+i+'">'+(p.type?'<p class="ptype">'+esc(fv(p.type))+'</p>':'')+'<h2 id="fiche-t">'+esc(p.title)+'</h2>'+(p.sku?'<p class="psku">No de produit : '+esc(p.sku)+'</p>':'')
+      +'<div class="finfo prod" data-i="'+i+'">'+(p.type?'<p class="ptype">'+esc(fv(p.type))+'</p>':'')+'<h2 id="fiche-t">'+esc(p.title)+'</h2>'+'<div class="fshare"><button type="button" class="btn btn-o btn-s" data-fshare aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'+FS.share+'</button><div class="fsmenu" data-fsmenu hidden></div></div>'+(p.sku?'<p class="psku">No de produit : '+esc(p.sku)+'</p>':'')
       +(price?price.outerHTML:'')+(calc?calc.outerHTML:'')+(act?act.outerHTML:'')
       +(isA?'':'<div class="fviz"><a class="btn btn-o btn-s" data-fviz href="?roomvoStartVisualizer=true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>'+FT.viz+'</a>'
          +(p.sku?'<button type="button" class="btn btn-o btn-s roomvo-stimr" data-sku="'+esc(p.sku)+'" style="visibility:hidden;position:absolute">'+FT.viz+'</button>':'')+'<small>'+FT.vizH+'</small></div>')
@@ -1448,17 +1461,17 @@ var FT={"close": "Fermer", "viz": "Voir ce plancher dans ma pièce", "vizH": "Ou
     if(st&&window.roomvo&&window.roomvo.enableButtonForVisualization){try{window.roomvo.enableButtonForVisualization(st);}catch(_){}
       setTimeout(function(){if(st.style.visibility==='visible'){st.style.position='static';var g=ficheBody.querySelector('[data-fviz]');if(g)g.hidden=true;}},2500);}
     if(!fiche.open)fiche.showModal();fiche.scrollTop=0;ficheBody.scrollTop=0;
-    try{history.replaceState(null,'','#p='+encodeURIComponent(p.handle));}catch(_){}
+    curFiche=i;try{history.replaceState(null,'',prodUrl(p).replace(location.origin,''));}catch(_){}
   }
   if(fiche){fiche.addEventListener('click',function(e){
       if(e.target===fiche||e.target.closest('[data-fiche-close]')){fiche.close();return;}
       var t=e.target.closest('[data-fth]');if(t){ficheBody.querySelector('[data-fmain]').src=t.getAttribute('data-fth');[].forEach.call(ficheBody.querySelectorAll('[data-fth]'),function(b){b.removeAttribute('aria-current');});t.setAttribute('aria-current','true');return;}
-      var m=e.target.closest('[data-fmain]');if(m){m.classList.toggle('zoom');return;}
+      var sb=e.target.closest('[data-fshare]');if(sb){shareMenu(sb);return;}var cp=e.target.closest('[data-fscopy]');if(cp){var uu=cp.getAttribute('data-fscopy');(navigator.clipboard?navigator.clipboard.writeText(uu):Promise.reject()).catch(function(){var ta=document.createElement('textarea');ta.value=uu;fiche.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}).then(function(){cp.textContent=FS.copied;});return;}if(!e.target.closest('[data-fsmenu]')){var mm=fiche.querySelector('[data-fsmenu]');if(mm)mm.hidden=true;}var m=e.target.closest('[data-fmain]');if(m){m.classList.toggle('zoom');return;}
       if(e.target.closest('[data-fviz]')){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
       onShopClick(e);});
     fiche.addEventListener('mousemove',function(e){var m=e.target.closest('[data-fmain].zoom');if(!m)return;var r=m.getBoundingClientRect();m.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';});
-    fiche.addEventListener('close',function(){if(/^#p=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});}
-  function ficheFromHash(){var m=/^#p=(.+)$/.exec(location.hash);if(!m||!items||!items.length)return;var h=decodeURIComponent(m[1]),k=items.findIndex(function(p){return p.handle===h;});if(k>=0)openFiche(k);}
+    fiche.addEventListener('close',function(){if(/[?&]p=/.test(location.search)||/^#p=/.test(location.hash))try{history.replaceState(null,'',location.pathname);}catch(_){}});}
+  function ficheFromHash(){var m=/[?&]p=([^&#]+)/.exec(location.search)||/^#p=(.+)$/.exec(location.hash);if(!m||!items||!items.length)return;var h=decodeURIComponent(m[1]),k=items.findIndex(function(p){return p.handle===h;});if(k>=0)openFiche(k);}
   window.addEventListener('hashchange',ficheFromHash);
   if(grid)grid.addEventListener('click',onShopClick);
   var picksEl=document.getElementById('picks');if(picksEl)picksEl.addEventListener('click',onShopClick);
