@@ -1385,7 +1385,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
         if(srt==='name')return p.title.localeCompare(r.title,L.loc);return (+a.getAttribute('data-i'))-(+b.getAttribute('data-i'));});
       cs.forEach(function(c){grid.appendChild(c);});}
     [].forEach.call(grid.children,function(c){var p=items[+c.getAttribute('data-i')];if(!p){return;}
-      var ok=(!filter||c.getAttribute('data-type')===filter)&&(!prof||(p.prof||[]).indexOf(prof)>=0)&&(!only||!p.store)&&qOk(p,q)&&facetOk(p);
+      var ok=(!filter||p.type===filter||c.getAttribute('data-type')===filter)&&(!prof||(p.prof||[]).indexOf(prof)>=0)&&(!only||!p.store)&&qOk(p,q)&&facetOk(p);
       if(ok){tot++;k++;c.hidden=k>shown;}else c.hidden=true;});
     [].forEach.call(filtersEl.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===filter));});
     if(moreEl){var left=tot-Math.min(tot,shown);moreEl.hidden=left<=0;var sm=moreEl.querySelector('[data-shop-left]');if(sm)sm.textContent=L.left.replace('{n}',left);}
@@ -1609,8 +1609,8 @@ var FS={"share": "Share", "copy": "Copy link", "copied": "Link copied!", "mail":
     if(!p&&!ty&&!all)return;e.preventDefault();
     if(ty&&ty.hasAttribute('data-empty')){location.href='en.html'+'?service=achat&msg='+encodeURIComponent('Hello, I am looking for accessories (moldings, adhesive, underlay or cleaner): ')+'#contact';return;}
     if(p){prof=p.getAttribute('data-goprof');filter='';}
-    else if(ty){filter=ty.getAttribute('data-gotype');prof='';}
-    else{filter='';prof='';}
+    else if(ty){filter='';prof='';FSEL={type:[ty.getAttribute('data-gotype')]};FOPEN.type=1;if(qEl)qEl.value='';if(onEl)onEl.checked=false;}
+    else{filter='';prof='';FSEL={};if(qEl)qEl.value='';}
     shown=PAGE;if(items.length){drawProfs();applyFilter();}toCatalogue();
   });
   /* ----- Aperçu de teinte (produits sans photo) : lattes dessinées selon le nom de la couleur ----- */
