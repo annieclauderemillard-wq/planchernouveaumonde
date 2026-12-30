@@ -835,6 +835,52 @@ section.sec.plain>.shd .hint{color:var(--muted)}
 footer a[href^="tel:"],footer a[href^="mailto:"]{display:inline-block;padding:4px 0;min-height:24px}
 
 .ft-meta{display:inline-block;margin-top:6px;opacity:.75;font-size:.9em}
+
+/* ===== Boutique : filtres à gauche (comme Fuzion) ===== */
+[data-shop-filters]{display:none!important}
+.shop-layout{display:block}
+.facets{display:none}
+@media(min-width:1000px){
+ .shop-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+ .facets{display:block;position:sticky;top:calc(var(--toph,140px) + 92px);max-height:calc(100vh - var(--toph,140px) - 110px);overflow:auto;padding:4px 6px 12px 2px;scrollbar-width:thin}
+ .shop-main .grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1400px){.shop-main .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facets .fh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.facets .fh b{font:800 1.05rem var(--disp);color:var(--c1)}
+.facets .fclr{border:0;background:none;color:var(--c2);font:700 .8rem var(--f);text-decoration:underline;cursor:pointer;padding:4px 0}
+.facets .fclr[hidden]{display:none}
+.fg{border-top:1px solid var(--line);padding:4px 0}
+.fg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 0;font:700 .92rem var(--f);color:var(--ink)}
+.fg>summary::-webkit-details-marker{display:none}
+.fg>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--c1);border-bottom:2px solid var(--c1);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.fg[open]>summary::after{transform:rotate(-135deg)}
+.fg>summary .nsel{margin-left:auto;margin-right:10px;background:var(--c1);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 7px}
+.fg .opts{display:flex;flex-direction:column;gap:2px;padding:0 0 8px}
+.fg label.fo{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--ink);border:0;background:none;margin:0;font-weight:500;width:auto;text-transform:none;letter-spacing:0}
+.fg label.fo:hover{background:var(--ice)}
+.fg label.fo input{width:17px;height:17px;margin:0;accent-color:var(--c1);flex:none}
+.fg label.fo .n{margin-left:auto;color:var(--muted);font-size:.78rem}
+.fg label.fo.z{opacity:.4}
+.fg .fmore{border:0;background:none;color:var(--c2);font:700 .8rem var(--f);cursor:pointer;padding:4px 6px;text-align:left}
+.fsel{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fsel button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--c1);color:#fff;font:600 .78rem var(--f);padding:5px 10px;cursor:pointer}
+.fsel button::after{content:"×";font-size:1rem;line-height:1}
+.qsug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px;font-size:.8rem;color:var(--muted)}
+.qsug button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:600 .78rem var(--f);color:var(--c1);cursor:pointer}
+.qsug button:hover{border-color:var(--c1);background:var(--ice)}
+.fdone{display:none;width:100%;margin-top:12px}
+@media(max-width:999px){.fdone{display:flex;justify-content:center}}
+.fbtn .fcount{background:var(--c3);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;margin-left:2px}
+.fbtn .fcount[hidden]{display:none}
+@media(max-width:999px){
+ .shop-layout.open .facets{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+ .qsug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+ .qsug::-webkit-scrollbar{display:none}
+ .qsug button{flex:none}
+ .qsug span{flex:none}
+}
+@media(min-width:700px) and (max-width:999px){.fbtn{display:inline-flex!important;align-items:center;gap:6px;flex:none;border:1.5px solid var(--c1);border-radius:999px;background:#fff;color:var(--c1);padding:8px 14px;font:700 .86rem var(--f);cursor:pointer}}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -890,15 +936,17 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
 </div>
     <p class="shop-msg" data-shop-msg role="status" hidden></p>
 <div class="shopbar" data-shopbar>
-  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search a colour or collection" aria-label="Search a colour or collection"></label><button class="fbtn" type="button" data-fbtn aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</button><select data-shop-sort aria-label="Sort"><option value="">Online prices first</option><option value="asc">Price ↑ (per sq ft)</option><option value="desc">Price ↓ (per sq ft)</option><option value="name">Name A → Z</option></select><label class="tog"><input type="checkbox" data-shop-online aria-label="Online products only"><span>Online price only</span></label></div>
+  <div class="r1"><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-shop-q placeholder="Search: colour, species, collection…" aria-label="Search a colour or collection"></label><button class="fbtn" type="button" data-fbtn aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="fcount" data-fcount hidden>0</span></button><select data-shop-sort aria-label="Sort"><option value="">Online prices first</option><option value="asc">Price ↑ (per sq ft)</option><option value="desc">Price ↓ (per sq ft)</option><option value="name">Name A → Z</option></select><label class="tog"><input type="checkbox" data-shop-online aria-label="Online products only"><span>Online price only</span></label></div><div class="qsug"><span>Popular searches:</span><button type="button" data-qsug="white oak">white oak</button><button type="button" data-qsug="maple">maple</button><button type="button" data-qsug="grey">grey</button><button type="button" data-qsug="light">light</button><button type="button" data-qsug="dark">dark</button><button type="button" data-qsug="vinyl">vinyl</button><button type="button" data-qsug="hybrid">hybrid</button><button type="button" data-qsug="herringbone">herringbone</button><button type="button" data-qsug="radiant heat">radiant heat</button></div>
     <div class="shop-filters prof" data-shop-prof role="group" aria-label="By project" hidden></div>
     <div class="shop-filters" data-shop-filters role="group" hidden></div>
     <p class="count" data-shop-count></p>
   </div>
+    <div class="shop-layout" data-shop-layout><aside class="facets" data-facets aria-label="Filters"></aside><div class="shop-main">
     <p class="shop-empty" data-shop-empty hidden>No product matches. Try another filter.</p>
     <div class="grid g4" data-shop-grid><p class="small">Loading products…</p></div>
     <p class="shop-more" data-shop-more hidden><button class="btn btn-o" type="button">Show more products</button><small data-shop-left></small></p>
     <p class="small shop-note">Online prices, valid for purchases made on this site. In-store prices may differ. Taxes, delivery or pickup calculated at checkout.</p>
+    </div></div>
   </div>
   </div>
 </section>
@@ -1171,12 +1219,54 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     filtersEl.setAttribute('aria-label',L.filterLabel);
     filtersEl.innerHTML=['<button class="chip" type="button" data-filter="" aria-pressed="'+!filter+'">'+L.all+'</button>']
       .concat(types.map(function(t){return '<button class="chip" type="button" data-filter="'+esc(t)+'" aria-pressed="'+(filter===t)+'">'+esc(t)+'</button>';})).join('');
-    drawProfs();applyFilter();refreshCalcs(true);drawHome(list);
+    attachFac();drawProfs();applyFilter();refreshCalcs(true);drawHome(list);
   }
   var qEl=document.querySelector('[data-shop-q]'),sortEl=document.querySelector('[data-shop-sort]'),onEl=document.querySelector('[data-shop-online]'),cntEl=document.querySelector('[data-shop-count]'),emptyEl=document.querySelector('[data-shop-empty]'),lastSort=null;
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function isAcc(p){return p.type==='Accessoires'||p.type==='Accessories';}
   function ppsf(p){return p.store||!p.price?Infinity:isAcc(p)?1e9+p.price:(p.pi2?p.price/p.pi2:p.price);}
+  
+  /* ===== Filtres à gauche (facettes) et recherche par mots-clés ===== */
+  var FL={"groups": [["type", "Floor type"], ["col", "Collection"], ["ton", "Colour tone"], ["sty", "Style"], ["ess", "Wood species"], ["lar", "Width"], ["ep", "Thickness"], ["rad", "Radiant heat"], ["fab", "Brand"]], "vals": {"Bois franc": "Hardwood", "Ingénierie": "Engineered", "Flottant": "Floating / hybrid", "Vinyle": "Vinyl", "Accessoires": "Accessories", "Chaleur naturelle": "Natural warmth", "Gris": "Grey", "Léger et frais": "Light and airy", "Sombre et chaud": "Dark and warm", "Sombre et froid": "Dark and cool", "Teint moyen": "Medium tone", "Transitionnel/Traditionnel": "Transitional / traditional", "Style milieu du siècle/moderne": "Mid-century / modern", "Contemporain/Industriel": "Contemporary / industrial", "Chalet/Rustique": "Cabin / rustic", "Scandinave/Urbain": "Scandinavian / urban", "Milieu du siècle": "Mid-century", "Ferme/Bord de mer": "Farmhouse / coastal", "Chêne blanc": "White oak", "Chêne rouge": "Red oak", "Chêne": "Oak", "Chêne européen": "European oak", "Érable": "Maple", "Merisier": "Yellow birch", "Hickory (caryer)": "Hickory", "Frêne": "Ash", "Noyer": "Walnut", "Acacia": "Acacia", "Moins de 5 po": "Under 5 in", "5 à 7 po": "5 to 7 in", "7 à 9 po": "7 to 9 in", "9 po et plus": "9 in and up", "1/2 po": "1/2 in", "9/16 po": "9/16 in", "5/8 po": "5/8 in", "3/4 po": "3/4 in", "Moins de 5 mm": "Under 5 mm", "5 à 8 mm": "5 to 8 mm", "8 à 12 mm": "8 to 12 mm", "12 mm et plus": "12 mm and up", "Oui": "Compatible", "Non": "Not compatible"}, "title": "Filters", "clear": "Clear filters", "more": "Show more", "less": "Show less", "sug": ["white oak", "maple", "grey", "light", "dark", "vinyl", "hybrid", "herringbone", "radiant heat"], "sugLabel": "Popular searches:", "ph": "Search: colour, species, collection…"},FORD={"lar": ["Moins de 5 po", "5 à 7 po", "7 à 9 po", "9 po et plus"], "ep": ["1/2 po", "9/16 po", "5/8 po", "3/4 po", "Moins de 5 mm", "5 à 8 mm", "8 à 12 mm", "12 mm et plus"], "type": ["Bois franc", "Ingénierie", "Flottant", "Vinyle", "Accessoires"], "ton": ["Léger et frais", "Chaleur naturelle", "Teint moyen", "Gris", "Sombre et chaud", "Sombre et froid"]},FSYN={"vinyl": "vinyle", "oak": "chene", "maple": "erable", "walnut": "noyer", "hickory": "caryer", "birch": "merisier", "ash": "frene", "grey": "gris", "gray": "gris", "pale": "leger", "pales": "leger", "clair": "leger", "claire": "leger", "light": "leger", "blond": "leger", "beige": "leger", "fonce": "sombre", "foncee": "sombre", "dark": "sombre", "noir": "sombre", "brun": "chaleur", "brown": "chaleur", "warm": "chaleur", "chaud": "chaleur", "hybride": "hybride", "hybrid": "hybride", "stratifie": "stratifie", "laminate": "stratifie", "engineered": "ingenierie", "hardwood": "bois franc", "chevron": "herringbone", "chevrons": "herringbone", "hongrie": "herringbone", "radiant": "rayonnant", "chauffant": "rayonnant", "heat": "rayonnant", "chauffage": "rayonnant", "impermeable": "etanche", "waterproof": "etanche", "sous-sol": "sous-sol", "basement": "sous-sol", "mat": "mat", "matte": "mat"},FAC=null,FSEL={},FOPEN=(window.innerWidth<1000?{type:1}:{type:1,col:1,ton:1}),FMORE={},FTOT=0;
+  var facEl=document.querySelector('[data-facets]'),layEl=document.querySelector('[data-shop-layout]');
+  function fv(v){return FL.vals[v]||v;}
+  function attachFac(){items.forEach(function(p){var f=(FAC&&p.handle&&FAC[p.handle])||{};p.f={};for(var k in f)p.f[k]=f[k];p.f.type=p.type;
+    p.hay=norm([p.title,p.type,fv(p.type),(p.tags||[]).join(' '),p.longd||p.desc||''].concat(Object.keys(p.f).map(function(k){return p.f[k]+' '+fv(p.f[k]);})).join(' ')+(p.f.rad==='Oui'?' rayonnant radiant':'')+(/herringbone|chevron/i.test(p.title)?' herringbone chevrons':'')+(/vinyle|vinyl|hybride|nxcore|smartdrop|dynamix|nautiq|fuzguard/i.test(p.title+' '+(p.desc||''))?' etanche':''));});}
+  fetch('data/facettes.json').then(function(r){return r.json();}).then(function(d){FAC=d;if(items.length){attachFac();applyFilter();}}).catch(function(){});
+  function fval(p,g){return (p.f&&p.f[g])||(g==='type'?p.type:'')||'';}
+  function facetOk(p,skip){for(var g in FSEL){if(g===skip)continue;var s=FSEL[g];if(s&&s.length&&s.indexOf(fval(p,g))<0)return false;}return true;}
+  function qOk(p,q){if(!q)return true;if(!p.hay)p.hay=norm(p.title+' '+(p.type||'')+' '+(p.tags||[]).join(' ')+' '+(p.desc||''));
+    return q.split(/\s+/).every(function(w){if(!w)return true;if(p.hay.indexOf(w)>=0)return true;var s=FSYN[w]||FSYN[w.replace(/s$/,'')];if(s&&p.hay.indexOf(s)>=0)return true;return w.length>3&&p.hay.indexOf(w.replace(/s$/,''))>=0;});}
+  function nSel(){var n=0;for(var g in FSEL)n+=(FSEL[g]||[]).length;return n;}
+  function drawFacets(base){
+    if(!facEl)return;var html='<div class="fh"><b>'+FL.title+'</b><button type="button" class="fclr" data-fclr'+(nSel()?'':' hidden')+'>'+FL.clear+'</button></div>';
+    var chips='';for(var g in FSEL)(FSEL[g]||[]).forEach(function(v){chips+='<button type="button" data-funsel="'+esc(g)+'" data-v="'+esc(v)+'">'+esc(fv(v))+'</button>';});
+    if(chips)html+='<div class="fsel">'+chips+'</div>';
+    FL.groups.forEach(function(gr){var g=gr[0],cnt={};
+      base.forEach(function(p){if(!facetOk(p,g))return;var v=fval(p,g);if(v)cnt[v]=(cnt[v]||0)+1;});
+      var all={};base.forEach(function(p){var v=fval(p,g);if(v)all[v]=1;});
+      var vals=Object.keys(all);if(!vals.length||(vals.length<2&&g!=='rad'&&!(FSEL[g]||[]).length))return;
+      var ord=FORD[g];vals.sort(function(a,b){if(ord){var x=ord.indexOf(a),y=ord.indexOf(b);if(x!==y)return (x<0?99:x)-(y<0?99:y);}return (cnt[b]||0)-(cnt[a]||0)||fv(a).localeCompare(fv(b),L.loc);});
+      var sel=FSEL[g]||[],lim=FMORE[g]?999:6,rows='';
+      vals=vals.filter(function(v){return cnt[v]||sel.indexOf(v)>=0;});vals.forEach(function(v,i){var on=sel.indexOf(v)>=0,n=cnt[v]||0;if(i>=lim&&!on)return;
+        rows+='<label class="fo'+(n||on?'':' z')+'"><input type="checkbox" data-fg="'+esc(g)+'" value="'+esc(v)+'"'+(on?' checked':'')+(n||on?'':' disabled')+'><span>'+esc(fv(v))+'</span><span class="n">'+n+'</span></label>';});
+      if(vals.length>6)rows+='<button type="button" class="fmore" data-fmore="'+esc(g)+'">'+(FMORE[g]?FL.less:FL.more+' ('+vals.length+')')+'</button>';
+      html+='<details class="fg" data-g="'+esc(g)+'"'+(FOPEN[g]||sel.length?' open':'')+'><summary>'+esc(gr[1])+(sel.length?'<span class="nsel">'+sel.length+'</span>':'')+'</summary><div class="opts">'+rows+'</div></details>';});
+    html+='<button type="button" class="btn btn-g fdone" data-fdone>'+'Show {n} products'.replace('{n}',FTOT)+'</button>';var st=facEl.scrollTop;facEl.innerHTML=html;facEl.scrollTop=st;
+    var fc=document.querySelector('[data-fcount]');if(fc){var n=nSel();fc.textContent=n;fc.hidden=!n;}
+  }
+  if(facEl){
+    facEl.addEventListener('change',function(e){var c=e.target.closest('[data-fg]');if(!c)return;var g=c.getAttribute('data-fg'),v=c.value,s=FSEL[g]=FSEL[g]||[];
+      if(c.checked){if(s.indexOf(v)<0)s.push(v);}else FSEL[g]=s.filter(function(x){return x!==v;});shown=PAGE;applyFilter();});
+    facEl.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('fg'))FOPEN[d.getAttribute('data-g')]=d.open?1:0;},true);
+    facEl.addEventListener('click',function(e){var m=e.target.closest('[data-fmore]');if(m){var g=m.getAttribute('data-fmore');FMORE[g]=!FMORE[g];FOPEN[g]=1;applyFilter();return;}
+      var u=e.target.closest('[data-funsel]');if(u){var g2=u.getAttribute('data-funsel');FSEL[g2]=(FSEL[g2]||[]).filter(function(x){return x!==u.getAttribute('data-v');});shown=PAGE;applyFilter();return;}
+      if(e.target.closest('[data-fclr]')){FSEL={};shown=PAGE;applyFilter();return;}
+      if(e.target.closest('[data-fdone]')&&layEl){layEl.classList.remove('open');var bar=document.querySelector('[data-shopbar]');if(bar)bar.classList.remove('open');var g=document.querySelector('[data-shop-grid]');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}});
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-qsug]');if(!b||!qEl)return;qEl.value=b.getAttribute('data-qsug');shown=PAGE;applyFilter();qEl.focus({preventScroll:true});});
+  (function(){var b=document.querySelector('[data-fbtn]');if(b&&layEl)b.addEventListener('click',function(){layEl.classList.toggle('open');});})();
+
   function applyFilter(){
     var k=0,tot=0,q=qEl?norm(qEl.value.trim()):'',srt=sortEl?sortEl.value:'',only=onEl&&onEl.checked;if(!shown)shown=PAGE;
     if(srt!==lastSort&&grid.children.length){lastSort=srt;var cs=[].slice.call(grid.children).filter(function(c){return items[+c.getAttribute('data-i')];});
@@ -1185,17 +1275,18 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
         if(srt==='name')return p.title.localeCompare(r.title,L.loc);return (+a.getAttribute('data-i'))-(+b.getAttribute('data-i'));});
       cs.forEach(function(c){grid.appendChild(c);});}
     [].forEach.call(grid.children,function(c){var p=items[+c.getAttribute('data-i')];if(!p){return;}
-      var ok=(!filter||c.getAttribute('data-type')===filter)&&(!prof||(p.prof||[]).indexOf(prof)>=0)&&(!only||!p.store)&&(!q||norm(p.title+' '+(p.type||'')+' '+(p.tags||[]).join(' ')).indexOf(q)>=0);
+      var ok=(!filter||c.getAttribute('data-type')===filter)&&(!prof||(p.prof||[]).indexOf(prof)>=0)&&(!only||!p.store)&&qOk(p,q)&&facetOk(p);
       if(ok){tot++;k++;c.hidden=k>shown;}else c.hidden=true;});
     [].forEach.call(filtersEl.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===filter));});
     if(moreEl){var left=tot-Math.min(tot,shown);moreEl.hidden=left<=0;var sm=moreEl.querySelector('[data-shop-left]');if(sm)sm.textContent=L.left.replace('{n}',left);}
-    if(cntEl&&items.length){var act=filter||prof||q||only;cntEl.innerHTML=esc(L.results.replace('{n}',tot))+(act?'<button type="button" data-shop-reset>'+esc(L.reset)+'</button>':'');}
+    if(cntEl&&items.length){var act=filter||prof||q||only||nSel();cntEl.innerHTML=esc(L.results.replace('{n}',tot))+(act?'<button type="button" data-shop-reset>'+esc(L.reset)+'</button>':'');}
     if(emptyEl)emptyEl.hidden=!items.length||tot>0;
+    FTOT=tot;drawFacets(items.filter(function(p){return p&&(!prof||(p.prof||[]).indexOf(prof)>=0)&&(!only||!p.store)&&qOk(p,q);}));
   }
   var qT;if(qEl)qEl.addEventListener('input',function(){clearTimeout(qT);qT=setTimeout(function(){shown=PAGE;applyFilter();},150);});
   if(sortEl)sortEl.addEventListener('change',function(){shown=PAGE;applyFilter();});
   if(onEl)onEl.addEventListener('change',function(){shown=PAGE;applyFilter();});
-  document.addEventListener('click',function(e){if(!e.target.closest('[data-shop-reset]'))return;filter='';prof='';if(qEl)qEl.value='';if(onEl)onEl.checked=false;shown=PAGE;drawProfs();applyFilter();});
+  document.addEventListener('click',function(e){if(!e.target.closest('[data-shop-reset]'))return;filter='';prof='';FSEL={};if(qEl)qEl.value='';if(onEl)onEl.checked=false;shown=PAGE;drawProfs();applyFilter();});
   function setTopH(){var t=document.querySelector('header.top');if(t)document.documentElement.style.setProperty('--toph',t.getBoundingClientRect().height+'px');}setTopH();window.addEventListener('resize',setTopH);
   function refreshCalcs(setQty){
     [].forEach.call(grid.children,function(c){
@@ -1254,7 +1345,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     var m=/(\d+(?:[.,]\d+)?)\s*(?:pi²|pi2|pi ca|sq\.? ?ft)/i.exec(txt||'');return m?parseFloat(m[1].replace(',','.')):0;
   }
   function loadPage(after){
-    return sf('query P($id: ID!, $after: String) '+CTX+' { collection(id: $id) { products(first: 250, after: $after) { pageInfo { hasNextPage endCursor } nodes { title productType description(truncateAt: 120) tags '
+    return sf('query P($id: ID!, $after: String) '+CTX+' { collection(id: $id) { products(first: 250, after: $after) { pageInfo { hasNextPage endCursor } nodes { handle title productType description(truncateAt: 120) longd: description(truncateAt: 500) tags '
       +'featuredImage { url(transform: {maxWidth: 600, maxHeight: 600, crop: CENTER}) altText } '
       +'pi2: metafield(namespace: "pnm", key: "pi2_par_boite") { value } '
       +'variants(first: 1) { nodes { id availableForSale price { amount } } } } } } }',
@@ -1264,7 +1355,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
       var pg=d.collection.products;
       var out=pg.nodes.map(function(n){
         var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
-        return {id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
+        return {handle:n.handle,longd:n.longd,id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
                 pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),tags:n.tags,price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
       }).filter(function(p){return p.img||p.type==='Accessoires'||p.type==='Accessories';}); /* planchers sans photo : cachés jusqu'à l'ajout d'une photo */
       return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
