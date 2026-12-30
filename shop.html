@@ -1269,10 +1269,10 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
       var all={};base.forEach(function(p){var v=fval(p,g);if(v)all[v]=1;});
       var vals=Object.keys(all);if(!vals.length||(vals.length<2&&g!=='rad'&&!(FSEL[g]||[]).length))return;
       var ord=FORD[g];vals.sort(function(a,b){if(ord){var x=ord.indexOf(a),y=ord.indexOf(b);if(x!==y)return (x<0?99:x)-(y<0?99:y);}return (cnt[b]||0)-(cnt[a]||0)||fv(a).localeCompare(fv(b),L.loc);});
-      var sel=FSEL[g]||[],lim=FMORE[g]?999:6,rows='';
+      var sel=FSEL[g]||[],lim=(FMORE[g]||g==='type')?999:6,rows='';
       vals=vals.filter(function(v){return cnt[v]||sel.indexOf(v)>=0;});vals.forEach(function(v,i){var on=sel.indexOf(v)>=0,n=cnt[v]||0;if(i>=lim&&!on)return;
         rows+='<label class="fo'+(n||on?'':' z')+'"><input type="checkbox" data-fg="'+esc(g)+'" value="'+esc(v)+'"'+(on?' checked':'')+(n||on?'':' disabled')+'><span>'+esc(fv(v))+'</span><span class="n">'+n+'</span></label>';});
-      if(vals.length>6)rows+='<button type="button" class="fmore" data-fmore="'+esc(g)+'">'+(FMORE[g]?FL.less:FL.more+' ('+vals.length+')')+'</button>';
+      if(vals.length>6&&g!=='type')rows+='<button type="button" class="fmore" data-fmore="'+esc(g)+'">'+(FMORE[g]?FL.less:FL.more+' ('+vals.length+')')+'</button>';
       html+='<details class="fg" data-g="'+esc(g)+'"'+(FOPEN[g]||sel.length?' open':'')+'><summary>'+esc(gr[1])+(sel.length?'<span class="nsel">'+sel.length+'</span>':'')+'</summary><div class="opts">'+rows+'</div></details>';});
     html+='<button type="button" class="btn btn-g fdone" data-fdone>'+'Show {n} products'.replace('{n}',FTOT)+'</button>';var st=facEl.scrollTop;facEl.innerHTML=html;facEl.scrollTop=st;
     var fc=document.querySelector('[data-fcount]');if(fc){var n=nSel();fc.textContent=n;fc.hidden=!n;}
