@@ -762,6 +762,21 @@ footer .wrap.ft{display:block}
 .ft-bot .privacy[open]{flex-basis:100%;order:9;color:#b9c6d6;font-size:.86rem;padding-top:6px}
 @media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ft-top{grid-template-columns:1fr;gap:30px}.ft-l{grid-template-columns:1fr 1fr}.ft-bot>span:first-child{flex-basis:100%}}
+@media(max-width:699px){
+.proj-grid{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;margin:0!important;padding:0!important;gap:18px!important}
+.proj-grid>*{flex:none!important}
+.proj-grid~.swipe-hint,.swipe-hint{display:none!important}
+.proj,.proj:first-child,.proj:nth-child(4){min-height:0!important;grid-column:auto!important;grid-row:auto!important;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.proj::after{display:none}
+.proj>.ph{position:relative!important;inset:auto!important;height:auto!important;aspect-ratio:4/3}
+.proj>.ph>img{position:absolute}
+.proj .meta,.proj[data-photos] .meta{position:static;transform:none;color:var(--ink);padding:14px 16px 16px}
+.proj h3{color:var(--ink);font-size:1.1rem;margin-bottom:8px}
+.proj dl{gap:6px}
+.proj dd{background:var(--ice);color:var(--ink2);backdrop-filter:none;-webkit-backdrop-filter:none;padding:5px 10px;font-size:.76rem}
+.proj .gal-btn{top:12px;right:12px;bottom:auto}
+.proj .before{width:30%;top:12px;left:12px;right:auto}
+}
 </style>
 
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
