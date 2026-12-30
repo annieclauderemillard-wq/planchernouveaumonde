@@ -1427,7 +1427,7 @@ var FT={"close": "Fermer", "viz": "Voir ce plancher dans ma pièce", "vizH": "Ou
   function openFiche(i){var p=items[i];if(!p||!fiche)return;
     var imgs=(p.gal&&p.gal.length?p.gal:[]);if(!imgs.length&&p.img)imgs=[String(p.img).replace(/width=\d+/,'width=1400')];
     var main=imgs.length?'<img data-fmain src="'+esc(imgs[0])+'" alt="'+esc(p.alt||p.title)+'">':'<div class="nophoto"><b>'+L.nophoto+'</b><small>'+L.nophoto2+'</small></div>';
-    var th=imgs.length>1?'<div class="fthumbs">'+imgs.map(function(u,k){return '<button type="button" data-fth="'+esc(u)+'" aria-label="'+FT.photos+' '+(k+1)+'"'+(k?'':' aria-current="true"')+'><img src="'+esc(u.replace(/maxWidth=1400/,'maxWidth=200'))+'" alt="" loading="lazy"></button>';}).join('')+'</div>':'';
+    var th=imgs.length>1?'<div class="fthumbs">'+imgs.map(function(u,k){return '<button type="button" data-fth="'+esc(u)+'" aria-label="'+FT.photos+' '+(k+1)+'"'+(k?'':' aria-current="true"')+'><img src="'+esc(u.replace(/_1400x1400/,'_200x200'))+'" alt="" loading="lazy"></button>';}).join('')+'</div>':'';
     var sp='';FL.groups.forEach(function(g){if(g[0]==='type')return;var v=p.f&&p.f[g[0]];if(v)sp+='<dt>'+esc(g[1])+'</dt><dd>'+esc(fv(v))+'</dd>';});
     if(p.pi2)sp+='<dt>'+(false?'Box':'Boîte')+'</dt><dd>'+num(p.pi2)+' '+L.sqft+'</dd>';
     var c=document.createElement('div');c.innerHTML=card(p,i);var cd=c.firstChild;
