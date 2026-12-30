@@ -963,6 +963,35 @@ footer .wrap.ft{display:block}
 .ft-bot .privacy[open]{flex-basis:100%;order:9;color:#b9c6d6;font-size:.86rem;padding-top:6px}
 @media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ft-top{grid-template-columns:1fr;gap:30px}.ft-l{grid-template-columns:1fr 1fr}.ft-bot>span:first-child{flex-basis:100%}}
+dialog.fiche{width:min(1080px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:22px;background:#fff;color:var(--ink);overflow:hidden}
+dialog.fiche[open]{display:block;animation:fup .3s var(--ease)}
+dialog.fiche::backdrop{background:rgba(10,30,56,.55)}
+@keyframes fup{from{transform:translateY(16px);opacity:0}}
+.fiche .fx{position:absolute;top:12px;right:12px;z-index:5}
+.fbody{display:grid;grid-template-columns:1.1fr 1fr;max-height:calc(100vh - 32px);overflow:auto}
+.fgal{padding:22px;background:var(--ice);position:sticky;top:0;align-self:start}
+.fmainw{border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:1/1;display:grid;place-items:center}
+.fmainw img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .35s}
+.fmainw img.zoom{transform:scale(2.4);cursor:zoom-out}
+.fmainw .nophoto{text-align:center;color:var(--muted)}.fmainw .nophoto b,.fmainw .nophoto small{display:block}
+.fthumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fthumbs button{width:62px;height:62px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:#fff}
+.fthumbs button[aria-current]{border-color:var(--c3)}.fthumbs img{width:100%;height:100%;object-fit:cover}
+.finfo{padding:34px 30px 28px;display:block!important}
+.finfo h2{font:800 clamp(1.35rem,2.4vw,1.9rem)/1.12 var(--disp);letter-spacing:-.02em;color:var(--c1);margin:4px 40px 14px 0}
+.finfo .price{margin:0 0 10px}.finfo .price b{font-size:1.7rem}
+.finfo .buy{max-width:360px;margin-bottom:12px}
+.finfo .buy .btn{height:42px!important;font-size:.9rem!important}
+.finfo .qty{height:42px!important}
+.fviz{display:grid;gap:6px;margin:6px 0 14px;max-width:360px}.fviz .btn{justify-content:center;gap:8px;display:inline-flex;align-items:center}
+.fviz small{color:var(--muted);font-size:.76rem}
+.finfo .inst{margin-bottom:18px}
+.fdesc{color:var(--ink2);font-size:.92rem;line-height:1.55;margin:6px 0 16px}
+.finfo h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c2);margin:0 0 8px}
+.fspec{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0;font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
+.fspec dt{color:var(--muted);font-weight:600}.fspec dd{margin:0;color:var(--ink)}
+.prod .ph,.prod h3{cursor:pointer}
+@media(max-width:760px){dialog.fiche{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0;margin:0}.fbody{grid-template-columns:1fr;max-height:100vh}.fgal{position:static;padding:14px}.finfo{padding:20px 18px 40px}.fmainw{aspect-ratio:4/3}}
 </style>
 <script>/* Google Ads (suivi des appels, courriels et soumissions venant des annonces) : chargé seulement après le consentement « Marketing » (Loi 25), et seulement sur planchernouveaumonde.ca */
 window.pnmAds=function(){if(window.__pnmAds||!/(^|\.)planchernouveaumonde\.ca$/.test(location.hostname))return;window.__pnmAds=1;
@@ -1037,6 +1066,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
   <div class="cart-h"><h2 id="acct-t">My account</h2><button class="cart-x" type="button" data-acct-close aria-label="Close">×</button></div>
   <div class="acct-b" data-acct-body></div>
 </dialog>
+<dialog class="fiche" id="fiche" aria-labelledby="fiche-t"><button class="cart-x fx" type="button" data-fiche-close aria-label="Close">×</button><div class="fbody" data-fiche></div></dialog>
 <dialog class="cart" id="panier" aria-labelledby="cart-t">
   <div class="cart-h"><h2 id="cart-t">Your cart</h2><button class="cart-x" type="button" data-cart-close aria-label="Close">×</button></div>
   <div class="cart-lines" data-cart-lines><p class="cart-empty">Your cart is empty.</p></div>
@@ -1293,7 +1323,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     filtersEl.setAttribute('aria-label',L.filterLabel);
     filtersEl.innerHTML=['<button class="chip" type="button" data-filter="" aria-pressed="'+!filter+'">'+L.all+'</button>']
       .concat(types.map(function(t){return '<button class="chip" type="button" data-filter="'+esc(t)+'" aria-pressed="'+(filter===t)+'">'+esc(t)+'</button>';})).join('');
-    attachFac();drawProfs();applyFilter();refreshCalcs(true);drawHome(list);
+    attachFac();drawProfs();applyFilter();refreshCalcs(true);drawHome(list);if(typeof ficheFromHash==='function')setTimeout(ficheFromHash,0);
   }
   var qEl=document.querySelector('[data-shop-q]'),sortEl=document.querySelector('[data-shop-sort]'),onEl=document.querySelector('[data-shop-online]'),cntEl=document.querySelector('[data-shop-count]'),emptyEl=document.querySelector('[data-shop-empty]'),lastSort=null;
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
@@ -1377,6 +1407,7 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
   }
 
   function onShopClick(e){
+    if(!e.target.closest('button,a,input,label')){var oc=e.target.closest('.prod .ph,.prod h3');if(oc&&!oc.closest('#fiche')){openFiche(+oc.closest('.prod').getAttribute('data-i'));return;}}
     var s=e.target.closest('[data-step]');
     if(s){var q=s.parentNode.querySelector('[data-qty]');q.value=Math.max(1,(parseInt(q.value,10)||1)+(+s.getAttribute('data-step')));return;}
     var a=e.target.closest('[data-add]');
@@ -1391,6 +1422,43 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     var q=e.target.closest('[data-inst]');
     if(q)askInstall(L.instLine.replace('{p}',items[+q.getAttribute('data-inst')].title)+(function(p){var n=boxes(p.pi2);return n?' — '+num(area)+' '+L.sqft+' ('+n+' '+(n>1?L.boxes:L.box)+')':'';})(items[+q.getAttribute('data-inst')]));
   }
+var FT={"close": "Close", "viz": "See this floor in my room", "vizH": "Opens the room visualizer: take or upload a photo of your room.", "specs": "Specifications", "inst": "Price with installation", "photos": "Photo", "back": "Back to products"};
+  var fiche=document.getElementById('fiche'),ficheBody=fiche&&fiche.querySelector('[data-fiche]');
+  function openFiche(i){var p=items[i];if(!p||!fiche)return;
+    var imgs=(p.gal&&p.gal.length?p.gal:[]);if(!imgs.length&&p.img)imgs=[String(p.img).replace(/width=\d+/,'width=1400')];
+    var main=imgs.length?'<img data-fmain src="'+esc(imgs[0])+'" alt="'+esc(p.alt||p.title)+'">':'<div class="nophoto"><b>'+L.nophoto+'</b><small>'+L.nophoto2+'</small></div>';
+    var th=imgs.length>1?'<div class="fthumbs">'+imgs.map(function(u,k){return '<button type="button" data-fth="'+esc(u)+'" aria-label="'+FT.photos+' '+(k+1)+'"'+(k?'':' aria-current="true"')+'><img src="'+esc(u.replace(/maxWidth=1400/,'maxWidth=200'))+'" alt="" loading="lazy"></button>';}).join('')+'</div>':'';
+    var sp='';FL.groups.forEach(function(g){if(g[0]==='type')return;var v=p.f&&p.f[g[0]];if(v)sp+='<dt>'+esc(g[1])+'</dt><dd>'+esc(fv(v))+'</dd>';});
+    if(p.pi2)sp+='<dt>'+(true?'Box':'Boîte')+'</dt><dd>'+num(p.pi2)+' '+L.sqft+'</dd>';
+    var c=document.createElement('div');c.innerHTML=card(p,i);var cd=c.firstChild;
+    var price=cd.querySelector('.price'),calc=cd.querySelector('[data-pcalc]'),act=cd.querySelector('.buy')||cd.querySelector('[data-ask]');
+    var desc=String(p.full||p.longd||p.desc||'').replace(/\s*(Structure|Couche d'usure|Installation|Systèmes de Chauffage|Garantie|Wear layer|Core|Warranty|Heating)\s*:/g,'\n$1 :');
+    var dl=desc.split('\n'),first=esc(dl.shift()),rest=dl.map(function(x){var k=x.indexOf(' :');return k>0?'<dt>'+esc(x.slice(0,k))+'</dt><dd>'+esc(x.slice(k+2).trim())+'</dd>':'';}).join('');
+    var isA=isAcc(p);
+    ficheBody.innerHTML='<div class="fgal"><div class="fmainw">'+main+'</div>'+th+'</div>'
+      +'<div class="finfo prod" data-i="'+i+'">'+(p.type?'<p class="ptype">'+esc(fv(p.type))+'</p>':'')+'<h2 id="fiche-t">'+esc(p.title)+'</h2>'
+      +(price?price.outerHTML:'')+(calc?calc.outerHTML:'')+(act?act.outerHTML:'')
+      +(isA?'':'<div class="fviz"><a class="btn btn-o btn-s" data-fviz href="?roomvoStartVisualizer=true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>'+FT.viz+'</a>'
+         +(p.sku?'<button type="button" class="btn btn-o btn-s roomvo-stimr" data-sku="'+esc(p.sku)+'" style="visibility:hidden;position:absolute">'+FT.viz+'</button>':'')+'<small>'+FT.vizH+'</small></div>')
+      +(isA?'':'<button class="inst" type="button" data-inst="'+i+'">'+FT.inst+' →</button>')
+      +'<p class="fdesc">'+first+'</p>'+((sp||rest)?'<h3>'+FT.specs+'</h3><dl class="fspec">'+sp+rest+'</dl>':'')+'</div>';
+    refreshCalcs&&refreshCalcs(false);
+    var st=ficheBody.querySelector('.roomvo-stimr');
+    if(st&&window.roomvo&&window.roomvo.enableButtonForVisualization){try{window.roomvo.enableButtonForVisualization(st);}catch(_){}
+      setTimeout(function(){if(st.style.visibility==='visible'){st.style.position='static';var g=ficheBody.querySelector('[data-fviz]');if(g)g.hidden=true;}},2500);}
+    if(!fiche.open)fiche.showModal();fiche.scrollTop=0;ficheBody.scrollTop=0;
+    try{history.replaceState(null,'','#p='+encodeURIComponent(p.handle));}catch(_){}
+  }
+  if(fiche){fiche.addEventListener('click',function(e){
+      if(e.target===fiche||e.target.closest('[data-fiche-close]')){fiche.close();return;}
+      var t=e.target.closest('[data-fth]');if(t){ficheBody.querySelector('[data-fmain]').src=t.getAttribute('data-fth');[].forEach.call(ficheBody.querySelectorAll('[data-fth]'),function(b){b.removeAttribute('aria-current');});t.setAttribute('aria-current','true');return;}
+      var m=e.target.closest('[data-fmain]');if(m){m.classList.toggle('zoom');return;}
+      if(e.target.closest('[data-fviz]')){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
+      onShopClick(e);});
+    fiche.addEventListener('mousemove',function(e){var m=e.target.closest('[data-fmain].zoom');if(!m)return;var r=m.getBoundingClientRect();m.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';});
+    fiche.addEventListener('close',function(){if(/^#p=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});}
+  function ficheFromHash(){var m=/^#p=(.+)$/.exec(location.hash);if(!m||!items||!items.length)return;var h=decodeURIComponent(m[1]),k=items.findIndex(function(p){return p.handle===h;});if(k>=0)openFiche(k);}
+  window.addEventListener('hashchange',ficheFromHash);
   if(grid)grid.addEventListener('click',onShopClick);
   var picksEl=document.getElementById('picks');if(picksEl)picksEl.addEventListener('click',onShopClick);
   if(filtersEl)filtersEl.addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(!b)return;filter=b.getAttribute('data-filter');shown=PAGE;applyFilter();});
@@ -1421,17 +1489,17 @@ document.addEventListener('pnm-soumission',function(){cv('8fv9CIK16JYcELf5w5w-')
     var m=/(\d+(?:[.,]\d+)?)\s*(?:pi²|pi2|pi ca|sq\.? ?ft)/i.exec(txt||'');return m?parseFloat(m[1].replace(',','.')):0;
   }
   function loadPage(after){
-    return sf('query P($id: ID!, $after: String) '+CTX+' { collection(id: $id) { products(first: 250, after: $after) { pageInfo { hasNextPage endCursor } nodes { handle title productType description(truncateAt: 120) longd: description(truncateAt: 500) tags '
+    return sf('query P($id: ID!, $after: String) '+CTX+' { collection(id: $id) { products(first: 250, after: $after) { pageInfo { hasNextPage endCursor } nodes { handle title productType description(truncateAt: 120) longd: description(truncateAt: 500) full: description tags '+'gal: images(first: 8) { nodes { url(transform: {maxWidth: 1400, maxHeight: 1400}) altText } } '
       +'featuredImage { url(transform: {maxWidth: 600, maxHeight: 600, crop: CENTER}) altText } '
       +'pi2: metafield(namespace: "pnm", key: "pi2_par_boite") { value } '
-      +'variants(first: 1) { nodes { id availableForSale price { amount } } } } } } }',
+      +'variants(first: 1) { nodes { id sku availableForSale price { amount } } } } } } }',
       {id:'gid://shopify/Collection/'+SHOP.collection,after:after||null})
     .then(function(d){
       if(!d.collection)throw new Error('collection');
       var pg=d.collection.products;
       var out=pg.nodes.map(function(n){
         var v=n.variants.nodes[0]||{},store=n.tags.indexOf(SHOP.hide)>=0;
-        return {handle:n.handle,longd:n.longd,id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
+        return {handle:n.handle,longd:n.longd,full:n.full,sku:v.sku||'',gal:(n.gal&&n.gal.nodes||[]).map(function(g){return g.url;}),id:store?null:v.id,type:n.productType,title:n.title,desc:n.description,img:(n.featuredImage&&n.featuredImage.url)||IMG_FIX[n.title],alt:n.featuredImage&&n.featuredImage.altText,
                 pi2:pi2Of(n.pi2,n.title+' '+n.description),prof:profilesOf(n.productType,n.tags),tags:n.tags,price:store?null:parseFloat(v.price&&v.price.amount),avail:!!v.availableForSale,store:store};
       }).filter(function(p){return p.img||p.type==='Accessoires'||p.type==='Accessories';}); /* planchers sans photo : cachés jusqu'à l'ajout d'une photo */
       return pg.pageInfo.hasNextPage?loadPage(pg.pageInfo.endCursor).then(function(r){return out.concat(r);}):out;
